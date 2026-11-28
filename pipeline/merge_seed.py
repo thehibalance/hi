@@ -161,6 +161,31 @@ def find_match(seed_name, pipeline_names):
     return None
 
 
+_OSHA_ITA_SEED = None
+
+
+def _osha_ita_seed(ticker, name):
+    """A seed row's OSHA ITA U.2 record from data/gov/osha_ita_u2_2024.json, or None.
+
+    Keyed exactly as osha_ita_u2.py writes it: ticker, else company name. Only records whose status
+    begins "scored" count. A missing file means no OSHA data; a corrupt one raises, because a silent
+    fallback would publish the typed value as though nothing were wrong.
+    """
+    global _OSHA_ITA_SEED
+    if _OSHA_ITA_SEED is None:
+        _p = Path(__file__).resolve().parent / "data" / "gov" / "osha_ita_u2_2024.json"
+        try:
+            with open(_p) as _f:
+                _OSHA_ITA_SEED = json.load(_f).get("companies", {})
+        except FileNotFoundError:
+            _OSHA_ITA_SEED = {}
+    _k = (ticker or "").strip() or (name or "").strip()
+    _r = _OSHA_ITA_SEED.get(_k)
+    if _r and str(_r.get("status", "")).startswith("scored") and _r.get("score") is not None:
+        return _r
+    return None
+
+
 def seed_to_pipeline(seed_entry):
     """Convert a seed-data.js entry to pipeline-compatible score format."""
     h = seed_entry.get("h", 50)
@@ -168,6 +193,14 @@ def seed_to_pipeline(seed_entry):
     m = seed_entry.get("m", 50)
     a = seed_entry.get("a", 50)
     n = seed_entry.get("n", 50)
+    # 2026-11-28: where OSHA measured this company, U.2 is OSHA's score, not the typed U.
+    # The typed value still fills U.1, U.3, U.4, and D_U is their mean with U.2, as for engine
+    # rows. Trader Joe's: OSHA 9.2 against a typed 75. VERIFICATION-LOG-the-first-nightly-after-95-to-102.md
+    u_scores = {"U.1": u, "U.2": u, "U.3": u, "U.4": u}
+    _osha = _osha_ita_seed(seed_entry.get("ticker"), seed_entry.get("name"))
+    if _osha:
+        u_scores["U.2"] = float(_osha["score"])
+        u = round(sum(u_scores.values()) / 4, 1)
     
     composite = round((h + u + m + a + n) / 5)
     
@@ -198,6 +231,10 @@ def seed_to_pipeline(seed_entry):
     # Balance floor check
     dims = [h, u, m, a, n]
     balance_floor = any(d < 42 for d in dims)
+    # 2026-11-28: the engine's floor rule caps seed rows too. Before, a seed row could be
+    # flagged and still publish above 50 (Internet Archive 72, Associated Press 60).
+    if balance_floor:
+        composite = min(composite, 50)
     triggering = None
     if balance_floor:
         dim_labels = ["H", "U", "M", "A", "N"]
@@ -226,7 +263,7 @@ def seed_to_pipeline(seed_entry):
         "balance_floor": balance_floor,
         "triggering_dimension": triggering,
         "confidence": "Estimated from public reporting",
-        "data_sources": ["Manual Scoring"],
+        "data_sources": ["Manual Scoring"] + (["OSHA"] if _osha else []),
         "signal_coverage": "Estimated from public reporting",
         "humanwashing_flags": hw_flags,
         "algo_harm": {"has_harm": False, "algo_harm_score": 0, "flags": []},
@@ -235,7 +272,7 @@ def seed_to_pipeline(seed_entry):
         # and genome is explicitly labeled "Seed Estimate" so frontend can display accordingly.
         "genome": {
             "H": {"scores": {"H.1": h, "H.2": h, "H.3": h, "H.5": h}, "sources": ["Seed Estimate"]},
-            "U": {"scores": {"U.1": u, "U.2": u, "U.3": u, "U.4": u}, "sources": ["Seed Estimate"]},
+            "U": {"scores": dict(u_scores), "sources": ["Seed Estimate"] + (["OSHA"] if _osha else [])},
             "M": {"scores": {"M.1": m, "M.2": m, "M.3": m, "M.4": m, "M.5": m}, "sources": ["Seed Estimate"]},
             "A": {"scores": {"A.1": a, "A.2": a, "A.3": a, "A.4": a}, "sources": ["Seed Estimate"]},
             "N": {"scores": {"N.2": n, "N.5": n}, "sources": ["Seed Estimate"]},
