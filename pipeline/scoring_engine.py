@@ -1161,23 +1161,10 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
             scores["U.1"] = round(scores["U.1"] * 0.9 + bbb_score * 0.1, 1)
             if "BBB" not in sources_used: sources_used.append("BBB")
 
-    # U.2 Worker Empathy — Glassdoor (weighted by review count for confidence)
-    if gd.get("worklife_score") is not None:
-        raw_u2 = round(gd.get("worklife_score", 50) * 0.5 + gd.get("recommend_pct", 50) * 0.5, 1)
-        # Low review count = less confidence, blend toward neutral
-        review_count = gd.get("review_count", 500)
-        if review_count < 50:
-            confidence = 0.3  # Very low confidence
-        elif review_count < 100:
-            confidence = 0.5
-        elif review_count < 500:
-            confidence = 0.8
-        else:
-            confidence = 1.0
-        scores["U.2"] = round(raw_u2 * confidence + 50 * (1 - confidence), 1)
-        if "Glassdoor" not in sources_used: sources_used.append("Glassdoor")
-    else:
-        scores["U.2"] = 50
+    # U.2 Worker Safety. 2026-11-28: Glassdoor no longer supplies it. A work-life rating and a
+    # recommend percentage describe the workplace, not injuries, and most were last refreshed
+    # in April. U.2 is withheld unless OSHA measured the company, below.
+    scores["U.2"] = 50
 
     # v1.2x Layered: fold OSHA blend into U.2 (worker safety)
     if osha is not None:
@@ -1212,7 +1199,6 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
             scores["U.2"] = round(scores["U.2"] * 0.9 + dol_score * 0.1, 1)
             if "DOL" not in sources_used: sources_used.append("DOL")
 
-    # v1.2x Layered: fold EEOC.U.2_adj into U.2
     # U.2 from OSHA Form 300A, measured against BLS's rate for each establishment's own
     # industry at its own size, scored by rule C (full penalty above the industry rate, a
     # quarter of the credit below it, max 60, because a low number can also mean injuries went
@@ -1224,6 +1210,13 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
         scores["U.2"] = float(_osha["score"])
         if "OSHA" not in sources_used:
             sources_used.append("OSHA")
+
+    # 2026-11-28: U.2 is withheld unless OSHA measured the company: a clean 50, ABSENCE_DERIVED,
+    # excluded from real_count, the rule H.3 follows since #98. This also covers the inert OSHA and
+    # DOL blends above, so neither can lift a withheld value off 50.
+    if not (_osha and str(_osha.get("status", "")).startswith("scored") and _osha.get("score") is not None):
+        scores["U.2"] = 50
+        ABSENCE_DERIVED.add("U.2")
 
     # U.3 Relational Integrity — authoritative inclusion sources (HRC CEI, DEI, B Corp) blend with Glassdoor.
     # Per API_SHOPPING_LIST Pass 2D T0.1/T0.2/T0.5: HRC is the recognized US authority on LGBTQ+
@@ -1383,12 +1376,8 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
     if litigation: sources_used.append("SEC")
     if epa_penalties > 0 or epa_actions > 0: sources_used.append("EPA")
 
-    # v1.2x Layered: fold EEOC.M.3_adj into M.3
-    if eeoc is not None and isinstance(eeoc, dict):
-        m3_adj = eeoc.get("M.3_adj", 0)
-        if m3_adj != 0:
-            scores["M.3"] = clamp(scores["M.3"] + m3_adj)
-            if "EEOC" not in sources_used: sources_used.append("EEOC")
+    # 2026-11-28: EEOC no longer adjusts M.3. #97 moved the settlement penalty to U.3, which it
+    # describes; subtracting it here as well counted one settlement in two dimensions.
 
     # v1.2x Layered: fold pay_ratio.M.3_adj into M.3
     if pay_ratio is not None and isinstance(pay_ratio, dict):
