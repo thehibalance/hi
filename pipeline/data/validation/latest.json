@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-11-28T16:09:17.015539",
-  "total_issues": 200,
+  "timestamp": "2026-11-29T16:12:23.870048",
+  "total_issues": 171,
   "critical": 0,
-  "warnings": 74,
-  "info": 126,
+  "warnings": 70,
+  "info": 101,
   "blocked": false,
   "stats": {
     "total_companies": 1139,
     "avg_composite": 51.0,
-    "stdev": 6.1,
+    "stdev": 6.0,
     "min_score": 13,
     "max_score": 85,
     "pct_90_100": 0.0,
-    "pct_40_70": 95.5,
+    "pct_40_70": 95.9,
     "pct_0_20": 0.4,
     "gold_count": 1,
     "gold_pct": 0.1,
@@ -23,7 +23,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "VERTEX PHARMACEUTICALS INC / MA",
+      "company": "GILEAD SCIENCES, INC.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -32,7 +32,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "AMBEV S.A.",
+      "company": "VERTEX PHARMACEUTICALS INC / MA",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -86,15 +86,6 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "DR REDDYS LABORATORIES LTD",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "Dutch Bros Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -132,15 +123,6 @@
       "layer": 1,
       "severity": "info",
       "company": "Jazz Pharmaceuticals plc",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "MEXICAN ECONOMIC DEVELOPMENT INC",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -211,17 +193,17 @@
     },
     {
       "layer": 1,
-      "severity": "warning",
-      "company": "Toyota Motor Corporation",
-      "field": "revenue_per_employee",
-      "message": "RPE $144,391,502 \u2014 unusually high",
-      "value": 144391502,
-      "expected": "< $50,000,000"
+      "severity": "info",
+      "company": "Vaxcyte, Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
     },
     {
       "layer": 1,
       "severity": "info",
-      "company": "Vaxcyte, Inc.",
+      "company": "AMC ENTERTAINMENT HOLDINGS, INC.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -239,7 +221,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "GILEAD SCIENCES, INC.",
+      "company": "Park Hotels & Resorts Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -276,6 +258,15 @@
       "layer": 1,
       "severity": "info",
       "company": "BERKSHIRE HATHAWAY INC",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "C. H. ROBINSON WORLDWIDE, INC.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -340,14 +331,32 @@
       "severity": "warning",
       "company": "Etsy",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~54)",
+      "message": "Composite 50 doesn't match dimensions (expected ~53)",
       "value": 50,
-      "expected": 54
+      "expected": 53
     },
     {
       "layer": 1,
       "severity": "info",
       "company": "EXELIXIS, INC.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Gaming & Leisure Properties, Inc.",
+      "field": "revenue_per_employee",
+      "message": "RPE $79,737,600 \u2014 unusually high",
+      "value": 79737600,
+      "expected": "< $50,000,000"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "Gaming & Leisure Properties, Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -376,9 +385,9 @@
       "severity": "warning",
       "company": "Goldman Sachs Group, Inc.",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~55)",
+      "message": "Composite 50 doesn't match dimensions (expected ~56)",
       "value": 50,
-      "expected": 55
+      "expected": 56
     },
     {
       "layer": 1,
@@ -418,24 +427,6 @@
     },
     {
       "layer": 1,
-      "severity": "warning",
-      "company": "HONDA MOTOR CO LTD",
-      "field": "revenue_per_employee",
-      "message": "RPE $118,916,028 \u2014 unusually high",
-      "value": 118916028,
-      "expected": "< $50,000,000"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "HONDA MOTOR CO LTD",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
       "severity": "info",
       "company": "HUNTINGTON BANCSHARES INC /MD/",
       "field": "data_sources",
@@ -457,9 +448,9 @@
       "severity": "warning",
       "company": "JPMorgan Chase & Co.",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~63)",
+      "message": "Composite 50 doesn't match dimensions (expected ~62)",
       "value": 50,
-      "expected": 63
+      "expected": 62
     },
     {
       "layer": 1,
@@ -511,36 +502,9 @@
       "severity": "warning",
       "company": "Microsoft Corporation",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~65)",
+      "message": "Composite 50 doesn't match dimensions (expected ~67)",
       "value": 50,
-      "expected": 65
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "MITSUBISHI UFJ FINANCIAL GROUP INC",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "MIZUHO FINANCIAL GROUP INC",
-      "field": "revenue_per_employee",
-      "message": "RPE $94,245,846 \u2014 unusually high",
-      "value": 94245846,
-      "expected": "< $50,000,000"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "MIZUHO FINANCIAL GROUP INC",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
+      "expected": 67
     },
     {
       "layer": 1,
@@ -563,15 +527,6 @@
     {
       "layer": 1,
       "severity": "warning",
-      "company": "Netflix",
-      "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~53)",
-      "value": 50,
-      "expected": 53
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
       "company": "Nike, Inc.",
       "field": "composite",
       "message": "Composite 50 doesn't match dimensions (expected ~67)",
@@ -580,39 +535,12 @@
     },
     {
       "layer": 1,
-      "severity": "info",
-      "company": "NIO Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "NOMURA HOLDINGS INC",
-      "field": "revenue_per_employee",
-      "message": "RPE $84,497,192 \u2014 unusually high",
-      "value": 84497192,
-      "expected": "< $50,000,000"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "NOMURA HOLDINGS INC",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
       "severity": "warning",
       "company": "NVIDIA",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~56)",
+      "message": "Composite 50 doesn't match dimensions (expected ~54)",
       "value": 50,
-      "expected": 56
+      "expected": 54
     },
     {
       "layer": 1,
@@ -627,24 +555,6 @@
       "layer": 1,
       "severity": "info",
       "company": "OR Royalties Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "ORIX CORP",
-      "field": "revenue_per_employee",
-      "message": "RPE $93,255,032 \u2014 unusually high",
-      "value": 93255032,
-      "expected": "< $50,000,000"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "ORIX CORP",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -679,17 +589,8 @@
     },
     {
       "layer": 1,
-      "severity": "warning",
-      "company": "Salesforce",
-      "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~63)",
-      "value": 50,
-      "expected": 63
-    },
-    {
-      "layer": 1,
       "severity": "info",
-      "company": "SERVICE CORP INTERNATIONAL",
+      "company": "REINSURANCE GROUP OF AMERICA INC",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -698,7 +599,25 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "SUMITOMO MITSUI FINANCIAL GROUP, INC.",
+      "company": "RENAISSANCERE HOLDINGS LTD",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Salesforce",
+      "field": "composite",
+      "message": "Composite 50 doesn't match dimensions (expected ~62)",
+      "value": 50,
+      "expected": 62
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "SERVICE CORP INTERNATIONAL",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -717,15 +636,6 @@
       "layer": 1,
       "severity": "info",
       "company": "UNITED BANKSHARES INC/WV",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Vale S.A.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -763,9 +673,9 @@
       "severity": "warning",
       "company": "Visa",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~54)",
+      "message": "Composite 50 doesn't match dimensions (expected ~53)",
       "value": 50,
-      "expected": 54
+      "expected": 53
     },
     {
       "layer": 1,
@@ -788,15 +698,6 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "XPENG INC.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -806,7 +707,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "AMC ENTERTAINMENT HOLDINGS, INC.",
+      "company": "ANTERO RESOURCES Corp",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -824,7 +725,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "ENBRIDGE INC",
+      "company": "CNX Resources Corp",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -860,7 +761,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "Park Hotels & Resorts Inc.",
+      "company": "Ovintiv Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -869,7 +770,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "PETROBRAS - PETROLEO BRASILEIRO SA",
+      "company": "Permian Resources Corp",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -878,20 +779,11 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "SASOL LTD",
+      "company": "RANGE RESOURCES CORP",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
       "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "Sony Group Corporation",
-      "field": "revenue_per_employee",
-      "message": "RPE $137,168,757 \u2014 unusually high",
-      "value": 137168757,
-      "expected": "< $50,000,000"
     },
     {
       "layer": 1,
@@ -923,25 +815,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "AMERICA MOVIL SAB DE CV/",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "Apollo Global Management, Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "ASE Technology Holding Co., Ltd.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -959,25 +833,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "Bilibili Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "Bumble Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "C. H. ROBINSON WORLDWIDE, INC.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -1021,33 +877,6 @@
     },
     {
       "layer": 1,
-      "severity": "warning",
-      "company": "Gaming & Leisure Properties, Inc.",
-      "field": "revenue_per_employee",
-      "message": "RPE $79,737,600 \u2014 unusually high",
-      "value": 79737600,
-      "expected": "< $50,000,000"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Gaming & Leisure Properties, Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "Alphabet Inc.",
-      "field": "composite",
-      "message": "Composite 48 doesn't match dimensions (expected ~40)",
-      "value": 48,
-      "expected": 40
-    },
-    {
-      "layer": 1,
       "severity": "info",
       "company": "Infosys Limited",
       "field": "data_sources",
@@ -1059,33 +888,6 @@
       "layer": 1,
       "severity": "info",
       "company": "Invitation Homes Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "LG Display Co., Ltd.",
-      "field": "revenue_per_employee",
-      "message": "RPE $464,602,817 \u2014 unusually high",
-      "value": 464602817,
-      "expected": "< $50,000,000"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "LG Display Co., Ltd.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Li Auto Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -1121,24 +923,6 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "REINSURANCE GROUP OF AMERICA INC",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "RENAISSANCERE HOLDINGS LTD",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "Rigetti Computing, Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -1157,34 +941,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "SIFY TECHNOLOGIES LTD",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "SpaceX",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Tencent Music Entertainment Group",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "UNITED MICROELECTRONICS CORP",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -1201,21 +958,12 @@
     },
     {
       "layer": 1,
-      "severity": "info",
-      "company": "ANTERO RESOURCES Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "CNX Resources Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
+      "severity": "warning",
+      "company": "Alphabet Inc.",
+      "field": "composite",
+      "message": "Composite 47 doesn't match dimensions (expected ~40)",
+      "value": 47,
+      "expected": 40
     },
     {
       "layer": 1,
@@ -1229,34 +977,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "Ovintiv Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Permian Resources Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "RANGE RESOURCES CORP",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Baidu, Inc.",
+      "company": "AppLovin Corp",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -1270,15 +991,6 @@
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
       "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "Taiwan Semiconductor Manufacturing Company Limited",
-      "field": "revenue_per_employee",
-      "message": "RPE $64,296,066 \u2014 unusually high",
-      "value": 64296066,
-      "expected": "< $50,000,000"
     },
     {
       "layer": 1,
@@ -1301,15 +1013,6 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "AppLovin Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "COGNIZANT TECHNOLOGY SOLUTIONS CORP",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -1327,12 +1030,48 @@
     },
     {
       "layer": 1,
-      "severity": "info",
-      "company": "Alibaba Group Holding Limited",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
+      "severity": "warning",
+      "company": "Substack",
+      "field": "composite",
+      "message": "Composite 50 doesn't match dimensions (expected ~54)",
+      "value": 50,
+      "expected": 54
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Nintendo",
+      "field": "composite",
+      "message": "Composite 50 doesn't match dimensions (expected ~53)",
+      "value": 50,
+      "expected": 53
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Zappos",
+      "field": "composite",
+      "message": "Composite 50 doesn't match dimensions (expected ~53)",
+      "value": 50,
+      "expected": 53
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Reuters / Thomson Reuters",
+      "field": "composite",
+      "message": "Composite 50 doesn't match dimensions (expected ~56)",
+      "value": 50,
+      "expected": 56
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Internet Archive",
+      "field": "composite",
+      "message": "Composite 50 doesn't match dimensions (expected ~72)",
+      "value": 50,
+      "expected": 72
     },
     {
       "layer": 2,
