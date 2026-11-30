@@ -56,23 +56,24 @@ NAME_MAP = {
     "ibm": ["international business machines"],
     "tiktok / bytedance": ["bytedance"],
     "meta / facebook": ["meta platforms"],
-    "activision blizzard (microsoft)": ["activision"],
+    "activision blizzard (microsoft)": ["microsoft"],  # owner's measured grade (decided 2026-11-29)
     "x / twitter": ["x corp", "twitter"],
-    "ring (amazon)": ["ring"],
-    "one medical (amazon)": ["one medical"],
+    "ring (amazon)": ["amazon"],  # owner's measured grade (decided 2026-11-29); "ring" matched BrightSpring
+    "one medical (amazon)": ["amazon"],  # owner's measured grade (decided 2026-11-29)
     "zara / inditex": ["inditex", "industria de diseno"],
     "37signals / basecamp": ["37signals", "basecamp"],
     "automattic / wordpress": ["automattic"],
     "ikea / ingka group": ["ikea", "ingka"],
-    "ben & jerry's": ["ben jerry", "ben & jerry", "unilever"],
+    "ben & jerry's": ["ben jerry", "ben & jerry"],  # The Magnum Ice Cream Company since Dec 2025, not Unilever
     "kellanova / wk kellogg": ["kellanova", "kellogg"],
     "block (square)": ["block"],
     "whole foods market": ["whole foods", "amazon"],
+    "zappos": ["amazon"],  # owner's measured grade (decided 2026-11-29)
     "ups": ["united parcel"],
     "exxonmobil": ["exxon mobil"],
     "lowe's": ["lowes", "lowe"],
     "mcdonald's": ["mcdonald"],
-    "trader joe's": ["trader joe", "aldi"],
+    "trader joe's": ["trader joe"],  # owned by Aldi Nord; ALDI in the US is Aldi Sud
     "annie's homegrown": ["annies", "annie", "general mills"],
     "burt's bees": ["burts bees", "burt", "clorox"],
     "newman's own": ["newmans own", "newman"],
@@ -112,7 +113,7 @@ NAME_MAP = {
     "valve corporation": ["valve corp"],
     "the new york times": ["new york times"],
     "the guardian": ["guardian media", "guardian news"],
-    "fidelity investments": ["fidelity", "fmr"],
+    "fidelity investments": [],  # FMR LLC, private; "fidelity" matched Fidelity National Financial
     "vanguard": ["vanguard group"],
     "seventh generation": ["seventh gen", "unilever"],
     "kaiser permanente": ["kaiser"],
@@ -128,36 +129,75 @@ NAME_MAP = {
 }
 
 
+import re
+
+_SEED_TRAILING = {"inc", "incorporated", "corp", "corporation", "co", "company", "companies", "ltd",
+                  "limited", "plc", "llc", "lp", "holdings", "holding", "group", "sa", "nv", "ag", "ab",
+                  "se", "de", "md", "mn", "ut", "ma", "new"}
+
+
+def _raw_words(name):
+    """Lower-case words of the raw name; apostrophes dropped so "Lowe's" is "lowes"."""
+    s = (name or "").lower().replace("\u2019", "").replace("'", "")
+    for a, b in (("p.l.c.", "plc"), ("n.v.", "nv"), ("s.a.", "sa"), ("a.g.", "ag")):
+        s = s.replace(a, b)
+    return [w for w in re.split(r"[^a-z0-9]+", s) if w]
+
+
+def _seed_tokens(name):
+    """_raw_words without a leading "the" or trailing corporate words."""
+    t = _raw_words(name)
+    while t and t[0] == "the":
+        t = t[1:]
+    while t and t[-1] in _SEED_TRAILING:
+        t = t[:-1]
+    return t
+
+
 def find_match(seed_name, pipeline_names):
-    """Try to match a seed company to an existing pipeline company."""
+    """Match a seed company to a pipeline company, or return None.
+
+    2026-11-29: exact normalized name, then NAME_MAP by exact key, then whole-word prefix, then
+    joined prefix. The raw-substring and first-word fallbacks paired 17 seeds with unrelated
+    companies (Wikimedia -> ATI Inc, Associated Press -> Associated Banc-Corp) and handed their
+    domains over. FINDING-the-seed-matcher-paired-17-seeds-with-unrelated-companies-and-ap-is-a-fossil.md
+    """
     norm_seed = normalize(seed_name)
-    
+
     # Direct normalized match
-    for pname, pdata in pipeline_names.items():
+    for pname in pipeline_names:
         if norm_seed == normalize(pname):
             return pname
-    
-    # Check NAME_MAP
+
+    # NAME_MAP: only when the seed IS the key; each value must begin the company's name as whole
+    # words, tried in the listed order.
     for map_key, map_vals in NAME_MAP.items():
-        if norm_seed == normalize(map_key) or any(v in norm_seed for v in map_vals):
+        if norm_seed != normalize(map_key):
+            continue
+        for v in map_vals:
+            vt = _seed_tokens(v)
             for pname in pipeline_names:
-                pnorm = normalize(pname)
-                if any(v in pnorm for v in map_vals):
+                pt = _seed_tokens(pname)
+                if vt and (pt[:len(vt)] == vt or (len("".join(vt)) >= 6 and "".join(pt).startswith("".join(vt)))):
                     return pname
-    
-    # Substring match (seed name contained in pipeline name or vice versa)
-    for pname in pipeline_names:
-        pnorm = normalize(pname)
-        if len(norm_seed) >= 4 and (norm_seed in pnorm or pnorm in norm_seed):
-            return pname
-    
-    # First word match (for simple names like "Shell", "Toyota", "Nintendo")
-    first_word = norm_seed.split()[0] if norm_seed.split() else ""
-    if len(first_word) >= 4:
+        break  # no listed value found: fall through to the whole-word rules
+
+    # Whole-word prefix: one name's words begin the other's ("Microsoft" / "Microsoft Corporation").
+    st = _seed_tokens(seed_name)
+    if st:
         for pname in pipeline_names:
-            if first_word == normalize(pname).split()[0]:
+            pt = _seed_tokens(pname)
+            if not pt:
+                continue
+            short = st if len(st) <= len(pt) else pt
+            if (len(short) >= 2 or len("".join(short)) >= 4) and (pt[:len(st)] == st or st[:len(pt)] == pt):
                 return pname
-    
+        # Joined prefix, 5+ letters ("ExxonMobil" / "Exxon Mobil Corporation").
+        sd = "".join(st)
+        if len(sd) >= 5:
+            for pname in pipeline_names:
+                if "".join(_seed_tokens(pname)).startswith(sd):
+                    return pname
     return None
 
 
