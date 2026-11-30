@@ -63,9 +63,16 @@ def merge(backup_path, fresh_path, output_path):
             fresh_by_key[k] = c
 
     carried, fossils = [], []
+    # 2026-11-29: merge_seed rebuilds every seed row from seed-data.js each night, so a seed
+    # row missing tonight was matched to its owner or removed, and carrying yesterday's copy
+    # makes a fossil (AP's uncapped 60). Only when tonight has no seed rows at all is it kept.
+    _fresh_has_seeds = any(x.get("_source") == "seed" for x in fresh)
     for c in backup:
         k = key(c)
         if not k or k in fresh_by_key:
+            continue
+        if _fresh_has_seeds and c.get("_source") == "seed":
+            fossils.append(c)
             continue
         v = c.get("spec_version")
         if v is None or v == spec:
