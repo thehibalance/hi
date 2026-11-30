@@ -2,9 +2,9 @@ name: Daily HI. Pipeline
 
 on:
   schedule:
-    # Daily at 6:00 AM UTC (midnight CST / 1:00 AM CDT).
+    # Daily at 05:23 UTC (11:23 PM CST). Not on the hour: GitHub delays or drops top-of-hour schedules under load; at :00 runs started 9-11h late.
     # Cron does not observe DST, so this drifts by an hour in summer. That is fine.
-    - cron: '0 6 * * *'
+    - cron: '23 5 * * *'
   workflow_dispatch:
     inputs:
       force_refresh:
