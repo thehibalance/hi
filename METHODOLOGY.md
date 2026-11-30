@@ -30,7 +30,7 @@
 4. [Gold HI Grade — the v1.1.0 gate](#4-gold-hi-grade--the-v110-gate)
 5. [The AI-HI Balance principle](#5-the-ai-hi-balance-principle)
 6. [Humanwashing™, AHI™, and PHI](#6-humanwashing-ahi-and-phi)
-7. [The data sources](#7-the-data-sources--41-integrated-21-contributing)
+7. [The data sources](#7-the-data-sources--41-integrated-19-contributing)
 8. [What we measure vs. what we don't](#8-what-we-measure-vs-what-we-dont)
 9. [Open source and how to verify](#9-open-source-and-how-to-verify)
 
@@ -121,7 +121,7 @@ A company can score well on all five while being deeply AI-enabled. That's the p
 
 Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.15.0) scores **18 sub-signals**. Six more (H.4, N.1, N.3, N.4, N.5, U.5) are defined in the spec and contribute nothing yet.
 
-For the median company, only **2 of those 18** have direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
+For the median company, only **1 of those 18** has direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
 
 ### H — Human Consciousness (4 sub-signals)
 
@@ -133,7 +133,7 @@ For the median company, only **2 of those 18** have direct evidence about that c
 ### U — Understanding & Empathy (4 sub-signals)
 
 - **U.1 Customer Empathy** — how a company resolves complaints, measured against CFPB's own published relief rate for each product it sells (Consumer Response Annual Report, Table 1), matched to the regulator's registered entity names, with a 100-complaint floor per company-product below which no score is given either way. Complaint *volume* is disclosed beside the score and never folded into it (v1.10.0). BBB ratings where available.
-- **U.2 Worker Empathy** — Glassdoor employee ratings, OSHA violation severity, DOL wage/hour enforcement, BLS industry wage benchmarks.
+- **U.2 Worker Empathy** — worker safety: the lost-time injury rate from OSHA's Injury Tracking Application (Form 300A), measured against BLS's rate for each establishment's industry at its size. Where OSHA has no record for a company, including the industries OSHA exempts from recordkeeping, U.2 is recorded as no measurement, never as safe.
 - **U.3 Relational Integrity** — HRC Corporate Equality Index, Disability:IN DEI Index, EEOC discrimination charges, B Corp certification for stakeholder treatment.
 - **U.4 Simulated Empathy Detection** — a 15-entry industry automation table blended 40/30/30 with Glassdoor culture and overall ratings **where a Glassdoor record exists**, which is about 37 of ~1,140 companies. For everyone else it is the industry constant alone, which is why v1.7.0 stopped counting it as evidence.
 
@@ -276,7 +276,7 @@ Humanwashing is the practice of selling human craft while operating algorithmica
 
 **How we detect it:** Revenue-per-employee (RPE) compared to the measured median for the company's SIC code, computed from the scored universe. A company at 1-2× its industry median is normal. A company at 4× or more triggers the humanwashing flag. The first version of this compared against baselines that were wrong for several industries and produced 37 false accusations; they were cleared in v1.3.0 and the recalibration is in the commit history.
 
-**Why it matters:** If a coffee brand sells its product with stories of farmers and small roasters, but their RPE is 8× the industry median, something doesn't add up. Either the "handcrafted" story is aspirational marketing covering extensive automation, or the company is extracting value at a rate that the "small, human" narrative disguises.
+**Retired (November 2026).** This flag (HW.1) is no longer published. It fired exactly where the engine already calls the revenue-per-employee ratio not credible, and of its 111 flags, 32 were revenue in another currency printed as dollars and the rest were business models (refiners, distributors, royalty companies), not claims. Humanwashing is a claim. The original description is kept for the record. **Why it mattered:** If a coffee brand sells its product with stories of farmers and small roasters, but their RPE is 8× the industry median, something doesn't add up. Either the "handcrafted" story is aspirational marketing covering extensive automation, or the company is extracting value at a rate that the "small, human" narrative disguises.
 
 **How it flows:** The humanwashing flag penalizes H.1 (Workforce Valuation) directly. A flagged company cannot earn a high H.1 score no matter what other signals are present.
 
@@ -311,14 +311,14 @@ A company can be clean on all three. Many are. A company can be compromised on j
 
 ---
 
-## 7. The data sources — 41 integrated, 21 contributing
+## 7. The data sources — 41 integrated, 19 contributing
 
-41 public data sources are integrated. **18 of them currently contribute to a published score**; the
+41 public data sources are integrated. **19 of them currently contribute to a published score**; the
 rest are wired up but not yet producing data for any company, and we count them separately rather
 than implying every source feeds every grade. The contributing count is served live at
 [/api/v1/stats](https://api.thehibalance.org/api/v1/stats) and checked against the scores in CI.
 
-- **13 government & federal agencies** (SEC, EPA, CFPB, FEC, FTC, EEOC — contributing; BLS, FDA, CPSC, OSHA, DOL, NHTSA, USPTO — integrated, not yet producing) — collected nightly
+- **13 government & federal agencies** (SEC, EPA, CFPB, FEC, FTC, EEOC, OSHA — contributing, with BLS supplying OSHA's industry comparison; FDA, CPSC, DOL, NHTSA, USPTO — integrated, not yet producing) — collected nightly
 - **7 financial & corporate sources** (Yahoo Finance, Finnhub, FMP, FRED, OpenCorporates, NewsAPI, CEO monitoring) — live API
 - **17 public datasets** (Glassdoor, HRC CEI, Disability:IN DEI, CDP Climate/Water/Forests, GRI, SBTi, IRS 990, WARN Act, iFixit, BBB, HIBP, Alpha Vantage, layoff tracking, industry deforestation risk, industry RPE medians) — quarterly refresh
 - **5 certification partners** (B Corp, Fair Trade USA/International, USDA Organic, Climate Neutral, 1% for the Planet) — quarterly manual review

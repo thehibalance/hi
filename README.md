@@ -22,7 +22,7 @@
 
 For 500 years we've made decisions using four filters: **cost, time, convenience, risk.** We left out a fifth — **human intelligence**: does a company keep people in the decisions that affect people? Not "does this company feel ethical?" but _"does it treat humans well in ways that leave a data trail?"_
 
-**HI Grade** measures how human a company is across five dimensions. Every company gets a score from 0 to 100, built from 18 active sub-signals and public data: 18 sources feed today's scores, out of 41 registered. Zero AI in the scoring engine. Zero pay-to-play. Every pipeline-scored company can be reconstructed from public data.
+**HI Grade** measures how human a company is across five dimensions. Every company gets a score from 0 to 100, built from 18 active sub-signals and public data: 19 sources feed today's scores, out of 41 registered. Zero AI in the scoring engine. Zero pay-to-play. Every pipeline-scored company can be reconstructed from public data.
 
 Whether you're shopping, investing, hiring, researching, or building, HI Grade gives you one number with full audit trail.
 
@@ -159,13 +159,13 @@ This is why Lockheed Martin's composite dropped from 69 to 53 when weapons HD sh
 
 ## Public Data, Zero AI
 
-Free and public, apart from one paid financial feed (FMP). No purchased ratings. No pay-to-play. No LLMs. **18 sources feed today's scores; 41 are registered.**
+Free and public, apart from one paid financial feed (FMP). No purchased ratings. No pay-to-play. No LLMs. **19 sources feed today's scores; 41 are registered.**
 
 | | Sources |
 |---|---|
-| ✅ **In scores today** (examples) | SEC EDGAR, EPA ECHO, CFPB, FTC, FEC, EEOC, FMP, Yahoo Finance, Glassdoor, HRC CEI, Disability:IN, CDP, GRI, SBTi, BBB, iFixit, B Corp, USDA Organic |
+| ✅ **In scores today** (examples) | SEC EDGAR, EPA ECHO, CFPB, OSHA (with BLS industry rates), FTC, FEC, EEOC, FMP, Yahoo Finance, Glassdoor, HRC CEI, Disability:IN, CDP, GRI, SBTi, BBB, iFixit, B Corp, USDA Organic |
 | 🔧 **Withheld or rebuilding** (v1.5.1) | FDA (matching broken — withdrawn), HIBP (re-matching by domain, company by company) |
-| ⏳ **Integrated, not yet producing data** | OSHA, DOL, USPTO, CPSC, NHTSA, BLS, IRS 990, WARN Act, Layoffs.fyi, FRED, OpenCorporates, NewsAPI, Alpha Vantage, Finnhub |
+| ⏳ **Integrated, not yet producing data** | DOL, USPTO, CPSC, NHTSA, BLS, IRS 990, WARN Act, Layoffs.fyi, FRED, OpenCorporates, NewsAPI, Alpha Vantage, Finnhub |
 
 **Some of these are curated, not live.** FTC actions (15 companies), EEOC actions (13), CEO pay
 ratios (44), BBB ratings (27), GRI reporting (34), SBTi targets (28) and IRS 990 charity levels (16)
@@ -195,7 +195,7 @@ We publish what we haven't solved yet — because a transparency framework that 
 **Current state (v1.15.0):**
 
 - **No sub-signal is fully grounded yet.** 11 are PARTIAL (authoritative data, tier cutoffs we chose) and 8 are UNGROUNDED. Grounding them is the research priority.
-- **Most scores rest on partial data.** The median company has real data behind **2 of 18**
+- **Most scores rest on partial data.** The median company has real data behind **1 of 18**
   sub-signals (mean 4.7); the rest are neutral 50s or industry priors, which pulls scores toward
   the middle. That figure used to read 7 of 19. It was wrong: we were counting our own industry
   lookup tables as evidence about the company. v1.6.0 stopped. No score changed — only the honesty
@@ -211,7 +211,7 @@ We publish what we haven't solved yet — because a transparency framework that 
   1.2.1 since March, because the nightly merge could only ever add companies, never retire
   them. It can retire them now.
 - **The floor rule is a cliff.** A dimension at 42.1 keeps the full composite; at 41.9 the composite is capped at 50.
-- **About 95 companies carry hand-entered seed data** (`Manual Scoring` in the API). Those parts of their scores aren't reproducible from the pipeline.
+- **89 companies carry hand-entered seed data** (`Manual Scoring` in the API), mostly private companies. Those parts of their scores aren't reproducible from the pipeline, with two exceptions: where OSHA measured a seed company, its worker-safety value (U.2) is OSHA's number, and the floor rule caps seed grades exactly as it caps every other. Brands owned by a scored company show their owner's grade.
 - **Customer-complaint data covers 37 companies.** CFPB only regulates consumer financial
   services, so most companies have no complaint record and score a neutral 50 on U.1 and M.1.
   Coverage is not a judgment about them.
