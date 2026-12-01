@@ -184,9 +184,9 @@ Companies change. HI Grade is built to move with them. The Heartbeat watches for
 - **News coverage** (NewsAPI)
 - **Insider trading and CEO changes** (Finnhub)
 
-Decay levels: **Stable → Watch → Warning → Critical**. When a company announces mass layoffs, its latest 10-K can show the pre-layoff workforce for months. The Heartbeat exists so the score doesn't wait for the next annual filing.
+Decay levels: **Stable → Watch → Warning → Critical**. When a company announces mass layoffs, its latest 10-K can show the pre-layoff workforce for months. The Heartbeat exists so that news doesn't wait for the next annual filing: its level is published as a separate alert (Heartbeat alerts and the `/heartbeat` API) and blocks the Balanced badge through the momentum gate. Since December 2026 it no longer changes the score itself, because its decay index counts filings and news mentions, which track a company's size and press coverage rather than its conduct.
 
-**Today:** the SEC feed is live; WARN, NewsAPI and Finnhub are integrated but not yet producing data.
+**Today:** the SEC 8-K feed, NewsAPI and Finnhub are producing data; WARN is integrated but reaches no company yet.
 
 ## Known Limitations
 
