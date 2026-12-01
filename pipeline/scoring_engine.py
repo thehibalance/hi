@@ -964,7 +964,12 @@ def score_h_dimension(sec_h, job_data, industry, patents=None):
                       "media": 55, "telecom": 40, "energy": 50, "default": 50}
     INDUSTRY_DERIVED.add("H.2")
     if "Industry" not in sources_used: sources_used.append("Industry")
-    scores["H.2"] = round(craft_defaults.get(industry, 50), 1)
+    # 2026-12-01: H.2 withheld (decided by Aaron: "the most transparent"). craft_defaults is a
+    # hand-set table of seven industry values (tech and telecom 40, below the floor line; healthcare
+    # 70) and measured no company. Clean 50, ABSENCE_DERIVED, until a source measures craft.
+    scores["H.2"] = 50
+    INDUSTRY_DERIVED.discard("H.2")
+    ABSENCE_DERIVED.add("H.2")
     
     # H.3 Human Decision Depth — deterministic heuristic
     # More humans per $B revenue = more human decisions. Deeper org = more human judgment.
