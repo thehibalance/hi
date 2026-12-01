@@ -1983,6 +1983,10 @@ def compute_algo_harm(ticker):
 def score_company(company_name, ticker="", sec_data=None, epa_data=None,
                   cdp_data=None, job_data=None, glassdoor_data=None,
                   subsignal_data=None):
+    # 2026-12-01: jobs file retired from scoring (decided by Aaron). data/jobs/all_companies.json is
+    # 37 hand-scored rows last changed 2026-04-14; one adjusted_score fed H.1, H.5 again, HW.3 and the
+    # source count. FINDING-the-jobs-source-is-a-37-row-file-from-april-and-its-hand-scores-count-twice.md
+    job_data = None
     INDUSTRY_DERIVED.clear()
     ABSENCE_DERIVED.clear()
     sic = sec_data.get("n_signals", {}).get("sic", "") if sec_data else ""
