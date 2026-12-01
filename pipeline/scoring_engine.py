@@ -2101,8 +2101,11 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     # Replaces the previous practice of separate index-level filters with
     # score-as-ground-truth.
     decay_pen = compute_decay_penalty(ticker)
-    if decay_pen["has_decay"]:
-        D_H = clamp(D_H + decay_pen["penalties"]["H"])
+    # 2026-12-01: the decay penalty no longer changes the score (decided by Aaron). The decay index
+    # counts routine 8-K filings and news keywords, tracks company size, and put about 96 of the 104
+    # companies with D_H under 42 below the floor. decay_pen is still computed so decay_level and
+    # decay_index are recorded and published beside the grade as an alert.
+    # MEASUREMENT-decay-penalises-143-companies-on-routine-8k-counts-and-news-keywords.md
 
     # Round dimensions after all adjustments
     D_H, D_U, D_M, D_A, D_N = round_score(D_H), round_score(D_U), round_score(D_M), round_score(D_A), round_score(D_N)
