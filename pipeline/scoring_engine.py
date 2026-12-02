@@ -1487,6 +1487,10 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     sources_used = []
     ss = subsignals or {}
     cdp_a = cdp_data.get("a_signals", {}) if cdp_data else {}
+    # CDP withheld 2026-12-02 (decided by Aaron). data/cdp/all_companies.json is a hand transcription of the 2024
+    # cycle, frozen since April, with no per-record link, and it contradicts itself (Chevron F yet
+    # "responder"). Until a maintained CDP source replaces it, its signals are not read.
+    cdp_a = {}
 
     # A.1 Energy & Emissions — CDP climate (strongest), then certification-grounded
     # signals (Climate Neutral = measured + offset emissions; 1% for the Planet = revenue
@@ -1645,6 +1649,10 @@ def score_n_dimension(sec_n, cdp_data, epa_data, industry, gri=None):
     # Only N.2 (Reporting Quality via CDP) and N.5 (Filing Discipline via SEC) remain.
 
     cdp_n = cdp_data.get("n_signals", {}) if cdp_data else {}
+    # CDP withheld 2026-12-02 (decided by Aaron). data/cdp/all_companies.json is a hand transcription of the 2024
+    # cycle, frozen since April, with no per-record link, and it contradicts itself (Chevron F yet
+    # "responder"). Until a maintained CDP source replaces it, its signals are not read.
+    cdp_n = {}
     if cdp_n.get("cdp_non_responder") is True:
         # Only penalize large companies — small companies may not have resources for CDP
         scores["N.2"] = 30  # Mild penalty, not 5
