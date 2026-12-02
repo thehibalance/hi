@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-01T18:23:21.440912",
-  "total_issues": 164,
+  "timestamp": "2026-12-02T00:51:46.735064",
+  "total_issues": 163,
   "critical": 0,
-  "warnings": 63,
+  "warnings": 62,
   "info": 101,
   "blocked": false,
   "stats": {
     "total_companies": 1135,
     "avg_composite": 51.5,
-    "stdev": 5.9,
+    "stdev": 5.8,
     "min_score": 13,
     "max_score": 85,
     "pct_90_100": 0.0,
-    "pct_40_70": 96.2,
+    "pct_40_70": 96.3,
     "pct_0_20": 0.4,
     "gold_count": 0,
     "gold_pct": 0.0,
@@ -33,6 +33,15 @@
       "layer": 1,
       "severity": "info",
       "company": "VERTEX PHARMACEUTICALS INC / MA",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "AMC ENTERTAINMENT HOLDINGS, INC.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -113,6 +122,15 @@
     {
       "layer": 1,
       "severity": "info",
+      "company": "FIGS, Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
       "company": "Genpact LTD",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -140,7 +158,25 @@
     {
       "layer": 1,
       "severity": "info",
+      "company": "Live Nation Entertainment, Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
       "company": "NEUROCRINE BIOSCIENCES INC",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "Park Hotels & Resorts Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -212,42 +248,6 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "AMC ENTERTAINMENT HOLDINGS, INC.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "FIGS, Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Live Nation Entertainment, Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Park Hotels & Resorts Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "Warner Music Group Corp.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -259,9 +259,9 @@
       "severity": "warning",
       "company": "Alphabet Inc.",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~55)",
+      "message": "Composite 50 doesn't match dimensions (expected ~56)",
       "value": 50,
-      "expected": 55
+      "expected": 56
     },
     {
       "layer": 1,
@@ -394,9 +394,9 @@
       "severity": "warning",
       "company": "General Motors Company",
       "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~62)",
+      "message": "Composite 50 doesn't match dimensions (expected ~61)",
       "value": 50,
-      "expected": 62
+      "expected": 61
     },
     {
       "layer": 1,
@@ -517,12 +517,12 @@
     },
     {
       "layer": 1,
-      "severity": "warning",
-      "company": "Meta Platforms, Inc.",
-      "field": "composite",
-      "message": "Composite 50 doesn't match dimensions (expected ~54)",
-      "value": 50,
-      "expected": 54
+      "severity": "info",
+      "company": "Match Group, Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
     },
     {
       "layer": 1,
@@ -716,106 +716,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "CNX Resources Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "EQUINOR ASA",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Matador Resources Co",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Match Group, Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Ovintiv Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Permian Resources Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "RANGE RESOURCES CORP",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "VALVOLINE INC",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "warning",
-      "company": "Viper Energy, Inc.",
-      "field": "headcount",
-      "message": "Zero headcount \u2014 data source may have failed",
-      "value": 0,
-      "expected": "> 0"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "Viper Energy, Inc.",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
       "company": "AppLovin Corp",
-      "field": "data_sources",
-      "message": "Only 1 data source \u2014 score may be unreliable",
-      "value": 1,
-      "expected": ">= 2"
-    },
-    {
-      "layer": 1,
-      "severity": "info",
-      "company": "AST SpaceMobile, Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -842,6 +743,15 @@
     {
       "layer": 1,
       "severity": "info",
+      "company": "CNX Resources Corp",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
       "company": "COGNIZANT TECHNOLOGY SOLUTIONS CORP",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
@@ -851,7 +761,7 @@
     {
       "layer": 1,
       "severity": "info",
-      "company": "Diamondback Energy, Inc.",
+      "company": "EQUINOR ASA",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -878,7 +788,34 @@
     {
       "layer": 1,
       "severity": "info",
+      "company": "Matador Resources Co",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "Ovintiv Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
       "company": "PDD Holdings Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "Permian Resources Corp",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -897,6 +834,15 @@
       "layer": 1,
       "severity": "info",
       "company": "QuantumScape Corp",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "RANGE RESOURCES CORP",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -941,7 +887,52 @@
     {
       "layer": 1,
       "severity": "info",
+      "company": "VALVOLINE INC",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "warning",
+      "company": "Viper Energy, Inc.",
+      "field": "headcount",
+      "message": "Zero headcount \u2014 data source may have failed",
+      "value": 0,
+      "expected": "> 0"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "Viper Energy, Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
       "company": "Wipro Limited",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "AST SpaceMobile, Inc.",
+      "field": "data_sources",
+      "message": "Only 1 data source \u2014 score may be unreliable",
+      "value": 1,
+      "expected": ">= 2"
+    },
+    {
+      "layer": 1,
+      "severity": "info",
+      "company": "Diamondback Energy, Inc.",
       "field": "data_sources",
       "message": "Only 1 data source \u2014 score may be unreliable",
       "value": 1,
@@ -961,8 +952,8 @@
       "severity": "warning",
       "company": "Philip Morris International Inc.",
       "field": "composite",
-      "message": "Composite 45 doesn't match dimensions (expected ~40)",
-      "value": 45,
+      "message": "Composite 44 doesn't match dimensions (expected ~40)",
+      "value": 44,
       "expected": 40
     },
     {
@@ -1105,7 +1096,7 @@
       "severity": "warning",
       "company": "samsung",
       "field": "M_sources",
-      "message": "Dimension M has only 1 source(s) but extreme scores: {'M.3': 93}",
+      "message": "Dimension M has only 1 source(s) but extreme scores: {'M.3': 90}",
       "value": 1,
       "expected": ">= 2 for extreme values"
     },
