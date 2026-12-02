@@ -1295,6 +1295,14 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
     # v1.2v UNIFORM: All 4 active sub-signals weighted equally at 0.25.
     # Adjustments (EEOC, OSHA, DOL, BBB, AHI penalty) apply downstream.
     # U.5 = Moral Courage deferred (target v1.3) per canonical spec.
+    # industry tables withheld 2026-12-01 (decided by Aaron, as #113 did for H.2). These values came from
+    # per-industry lookup tables, not from the company, and caused 33 of the 34 A floor caps.
+    # A value from a measured path is never marked INDUSTRY_DERIVED and is kept.
+    for _k in ['U.4']:
+        if _k in INDUSTRY_DERIVED:
+            scores[_k] = 50
+            INDUSTRY_DERIVED.discard(_k)
+            ABSENCE_DERIVED.add(_k)
     D_U = 0.25*scores["U.1"] + 0.25*scores["U.2"] + 0.25*scores["U.3"] + 0.25*scores["U.4"]
     return round_score(D_U), scores, sources_used
 
@@ -1609,6 +1617,14 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     # v1.2v UNIFORM: All 4 active sub-signals weighted equally at 0.25.
     # Was 0.30/0.25/0.20/0.25. SBTi bonus applies downstream.
     # A is a 4-signal dimension in v1.2.0 — no A.5 in canonical spec.
+    # industry tables withheld 2026-12-01 (decided by Aaron, as #113 did for H.2). These values came from
+    # per-industry lookup tables, not from the company, and caused 33 of the 34 A floor caps.
+    # A value from a measured path is never marked INDUSTRY_DERIVED and is kept.
+    for _k in ['A.1', 'A.3', 'A.4']:
+        if _k in INDUSTRY_DERIVED:
+            scores[_k] = 50
+            INDUSTRY_DERIVED.discard(_k)
+            ABSENCE_DERIVED.add(_k)
     D_A = 0.25*scores["A.1"] + 0.25*scores["A.2"] + 0.25*scores["A.3"] + 0.25*scores["A.4"]
     return round_score(D_A), scores, list(set(sources_used))
 
