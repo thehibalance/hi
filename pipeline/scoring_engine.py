@@ -1526,6 +1526,10 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     if sbti is not None and isinstance(sbti, dict):
         a1_adj = sbti.get("A.1_adj", 0)
         if a1_adj != 0:
+            # SBTi adjusts a neutral base, not an industry table: completes #115 (2026-12-02). Before, energy 30 plus an
+            # SBTi adjustment was published as measured (CVX A.1 0).
+            if "A.1" in INDUSTRY_DERIVED:
+                scores["A.1"] = 50
             scores["A.1"] = clamp(scores["A.1"] + a1_adj)
             if "SBTi" not in sources_used: sources_used.append("SBTi")
             INDUSTRY_DERIVED.discard("A.1")
@@ -1584,6 +1588,11 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     # A.4 Product Lifecycle — iFixit hardware scores (strongest), then certification-grounded
     # signals (B Corp Environment + Fair Trade + USDA Organic + Climate Neutral), then CDP forests, then default.
     hw_score = ss.get("hardware", {}).get("A.4")
+    # Industry-table A.4 from subsignal_pipelines is no score: completes #115 (2026-12-02). score_hardware returns
+    # HARDWARE_INDUSTRY_DEFAULTS[industry] with source "Industry" when iFixit has none; taken here it
+    # went unmarked and pre-empted certifications and CDP Forests. Fall through to the measured paths.
+    if hw_score is not None and ((ss or {}).get("hardware") or {}).get("source") == "Industry":
+        hw_score = None
     if hw_score is not None:
         scores["A.4"] = hw_score
         hw_src = ss.get("hardware", {}).get("source", "iFixit")
