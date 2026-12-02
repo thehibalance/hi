@@ -2090,6 +2090,9 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     
     # ═══ ALGORITHMIC HARM INDEX — Cross-cutting penalty ═══
     algo_harm = compute_algo_harm(ticker)
+    # Algorithmic Harm Index out of the score on 2026-12-01: five hand-typed judgments per ticker (ALGO_HARM_DATA, 2026-03-19), no sources or dates.
+    # Flags and components are still computed and published as context; no penalty is applied.
+    algo_harm["penalties"] = {k: 0 for k in algo_harm["penalties"]}
     if algo_harm["has_harm"]:
         p = algo_harm["penalties"]
         D_H = clamp(D_H + p["H"])
@@ -2101,6 +2104,9 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     # Public-record harm: settlements, deaths, concealment.
     # Same pattern as AHI but only M dimension (harm = market/product issue).
     harm_doc = compute_harm_penalty(ticker, company_name)
+    # Harm Documentation out of the score on 2026-12-01: a hand-curated file frozen since April, unbounded penalties (to -102), industry-wide death counts.
+    # Flags and components are still computed and published as context; no penalty is applied.
+    harm_doc["penalties"] = {k: 0 for k in harm_doc["penalties"]}
     if harm_doc["has_harm"]:
         D_M = clamp(D_M + harm_doc["penalties"]["M"])
 
