@@ -2320,8 +2320,25 @@ def main():
     print("=" * 60)
 
     all_scores = []
+    # each company scored once (2026-12-02). Before, every name key was scored on its own and the dedupe
+    # below kept whichever record had more data_sources, discarding the other whole: Alphabet published
+    # either its SEC side or its Glassdoor side, and a change to any source could flip which. Now keys
+    # are grouped by ticker (share classes mapped to one) and each group is scored once, taking for each
+    # source the first good match among its keys.
+    _SHARE_CLASS = {"GOOG": "GOOGL", "Z": "ZG", "FOX": "FOXA", "NWS": "NWSA", "BRK.A": "BRK.B", "BRK-A": "BRK.B",
+                    "BRK-B": "BRK.B", "LEN.B": "LEN", "LEN-B": "LEN", "HEI.A": "HEI", "HEI-A": "HEI",
+                    "BF.A": "BF.B", "BF-A": "BF.B", "BF-B": "BF.B", "MOG.B": "MOG.A", "MOG-B": "MOG.A",
+                    "MOG-A": "MOG.A", "CMCSK": "CMCSA", "FB": "META"}
+
+    def _better(a, b):
+        if a and not (isinstance(a, dict) and a.get("error")):
+            return a
+        if b and not (isinstance(b, dict) and b.get("error")):
+            return b
+        return a or b
+
+    _groups, _order = {}, []
     for company_lower in sorted(all_companies):
-        # Get ticker from any source
         ticker = ""
         norm = normalize_name(company_lower)
         for idx in [sec_idx, epa_idx, cdp_idx, job_idx, gd_idx]:
@@ -2343,9 +2360,7 @@ def main():
                 name = source.get("company", name)
                 ticker = _prefer_ticker(ticker, source.get("ticker"))
 
-        # Apply canonical name for known duplicates
         name_check = name.lower().strip()
-        # Try progressively shorter versions
         for check in [
             name_check,
             name_check.split(',')[0].strip(),
@@ -2360,6 +2375,28 @@ def main():
         if sec and sec.get("error") and not any([epa, cdp, job, gd]):
             continue
 
+        ticker = _SHARE_CLASS.get((ticker or "").upper(), ticker)
+        gkey = ("ticker", ticker.upper()) if ticker else ("name", company_lower)
+        if gkey not in _groups:
+            _groups[gkey] = {"name": name, "ticker": ticker, "src": [sec, epa, cdp, job, gd], "keys": [company_lower]}
+            _order.append(gkey)
+        else:
+            _g = _groups[gkey]
+            _g["keys"].append(company_lower)
+            if not _better(_g["src"][0], None) and _better(sec, None):
+                _g["name"] = name          # the official (SEC) name wins over a Glassdoor or CDP label
+            _g["src"] = [_better(a, b) for a, b in zip(_g["src"], [sec, epa, cdp, job, gd])]
+
+    _merged = [_groups[k] for k in _order if len(_groups[k]["keys"]) > 1]
+    print(f"\n  Name variants scored as one company: {len(_merged)} groups")
+    for _g in _merged:
+        _have = [n for n, s in zip(["SEC", "EPA", "CDP", "jobs", "Glassdoor"], _g["src"]) if s and not (isinstance(s, dict) and s.get("error"))]
+        print(f"    {_g['ticker']:8s} {_g['name'][:30]:30s} keys {_g['keys']}  sources {_have}")
+
+    for gkey in _order:
+        _g = _groups[gkey]
+        name, ticker = _g["name"], _g["ticker"]
+        sec, epa, cdp, job, gd = _g["src"]
         result = score_company(name, ticker, sec, epa, cdp, job, gd)
         all_scores.append(result)
         sources = ", ".join(result["data_sources"])
