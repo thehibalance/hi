@@ -481,6 +481,8 @@ def _load_bcorp_data():
 
 def _get_bcorp_record(ticker, company_name):
     """Return B Corp record for a company if certified, else None."""
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_bcorp_data()
     if ticker and ticker.upper() in _BCORP_INDEX:
         return _BCORP_INDEX[ticker.upper()]
@@ -531,6 +533,8 @@ def _load_fairtrade_data():
 
 def _get_fairtrade_record(ticker, company_name):
     """Return Fair Trade record for a company if certified, else None."""
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_fairtrade_data()
     if ticker and ticker.upper() in _FAIRTRADE_INDEX:
         return _FAIRTRADE_INDEX[ticker.upper()]
@@ -579,6 +583,8 @@ def _load_usda_organic_data():
 
 def _get_usda_organic_record(ticker, company_name):
     """Return USDA Organic record for a company if certified, else None."""
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_usda_organic_data()
     if ticker and ticker.upper() in _USDA_ORGANIC_INDEX:
         return _USDA_ORGANIC_INDEX[ticker.upper()]
@@ -627,6 +633,8 @@ def _load_climate_neutral_data():
 
 def _get_climate_neutral_record(ticker, company_name):
     """Return Climate Neutral record if certified, else None."""
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_climate_neutral_data()
     if ticker and ticker.upper() in _CLIMATE_NEUTRAL_INDEX:
         return _CLIMATE_NEUTRAL_INDEX[ticker.upper()]
@@ -668,6 +676,8 @@ def _load_one_percent_data():
 
 def _get_one_percent_record(ticker, company_name):
     """Return 1% for the Planet record if member, else None."""
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_one_percent_data()
     if ticker and ticker.upper() in _ONE_PERCENT_INDEX:
         return _ONE_PERCENT_INDEX[ticker.upper()]
@@ -696,6 +706,8 @@ def _score_from_one_percent(record):
 
 
 def _get_hrc_score(ticker, company_name):
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_inclusion_data()
     if ticker and ticker.upper() in _HRC_INDEX:
         return _HRC_INDEX[ticker.upper()]
@@ -705,6 +717,8 @@ def _get_hrc_score(ticker, company_name):
 
 
 def _get_dei_score(ticker, company_name):
+    # typed lists withheld 2026-12-02 (decided by Aaron): the pipeline re-emits a typed list, fetches nothing.
+    return None
     _load_inclusion_data()
     if ticker and ticker.upper() in _DEI_INDEX:
         return _DEI_INDEX[ticker.upper()]
