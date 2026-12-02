@@ -1597,6 +1597,9 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     # went unmarked and pre-empted certifications and CDP Forests. Fall through to the measured paths.
     if hw_score is not None and ((ss or {}).get("hardware") or {}).get("source") == "Industry":
         hw_score = None
+    # iFixit typed tables withheld 2026-12-02: IFIXIT_SCORES is a dict typed into subsignal_pipelines.py. A.4 falls
+    # through to certifications, then the withheld table.
+    hw_score = None
     if hw_score is not None:
         scores["A.4"] = hw_score
         hw_src = ss.get("hardware", {}).get("source", "iFixit")
@@ -2024,6 +2027,9 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     # 2026-12-01: jobs file retired from scoring (decided by Aaron). data/jobs/all_companies.json is
     # 37 hand-scored rows last changed 2026-04-14; one adjusted_score fed H.1, H.5 again, HW.3 and the
     # source count. FINDING-the-jobs-source-is-a-37-row-file-from-april-and-its-hand-scores-count-twice.md
+    # Glassdoor typed tables withheld 2026-12-02: glassdoor_pipeline.py is a 43-entry dict typed in March, no fetch.
+    # The file still feeds the company list in main(); it no longer feeds any value.
+    glassdoor_data = None
     job_data = None
     INDUSTRY_DERIVED.clear()
     ABSENCE_DERIVED.clear()
@@ -2086,6 +2092,10 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
             if ext_file.exists():
                 all_ext = json.load(open(ext_file))
                 ext = all_ext.get(ticker.upper(), {})
+                # typed tables withheld 2026-12-02 (decided by Aaron). PAY_RATIOS, GRI_REPORTERS, SBTI_STATUS, BBB_*, FTC_ACTIONS,
+                # EEOC_DATA and CHARITY_LEVELS are dicts typed into extended_pipelines.py, never refreshed, no
+                # date or link per record: the rule CDP was withheld under (#117). They return from fetched sources.
+                ext = {k: v for k, v in (ext or {}).items() if k not in ['gri', 'sbti', 'bbb', 'ftc', 'eeoc', 'pay_ratio', 'charity']}
         except:
             pass
 
