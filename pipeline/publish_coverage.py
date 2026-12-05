@@ -3,6 +3,8 @@
 
     python3 publish_coverage.py [data/scores/all_scores.json] [--dry-run]
 
+Also importable: `from publish_coverage import annotate_row` (the API uses it for rows it builds itself).
+
 DECIDED 2026-12-03/04 (Aaron): seed rows are not graded until measured; the site shows coverage, not a
 bare 50; a grade needs at least 2 measured signals.
 
@@ -16,9 +18,6 @@ Adds, and never changes an existing field:
                        or "not_yet_graded" (every seed row: its genome is hand-typed)
   graded               grade_status == "graded"
   coverage_label       "based on N of 18 signals"
-
-The engine keeps 50 for every unmeasured value; consumers (API, site, extension, app) use these fields
-to show "Not measured", "based on N of 18 signals" and "Not enough data yet". Idempotent.
 """
 import collections as C
 import json
@@ -28,20 +27,15 @@ from pathlib import Path
 
 THRESHOLD = 2
 NOT_EVIDENCE = {"Industry", "Manual Scoring"}
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
-dry = "--dry-run" in sys.argv
-P = Path(args[0] if args else "data/scores/all_scores.json")
-raw = json.load(open(P))
-rows = raw if isinstance(raw, list) else raw.get("companies")
-if not isinstance(rows, list):
-    raise SystemExit(f"  {P}: expected a list of rows (or {{'companies': [...]}}) — stopping")
+ADDED = ("measured_sources", "measured_dimensions", "measured_count", "grade_status", "graded", "coverage_label")
 
-before = json.dumps(rows, sort_keys=True)
-status = C.Counter()
-for r in rows:
+
+def annotate_row(r, seed=None):
+    """Add the coverage fields to one row, in place, and return it. seed=None: decide from _source."""
     if not isinstance(r, dict):
-        continue
-    seed = r.get("_source") == "seed"
+        return r
+    if seed is None:
+        seed = r.get("_source") == "seed"
     ms = {d: [s for s in ((((r.get("genome") or {}).get(d) or {}).get("sources")) or []) if s not in NOT_EVIDENCE] for d in "HUMAN"}
     m = re.match(r"\s*(\d+)", str(r.get("signal_coverage") or ""))
     n = sum(1 for d in ms if ms[d]) if (seed or not m) else int(m.group(1))
@@ -52,19 +46,34 @@ for r in rows:
     r["grade_status"] = st
     r["graded"] = st == "graded"
     r["coverage_label"] = f"based on {n} of 18 signals"
-    status[st] += 1
+    return r
 
-# nothing that existed before may change
-added = {"measured_sources", "measured_dimensions", "measured_count", "grade_status", "graded", "coverage_label"}
-strip = lambda rs: json.dumps([{k: v for k, v in r.items() if k not in added} if isinstance(r, dict) else r for r in rs], sort_keys=True)
-if strip(json.loads(before)) != strip(rows):
-    raise SystemExit("  an existing field changed — stopping, nothing written")
-print(f"  {P}: {len(rows)} rows   " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())))
-dims = C.Counter(d for r in rows if isinstance(r, dict) and r.get("_source") != "seed" for d in r["measured_dimensions"])
-print("  engine rows measured, by dimension: " + ", ".join(f"{d} {dims[d]}" for d in "HUMAN"))
-if dry:
-    print("  --dry-run: nothing written.")
-    sys.exit(0)
-with open(P, "w") as f:
-    json.dump(raw, f, indent=2)
-print(f"  wrote {P}")
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dry = "--dry-run" in sys.argv
+    P = Path(args[0] if args else "data/scores/all_scores.json")
+    raw = json.load(open(P))
+    rows = raw if isinstance(raw, list) else raw.get("companies")
+    if not isinstance(rows, list):
+        raise SystemExit(f"  {P}: expected a list of rows (or {{'companies': [...]}}) — stopping")
+    strip = lambda rs: json.dumps([{k: v for k, v in r.items() if k not in ADDED} if isinstance(r, dict) else r for r in rs], sort_keys=True)
+    before = strip(rows)
+    for r in rows:
+        annotate_row(r)
+    if strip(rows) != before:
+        raise SystemExit("  an existing field changed — stopping, nothing written")
+    status = C.Counter(r["grade_status"] for r in rows if isinstance(r, dict))
+    print(f"  {P}: {len(rows)} rows   " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())))
+    dims = C.Counter(d for r in rows if isinstance(r, dict) and r.get("_source") != "seed" for d in r["measured_dimensions"])
+    print("  engine rows measured, by dimension: " + ", ".join(f"{d} {dims[d]}" for d in "HUMAN"))
+    if dry:
+        print("  --dry-run: nothing written.")
+        return
+    with open(P, "w") as f:
+        json.dump(raw, f, indent=2)
+    print(f"  wrote {P}")
+
+
+if __name__ == "__main__":
+    main()

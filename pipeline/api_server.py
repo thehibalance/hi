@@ -649,7 +649,12 @@ def build_index():
     print(f"  HI Balanced threshold: {threshold} | {balanced_count} companies qualified")
     
     # Generate/refresh HUMAN 100 from live data (always use ALL_COMPANIES for freshness)
-    eligible = [c for c in ALL_COMPANIES if c.get("composite", 0) > 0 and not c.get("humanwashing_flags") and c.get("ticker")]
+    # coverage display (2026-12-04): only graded companies (2+ measured signals) are ranked; seeds and thin rows are not.
+    for _c in ALL_COMPANIES:
+        if isinstance(_c, dict) and "grade_status" not in _c:
+            _annotate_row(_c)
+    eligible = [c for c in ALL_COMPANIES if c.get("composite", 0) > 0 and not c.get("humanwashing_flags") and c.get("ticker")
+                and c.get("grade_status") == "graded"]
     eligible.sort(key=lambda x: (x.get("hi_balanced", False), x.get("composite", 0)), reverse=True)
     HUMAN100 = []
     for rank, c in enumerate(eligible[:100], 1):
@@ -718,6 +723,15 @@ _sr_dir = _os.path.dirname(_os.path.abspath(__file__))
 if _sr_dir not in _sys.path:
     _sys.path.insert(0, _sr_dir)
 from source_rules import NOT_SOURCES as _NOT_SOURCES, normalize_source
+
+# coverage display (2026-12-04): grade_status / graded / measured_* fields, same rule as the nightly.
+try:
+    from publish_coverage import annotate_row as _annotate_row
+except Exception:  # never let a missing import publish a hand grade as graded
+    def _annotate_row(r, seed=None):
+        if isinstance(r, dict) and "grade_status" not in r:
+            r.update(graded=False, grade_status="not_yet_graded" if (seed or r.get("_source") == "seed") else "not_enough_data")
+        return r
 
 
 def get_contributing_sources():
@@ -1299,6 +1313,15 @@ def main():
     app.run(host=args.host, port=port, debug=args.debug)
 
 
+
+
+# coverage display (2026-12-04): every seed record the API builds is hand-typed, so it is not graded.
+_seed_to_record_unwrapped = seed_to_record
+
+
+def seed_to_record(*args, **kwargs):
+    rec = _seed_to_record_unwrapped(*args, **kwargs)
+    return _annotate_row(rec, seed=True) if isinstance(rec, dict) else rec
 if __name__ == "__main__":
     main()
 else:
