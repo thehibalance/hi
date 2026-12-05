@@ -129,6 +129,7 @@ jobs:
 
           echo "Regenerating features from merged scores"
           python3 run_all.py --skip-collect --features-only 2>&1 | tee -a "$PIPELINE_LOG"
+          python3 publish_coverage.py data/scores/all_scores.json 2>&1 | tee -a "$PIPELINE_LOG"
 
       - name: Summarize failures
         if: always()
