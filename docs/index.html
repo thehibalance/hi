@@ -1365,6 +1365,11 @@ function renderDet(c) {
   }
 
   var comp = Math.round(c.composite || 0);
+  // coverage display 2026-12-04: an ungraded company shows its status, not a number; unmeasured dimensions say so.
+  var gStatus = c.grade_status || 'graded';
+  var isGraded = gStatus === 'graded';
+  var measuredDims = Array.isArray(c.measured_dimensions) ? c.measured_dimensions : null;
+  var statusText = gStatus === 'not_yet_graded' ? 'Not yet graded' : 'Not enough data yet';
   var isCertified = (c.gold || c.hi_balanced) || false;
   var isPending = c.score_status === 'pending' ||
     (c.data_sources && c.data_sources.filter(function(s) {
@@ -1455,10 +1460,13 @@ function renderDet(c) {
   h += '</div>';
   h += '<div style="text-align:right">';
   h += '<div style="display:flex;align-items:baseline;gap:8px;justify-content:flex-end;line-height:1">';
-  h += '<span style="font-size:64px;font-weight:800;color:' + scoreColor + ';letter-spacing:-2px">' + comp + '</span>';
+  h += isGraded
+    ? '<span style="font-size:64px;font-weight:800;color:' + scoreColor + ';letter-spacing:-2px">' + comp + '</span>'
+    : '<span style="font-size:26px;font-weight:800;color:#CBD5E1;letter-spacing:-0.5px">' + statusText + '</span>';
   h += '</div>';
   h += '<div style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;font-weight:700">';
   h += isCertified ? hiE(11) + ' Gold HI Grade\u2122 Certified' : 'HI Grade';
+  if (c.coverage_label) h += ' \u00b7 ' + c.coverage_label;
   h += '</div>';
   if (c.confidence) h += '<div style="margin-top:8px">' + covBadge(c.confidence) + '</div>';
   h += '</div>';
@@ -1644,6 +1652,7 @@ function renderDet(c) {
     h += '<div style="padding:0 20px 20px;display:flex;flex-direction:column;gap:14px">';
     ['H', 'U', 'M', 'A', 'N'].forEach(function(d) {
       var s = c['D_' + d] || 0;
+      var measured = !measuredDims || measuredDims.indexOf(d) >= 0;
       var info = DI[d];
       h += '<div>';
       h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">';
@@ -1651,9 +1660,11 @@ function renderDet(c) {
       h += '<span style="font-size:18px">' + info.i + '</span>';
       h += '<div><div style="font-size:13px;font-weight:700;color:var(--navy)">' + d + ' \u2014 ' + info.n + '</div></div>';
       h += '</div>';
-      h += '<span style="font-size:18px;font-weight:800;color:' + sc(s) + '">' + s + '</span>';
+      h += measured
+        ? '<span style="font-size:18px;font-weight:800;color:' + sc(s) + '">' + s + '</span>'
+        : '<span style="font-size:12px;font-weight:700;color:#9CA3AF">Not measured</span>';
       h += '</div>';
-      h += '<div style="height:8px;background:#EEF1F5;border-radius:4px;overflow:hidden"><div style="height:100%;width:' + s + '%;background:' + sc(s) + ';border-radius:4px"></div></div>';
+      h += '<div style="height:8px;background:#EEF1F5;border-radius:4px;overflow:hidden"><div style="height:100%;width:' + (measured ? s : 0) + '%;background:' + sc(s) + ';border-radius:4px"></div></div>';
       h += '</div>';
     });
     h += '</div></details>';

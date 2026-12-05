@@ -66,6 +66,10 @@
         genome: d.genome || {},
         data_sources: d.data_sources || [],
         signal_coverage: d.signal_coverage || '',
+        // coverage display 2026-12-04
+        grade_status: d.grade_status || 'graded',
+        measured_dimensions: Array.isArray(d.measured_dimensions) ? d.measured_dimensions : null,
+        coverage_label: d.coverage_label || '',
         humanwashing_flags: d.humanwashing_flags || [],
         algo_harm: d.algo_harm || null,
         harm_documentation: d.harm_documentation || null,
@@ -140,6 +144,13 @@
   profile.signal_coverage = company.signal_coverage || '';
   profile.humanwashing_flags = company.humanwashing_flags || [];
   profile.algo_harm = company.algo_harm || null;
+  // coverage display 2026-12-04: the bundled list is hand-typed, so a company known only locally is not graded.
+  profile.grade_status = company.source === 'cloud' ? (company.grade_status || 'graded') : 'not_yet_graded';
+  profile.graded = profile.grade_status === 'graded';
+  profile.measured_dimensions = company.source === 'cloud' ? (company.measured_dimensions || null) : [];
+  profile.coverage_label = company.coverage_label || '';
+  profile.status_text = profile.grade_status === 'not_yet_graded' ? 'Not yet graded' : 'Not enough data yet';
+  HI_MEASURED_DIMS = profile.measured_dimensions;
   profile.harm_documentation = company.harm_documentation || null;
   profile.genome = company.genome || {};
   profile.data_sources = company.data_sources || [];
@@ -330,7 +341,7 @@ function buildMiniHTML(profile) {
     <div class="human-badge__mini" style="padding:0;background:transparent !important;border:none !important;box-shadow:none !important" title="${bbTooltip}">
       <svg width="56" height="70" viewBox="0 -4 68 88" style="filter:drop-shadow(0 0 10px ${glowColor}) drop-shadow(0 2px 4px rgba(0,0,0,0.25))">
         <path d="${silhouette}" fill="${fillColor}"/>
-        <text x="34" y="24" text-anchor="middle" fill="white" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="15" font-weight="900">${profile.composite}</text>
+        <text x="34" y="24" text-anchor="middle" fill="white" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="15" font-weight="900">${profile.graded === false ? '—' : profile.composite}</text>
         <g style="animation:${heartAnim};transform-origin:34px 58px">
           <text x="34" y="64" text-anchor="middle" fill="white" font-size="18">\u2665</text>
         </g>
@@ -370,7 +381,7 @@ function buildBadgeHTML(profile, filterResult, prefs, isSoftFiltered) {
       <div class="human-badge__meta">
         <div class="human-badge__company">${profile.name} ${confidenceBadge}</div>
         <div class="human-badge__tier" style="color: ${tierColor}">
-          HI Grade™ · ${profile.composite}
+          ${profile.graded === false ? profile.status_text : 'HI Grade™ · ' + profile.composite}
         </div>
         ${profile.decay_level !== 'stable' && profile.decay_index > 0 ? 
           `<div class="human-badge__header-heartbeat" style="font-size:10px;margin-top:2px;line-height:1.3;color:${{critical:'#DC2626',warning:'#DC2626',watch:'#D97706'}[profile.decay_level]||'#6B7280'}">♥ ${profile.decay_level.charAt(0).toUpperCase()+profile.decay_level.slice(1)} · Decay: ${profile.decay_index}<div style="font-size:9px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px">${(profile.decay_factors||[]).slice(0,2).join(' · ')}</div></div>` 
@@ -446,6 +457,8 @@ function buildGenomeStrip(profile) {
   return html;
 }
 
+// coverage display 2026-12-04: measured dimensions of the company on this page (null = unknown, show all)
+var HI_MEASURED_DIMS = null;
 function buildDimensionBars(dimensions, threshold) {
   return HumanEngine.DIMENSIONS.map(dim => {
     const score = dimensions[dim] || 0;
@@ -458,7 +471,7 @@ function buildDimensionBars(dimensions, threshold) {
         <div class="human-badge__dim-bar">
           <div class="human-badge__dim-fill" style="width: ${score}%; background: ${color}"></div>
         </div>
-        <span class="human-badge__dim-score">${score}</span>
+        <span class="human-badge__dim-score">${(HI_MEASURED_DIMS && HI_MEASURED_DIMS.indexOf(dim.toUpperCase()) < 0) ? '—' : score}</span>
         <span class="human-badge__dim-arrow">›</span>
       </div>
     `;
@@ -639,9 +652,9 @@ function openFullPanel(profile, filterResult, prefs) {
           <span class="human-panel__row-icon">${info.icon}</span>
           <span class="human-panel__row-label">${d.toUpperCase()}</span>
           <div class="human-panel__row-bar">
-            <div class="human-panel__row-fill" style="width: ${s}%; background: ${c}"></div>
+            <div class="human-panel__row-fill" style="width: ${(profile.measured_dimensions && profile.measured_dimensions.indexOf(d.toUpperCase()) < 0) ? 0 : s}%; background: ${c}"></div>
           </div>
-          <span class="human-panel__row-score" style="color: ${c}">${s}</span>
+          <span class="human-panel__row-score" style="color: ${c}">${(profile.measured_dimensions && profile.measured_dimensions.indexOf(d.toUpperCase()) < 0) ? '<span style="font-size:10px;color:#9CA3AF">Not measured</span>' : s}</span>
           <span class="human-dim-arrow" style="font-size:10px;color:#999;margin-left:4px">▾</span>
         </div>
         <div class="human-dim-detail" style="display:none;padding:8px 12px;background:#f8f9fa;border-radius:0 0 8px 8px;margin-top:-2px">
@@ -792,10 +805,10 @@ function openFullPanel(profile, filterResult, prefs) {
     </div>
 
     <div class="human-panel__company" style="background:white">
-      <div class="human-panel__grade" style="color:${scoreColor};font-size:36px;display:flex;align-items:baseline;gap:2px">${profile.composite}<span style="font-size:16px;color:#9CA3AF;font-weight:600">/100</span></div>
+      <div class="human-panel__grade" style="color:${scoreColor};font-size:36px;display:flex;align-items:baseline;gap:2px">${profile.graded === false ? '<span style="font-size:18px;color:#9CA3AF">' + profile.status_text + '</span>' : profile.composite + '<span style="font-size:16px;color:#9CA3AF;font-weight:600">/100</span>'}</div>
       <div style="flex:1;min-width:0">
         <div class="human-panel__name">${profile.name}</div>${profile.hiBalanced ? '<div style="font-size:10px;font-weight:700;color:#C49B20;letter-spacing:1.5px;margin-top:2px">\u25C8 BALANCED BOARD</div>' : ''}
-        <div class="human-panel__tier" style="color: ${scoreColor};font-weight:600">${profile.isPending ? "Pending Verification" : "HI Grade™"}</div>
+        <div class="human-panel__tier" style="color: ${scoreColor};font-weight:600">${profile.isPending ? "Pending Verification" : "HI Grade™"}${profile.coverage_label ? ' · ' + profile.coverage_label : ''}</div>
         ${verifiedPillHTML}
         ${(profile.decay_level && profile.decay_level !== 'stable' && profile.decay_index > 0) ? `<div style="font-size:11px;color:${pulseColor};margin-top:3px;font-weight:600">♥ ${profile.decay_level.charAt(0).toUpperCase()+profile.decay_level.slice(1)} decay · ${profile.decay_index}/100</div>` : (profile.decay_level === 'stable' ? '<div style="font-size:11px;color:#16A34A;margin-top:3px;font-weight:600">♥ Stable</div>' : '')}
       </div>
@@ -898,10 +911,10 @@ function openDetailPanel(profile, dim) {
     </div>
 
     <div class="human-panel__company">
-      <div class="human-panel__grade" style="color:${scoreColor};font-size:36px;display:flex;align-items:baseline;gap:2px">${profile.composite}<span style="font-size:16px;color:#9CA3AF;font-weight:600">/100</span></div>
+      <div class="human-panel__grade" style="color:${scoreColor};font-size:36px;display:flex;align-items:baseline;gap:2px">${profile.graded === false ? '<span style="font-size:18px;color:#9CA3AF">' + profile.status_text + '</span>' : profile.composite + '<span style="font-size:16px;color:#9CA3AF;font-weight:600">/100</span>'}</div>
       <div>
         <div class="human-panel__name">${profile.name}</div>
-        <div class="human-panel__tier" style="color: ${scoreColor}">${profile.isPending ? "Pending Verification" : "HI Grade™"}${pulseDotHTML}</div>
+        <div class="human-panel__tier" style="color: ${scoreColor}">${profile.isPending ? "Pending Verification" : "HI Grade™"}${profile.coverage_label ? ' · ' + profile.coverage_label : ''}${pulseDotHTML}</div>
         <div class="human-panel__brand">Think human intelligence.</div>
       </div>
     </div>
@@ -935,9 +948,9 @@ function openDetailPanel(profile, dim) {
             <span class="human-panel__row-icon">${info.icon}</span>
             <span class="human-panel__row-label">${d.toUpperCase()}</span>
             <div class="human-panel__row-bar">
-              <div class="human-panel__row-fill" style="width: ${s}%; background: ${c}"></div>
+              <div class="human-panel__row-fill" style="width: ${(profile.measured_dimensions && profile.measured_dimensions.indexOf(d.toUpperCase()) < 0) ? 0 : s}%; background: ${c}"></div>
             </div>
-            <span class="human-panel__row-score" style="color: ${c}">${s}</span>
+            <span class="human-panel__row-score" style="color: ${c}">${(profile.measured_dimensions && profile.measured_dimensions.indexOf(d.toUpperCase()) < 0) ? '<span style="font-size:10px;color:#9CA3AF">Not measured</span>' : s}</span>
           </div>
         `;
       }).join('')}
@@ -991,9 +1004,9 @@ function openDetailPanel(profile, dim) {
       const col = pend ? '#999' : '#1B3A5C';
       return `
         <div class="human-panel__result"${pend ? ' style="opacity:0.6"' : ''}>
-          <span class="human-panel__result-score" style="color: ${col}">${p.composite}</span>
+          <span class="human-panel__result-score" style="color: #999">—</span>
           <span class="human-panel__result-name">${p.name}${pend ? ' <span style="font-size:9px;color:#999">· pending</span>' : ''}</span>
-          <span class="human-panel__result-grade" style="color: ${col}">${pend ? 'Pending' : p.grade}</span>
+          <span class="human-panel__result-grade" style="color: ${col}">Not yet graded</span>
         </div>
       `;
     }).join('') || '<div class="human-panel__result"><span class="human-panel__result-name" style="color:#aaa">No results</span></div>';

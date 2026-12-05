@@ -95,11 +95,11 @@
       const color = HumanEngine.getScoreColor(profile.composite);
       return `
         <div class="search-result">
-          <div class="search-result__score" style="color: ${color}">${profile.composite}</div>
+          <div class="search-result__score" style="color: #999">—</div>
           <div>
             <div class="search-result__name">${profile.name}</div>
             <div class="search-result__tier" style="color: ${profile.tier.color}">
-              HI Grade: ${profile.grade} · ${profile.composite}
+              Not yet graded · search shows the bundled list
             </div>
           </div>
         </div>
@@ -126,11 +126,11 @@
               const grade = c.hi_grade;
               return `
                 <div class="search-result">
-                  <div class="search-result__score" style="color: ${color}">${c.composite}</div>
+                  <div class="search-result__score" style="color: ${c.graded === false ? '#999' : color}">${c.graded === false ? '—' : c.composite}</div>
                   <div>
                     <div class="search-result__name">${c.company} <span style="font-size:9px;color:#2E5E8E;">☁</span></div>
                     <div class="search-result__tier">
-                      HI Grade: ${grade} · ${c.composite}
+                      ${c.graded === false ? (c.grade_status === 'not_yet_graded' ? 'Not yet graded' : 'Not enough data yet') : 'HI Grade · ' + c.composite}${c.coverage_label ? ' · ' + c.coverage_label : ''}
                     </div>
                   </div>
                 </div>
@@ -166,7 +166,10 @@
         return;
       }
 
-      const company = HumanDB.getByDomain(domain);
+      // coverage display 2026-12-04: ask the cloud first. The bundled list is hand-typed; it only names a company
+      // when the cloud is unreachable, and then as "Not yet graded".
+      const localSeed = HumanDB.getByDomain(domain);
+      const company = null;
 
       // ═══ CLOUD FALLBACK ═══
       // If not in seed database, ask background for cloud score
@@ -189,34 +192,43 @@
               h: d.D_H, u: d.D_U, m: d.D_M, a: d.D_A, n: d.D_N,
               tags: d.tags || [], domains: d.domains || [domain],
               notes: d.notes || '', source: 'cloud',
+              grade_status: d.grade_status || 'graded',
+              measured_dimensions: Array.isArray(d.measured_dimensions) ? d.measured_dimensions : null,
+              coverage_label: d.coverage_label || '', cloud_composite: d.composite,
             };
             fromCloud = true;
           }
         } catch (e) { /* Cloud unavailable */ }
       }
 
+      if (!companyData && localSeed) {
+        companyData = Object.assign({}, localSeed, { grade_status: 'not_yet_graded', measured_dimensions: [] });
+      }
       if (!companyData) {
         container.innerHTML = `<div class="current-site__none">${domain} — not yet scored</div>`;
         return;
       }
 
       const profile = HumanEngine.getProfile(companyData);
-      const scoreColor = HumanEngine.getScoreColor(profile.composite);
+      if (fromCloud && companyData.cloud_composite != null) profile.composite = Math.round(companyData.cloud_composite);
+      const graded = (companyData.grade_status || 'graded') === 'graded';
+      const statusText = companyData.grade_status === 'not_yet_graded' ? 'Not yet graded' : 'Not enough data yet';
+      const scoreColor = graded ? HumanEngine.getScoreColor(profile.composite) : '#999';
 
       container.innerHTML = `
         <div class="score-card">
-          <div class="score-card__number" style="color: ${scoreColor}">${profile.composite}</div>
+          <div class="score-card__number" style="color: ${scoreColor}">${graded ? profile.composite : '—'}</div>
           <div class="score-card__info">
             <div class="score-card__name">${profile.name}</div>
             <div class="score-card__tier" style="color: ${profile.tier.color}">
-              HI Grade: ${profile.grade} · ${profile.composite}
+              ${graded ? 'HI Grade · ' + profile.composite : statusText}${companyData.coverage_label ? ' · ' + companyData.coverage_label : ''}
             </div>
             ${profile.confidence === 'estimated' ? '<span class="score-card__confidence">ESTIMATED</span>' : ''}
             ${fromCloud ? '<span class="score-card__confidence" style="background:#e8f4f8;color:#2E5E8E;">☁ LIVE</span>' : ''}
           </div>
         </div>
         <div class="dim-bars">
-          ${buildDimBars(profile.dimensions)}
+          ${buildDimBars(profile.dimensions, companyData.measured_dimensions)}
         </div>
       `;
     } catch (e) {
@@ -224,7 +236,7 @@
     }
   }
 
-  function buildDimBars(dimensions) {
+  function buildDimBars(dimensions, measured) {
     return ['h', 'u', 'm', 'a', 'n'].map(dim => {
       const score = dimensions[dim] || 0;
       const color = HumanEngine.getScoreColor(score);
@@ -236,7 +248,7 @@
           <div class="dim-bar__track">
             <div class="dim-bar__fill" style="width: ${score}%; background: ${color}"></div>
           </div>
-          <span class="dim-bar__value">${score}</span>
+          <span class="dim-bar__value">${(measured && measured.indexOf(dim.toUpperCase()) < 0) ? '—' : score}</span>
         </div>
       `;
     }).join('');
