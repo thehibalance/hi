@@ -2341,7 +2341,8 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
         "composite": composite, "hi_grade": grade, "satire": satire,
         "floor_triggered": floor_triggered, "balance_floor": balance_floor_triggered, "triggering_dimension": triggering_dim,
         "confidence": _compute_confidence(real_count, len(all_details)), "spec_version": "1.15.0",
-        "data_sources": all_sources,
+        # Industry label withheld 2026-12-08: every branch that adds "Industry" is a withheld table; the label is not a source.
+        "data_sources": [x for x in all_sources if not str(x).startswith("Industry")],
         # Published beside the score, never folded into it: the complaint volume a
         # resolution-based U.1 cannot express. Equifax resolves slightly better than
         # its published benchmark AND carries about a third of every complaint CFPB
