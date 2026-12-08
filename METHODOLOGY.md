@@ -30,7 +30,7 @@
 4. [Gold HI Grade — the v1.1.0 gate](#4-gold-hi-grade--the-v110-gate)
 5. [The AI-HI Balance principle](#5-the-ai-hi-balance-principle)
 6. [Humanwashing™, AHI™, and PHI](#6-humanwashing-ahi-and-phi)
-7. [The data sources](#7-the-data-sources--41-integrated-19-contributing)
+7. [The data sources](#7-the-data-sources--41-integrated-5-contributing)
 8. [What we measure vs. what we don't](#8-what-we-measure-vs-what-we-dont)
 9. [Open source and how to verify](#9-open-source-and-how-to-verify)
 
@@ -311,9 +311,9 @@ A company can be clean on all three. Many are. A company can be compromised on j
 
 ---
 
-## 7. The data sources — 41 integrated, 19 contributing
+## 7. The data sources — 41 integrated, 5 contributing
 
-41 public data sources are integrated. **19 of them currently contribute to a published score**; the
+41 public data sources are integrated. **5 of them currently contribute to a published score**; the
 rest are wired up but not yet producing data for any company, and we count them separately rather
 than implying every source feeds every grade. The contributing count is served live at
 [/api/v1/stats](https://api.thehibalance.org/api/v1/stats) and checked against the scores in CI.
