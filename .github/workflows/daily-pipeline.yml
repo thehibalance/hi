@@ -130,6 +130,7 @@ jobs:
           echo "Regenerating features from merged scores"
           python3 run_all.py --skip-collect --features-only 2>&1 | tee -a "$PIPELINE_LOG"
           python3 publish_coverage.py data/scores/all_scores.json 2>&1 | tee -a "$PIPELINE_LOG"
+          python3 sync_source_count.py --no-bak 2>&1 | tee -a "$PIPELINE_LOG"
 
       - name: Summarize failures
         if: always()
@@ -162,7 +163,7 @@ jobs:
           git config --local user.name "HI. Pipeline Bot"
 
 
-          git add -A pipeline/data/
+          git add -A pipeline/data/ README.md METHODOLOGY.md docs/index.html docs/press/index.html human-edge/content.js
 
           # Paths that differ only by case break every Mac/Windows checkout.
           DUPS=$(git ls-files | tr 'A-Z' 'a-z' | sort | uniq -d)
