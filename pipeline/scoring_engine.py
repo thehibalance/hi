@@ -231,18 +231,135 @@ def get_industry(sic_code):
     return SIC3_TO_INDUSTRY.get(s[:3]) or SIC_TO_INDUSTRY.get(s[:2])
 
 def _rpe_score(industry_median, rpe):
-    """H.1 revenue-per-employee.  v1.3.0
+    """H.1 revenue-per-employee. H.1 peers 2026-12-04 (decided by Aaron).
 
-    Each doubling of employees per dollar of revenue, relative to the industry
-    median, is worth +15 points. The median company scores 65.
-
-    Replaces (median/rpe)*65, which clamped at 100 for anything below 0.65x the
-    median and so pinned 168 companies (15%) at the ceiling, unable to tell a
-    company at half its industry median from one at a tenth.
+    50 + 15 * log2(median / rpe): each doubling of employees per dollar of revenue relative to the peer
+    median is worth 15 points, and the median company scores 50 like every other neutral value (was 65).
+    The ratio is clipped to [0.25, 4], so a real extreme is scored at the scale's edge (20 or 80) instead
+    of being withheld.
     """
     if not rpe or rpe <= 0 or not industry_median:
         return 50
-    return round(clamp(65 + 15 * math.log2(industry_median / rpe)), 1)
+    r = min(max(industry_median / rpe, 0.25), 4.0)
+    return round(clamp(50 + 15 * math.log2(r)), 1)
+
+
+# H.1 peers 2026-12-04: peer groups are Kenneth French's 30 industries, read from the published definitions file
+# (Siccodes30.zip, "Download industry definitions", 30 Industry Portfolios page), not typed here.
+_FF30 = None
+_YAHOO_RPE = None
+_FF30_MEDIANS = None
+H1_MIN_RPE = 10_000          # below this revenue per employee the company is pre-revenue: not scored
+H1_INPUT_AGREEMENT = 2.5     # H.1 input check v3 (headcount and revenue): SEC and Yahoo headcount and revenue per employee must agree within this factor
+H1_MIN_GROUP = 8             # a peer group needs this many companies, else the all-company median
+
+
+def _load_ff30(path="data/reference/Siccodes30.txt"):
+    global _FF30
+    import re
+    if _FF30 is None:
+        _FF30 = []
+        cur = None
+        for line in Path(path).read_text(errors="ignore").splitlines():
+            m = re.match(r"^\s*(\d{1,2})\s+(\S+)\s+(.*\S)\s*$", line)
+            r = re.match(r"^\s*(\d{4})-(\d{4})", line)
+            if r and cur:
+                _FF30.append((int(r.group(1)), int(r.group(2)), cur))
+            elif m and not r:
+                cur = m.group(2)
+    return _FF30
+
+
+def ff30_group(sic):
+    """Fama-French 30 short name for a SIC code; 'Other' for anything not listed, as the file defines it."""
+    try:
+        s = int(str(sic).strip()[:4])
+    except (TypeError, ValueError):
+        return None
+    for lo, hi, name in _load_ff30():
+        if lo <= s <= hi:
+            return name
+    return "Other"
+
+
+def _hc_value(h):
+    """SEC/Yahoo headcount as a number, whether stored as 167000 or {"value": 167000}."""
+    v = (h or {}).get("headcount")
+    if isinstance(v, dict):
+        v = v.get("value")
+    return float(v) if isinstance(v, (int, float)) and v > 0 else None
+
+
+def _load_yahoo_rpe(path="data/yahoo/all_companies.json"):
+    """H.1 input check v2 (headcount): ticker -> Yahoo's headcount (currency-free, unlike revenue per employee)."""
+    global _YAHOO_RPE
+    if _YAHOO_RPE is None:
+        _YAHOO_RPE = {}
+        try:
+            raw = json.load(open(path))
+            rows = raw if isinstance(raw, list) else (raw.get("companies") or list(raw.values()))
+            for r in rows:
+                if isinstance(r, dict) and r.get("ticker"):
+                    h = r.get("h_signals") or {}
+                    v = _hc_value(h)
+                    rp = h.get("revenue_per_employee")
+                    _YAHOO_RPE[str(r["ticker"]).upper()] = (v, float(rp) if isinstance(rp, (int, float)) and rp > 0 else None)
+        except Exception:
+            pass
+    return _YAHOO_RPE
+
+
+def _rpe_inputs_ok(ticker, rpe, headcount=None):
+    """True when the ratio is a measurement: not pre-revenue, and SEC's headcount is not contradicted by
+    Yahoo's by more than 3x (H.1 input check v2 (headcount); revenue is not compared because the two files differ in currency
+    and period)."""
+    if not rpe or rpe < H1_MIN_RPE:
+        return False
+    y_hc, y_rpe = _load_yahoo_rpe().get(str(ticker or "").upper(), (None, None))
+    # H.1 input check v3 (headcount and revenue): both inputs are compared; either disagreeing means the ratio is not a measurement.
+    for mine, theirs in ((headcount, y_hc), (rpe, y_rpe)):
+        if mine and theirs:
+            f = mine / theirs
+            if f > H1_INPUT_AGREEMENT or f < 1 / H1_INPUT_AGREEMENT:
+                return False
+    return True
+
+
+def _ff30_median_for(sic, path="data/sec/all_companies.json"):
+    """(group, median revenue per employee of the group's companies whose inputs pass), computed once per run."""
+    global _FF30_MEDIANS
+    if _FF30_MEDIANS is None:
+        groups = {}
+        everyone = []
+        try:
+            raw = json.load(open(path))
+            rows = raw if isinstance(raw, list) else (raw.get("companies") or list(raw.values()))
+        except Exception:
+            rows = []
+        for rec in rows:
+            if not isinstance(rec, dict):
+                continue
+            rpe_ = (rec.get("h_signals") or {}).get("revenue_per_employee")
+            sic_ = (rec.get("n_signals") or {}).get("sic", "")
+            if not isinstance(rpe_, (int, float)) or not _rpe_inputs_ok(rec.get("ticker"), rpe_, _hc_value(rec.get("h_signals") or {})):
+                continue
+            g = ff30_group(sic_)
+            if g:
+                groups.setdefault(g, []).append(float(rpe_))
+            everyone.append(float(rpe_))
+        med = lambda v: sorted(v)[len(v) // 2] if len(v) % 2 else sum(sorted(v)[len(v) // 2 - 1:len(v) // 2 + 1]) / 2
+        overall = med(everyone) if everyone else None
+        _FF30_MEDIANS = {"_all": (overall, len(everyone))}
+        for g, v in groups.items():
+            _FF30_MEDIANS[g] = (med(v), len(v)) if len(v) >= H1_MIN_GROUP else (overall, len(v))
+        print("  H.1 peer medians (Fama-French 30, revenue per employee; * = fewer than "
+              f"{H1_MIN_GROUP}, all-company median used): "
+              + ", ".join(f"{g} ${m / 1000:.0f}K n={n}{'*' if n < H1_MIN_GROUP else ''}"
+                          for g, (m, n) in sorted(_FF30_MEDIANS.items()) if m))
+    g = ff30_group(sic)
+    if not g:
+        return None, None
+    return g, (_FF30_MEDIANS.get(g) or _FF30_MEDIANS["_all"])[0]
 
 
 def clamp(v, lo=0, hi=100):
@@ -891,14 +1008,17 @@ def _score_from_inclusion_tier(tier_score):
 
 # ── Dimension Scoring ─────────────────────────────────────────────────
 
-def score_h_dimension(sec_h, job_data, industry, patents=None):
+def score_h_dimension(sec_h, job_data, industry, patents=None, sic=None, ticker=None):
     scores = {}
     sources_used = []
 
     rpe = sec_h.get("revenue_per_employee")
     displacement = sec_h.get("displacement_signal")
-    industry_median = INDUSTRY_RPE_MEDIANS.get(industry)
+    # H.1 peers 2026-12-04 (decided by Aaron): the peer median is the Fama-French 30 group's real median, computed
+    # from the data each run; the typed INDUSTRY_RPE_MEDIANS table is no longer read.
+    peer_group, industry_median = _ff30_median_for(sic)
     _med_ok = industry_median is not None
+    _inputs_ok = _rpe_inputs_ok(ticker, rpe, _hc_value(sec_h))
     ai_ratio = job_data.get("h_signals", {}).get("ai_ratio") if job_data else None
 
     # v1.14.0: ONE ratio, ONE domain, for both sub-signals that read it.
@@ -923,7 +1043,8 @@ def score_h_dimension(sec_h, job_data, industry, patents=None):
     # deleting it — every consumer guards.
     RPE_RATIO_LO, RPE_RATIO_HI = 0.25, 4.0
     rpe_ratio = (industry_median / max(rpe, 1)) if (rpe and _med_ok) else None
-    _ratio_ok = rpe_ratio is not None and RPE_RATIO_LO <= rpe_ratio <= RPE_RATIO_HI
+    # H.1 peers 2026-12-04: an extreme ratio is a measurement (scored, clipped in _rpe_score); only bad inputs are withheld.
+    _ratio_ok = rpe_ratio is not None and _inputs_ok
 
     # v1.14.0: the branch condition is `_ratio_ok`, not `rpe`. An RPE that exists but
     # whose ratio to its industry median is outside the declared domain is not a
@@ -1094,28 +1215,12 @@ def score_h_dimension(sec_h, job_data, industry, patents=None):
 
     displacement = sec_h.get("displacement_signal")
     job_trend = job_data.get("h_signals", {}).get("ai_hiring_trend") if job_data else None
-    if displacement is not None:
-        scores["H.5"] = clamp(80 - displacement * 1.0)
-        sources_used.append("SEC")
-        if job_trend == "surging": scores["H.5"] = clamp(scores["H.5"] - 10)
-        elif job_trend == "growing": scores["H.5"] = clamp(scores["H.5"] - 5)
-    elif job_data and job_data.get("h_signals", {}).get("adjusted_score") is not None:
-        scores["H.5"] = job_data["h_signals"]["adjusted_score"]
-        sources_used.append("Jobs")
-    else:
-        hc_change = sec_h.get("headcount_change_pct")
-        if hc_change is not None:
-            scores["H.5"] = clamp(60 + hc_change * 2)
-            sources_used.append("SEC")
-        else:
-            scores["H.5"] = 50
+    # H.5 withheld 2026-12-04 (decided by Aaron): 80 - (R&D% - 1,000,000/rpe) and 60 + 2*headcount change are
+    # hand-built constants that mostly re-use H.1's input; they moved 15 companies. No evidence until measured.
+    scores["H.5"] = 50
+    ABSENCE_DERIVED.add("H.5")
 
     # v1.2x Layered: fold USPTO.H.5_adj into H.5
-    if patents:
-        h5_adj = patents.get("H.5_adj", 0)
-        if h5_adj != 0:
-            scores["H.5"] = clamp(scores["H.5"] + h5_adj)
-            if "USPTO" not in sources_used: sources_used.append("USPTO")
 
     # v1.2v UNIFORM: All 4 active sub-signals weighted equally at 0.25.
     # Restoration of original methodology design — every sub-signal in a
@@ -2115,7 +2220,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
 
     D_H, h_detail, h_src = score_h_dimension(
         sec_h, job_data, industry,
-        patents=ext.get("patents"))
+        patents=ext.get("patents"), sic=sic, ticker=ticker)
     D_U, u_detail, u_src = score_u_dimension(
         sec_u, glassdoor_data, industry, ss,
         ticker=ticker, company_name=company_name,
