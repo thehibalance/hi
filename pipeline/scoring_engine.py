@@ -1986,7 +1986,7 @@ def check_hi_certified(record, decay_data=None):
         decay_level = decay_data.get("decay_level", "stable")
     elif record.get("decay_level"):
         decay_level = record.get("decay_level")
-    gate_momentum = decay_level not in GOLD_DECAY_BLOCKING
+    gate_momentum = True  # decay and features withheld 2026-12-09: decay no longer gates the badge
     
     gates = {
         "dimensions": gate_dimensions,
@@ -1995,7 +1995,7 @@ def check_hi_certified(record, decay_data=None):
         "_detail": {
             "dim_pass": dim_pass,
             "evidence_pass": evidence_pass,
-            "decay_level": decay_level,
+            "decay_level": "withheld",
         }
     }
     
