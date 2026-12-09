@@ -198,3 +198,13 @@ pipeline/data/scores_*/
 probe_tmp*.py
 probe_scratch*.py
 *.v[0-9]*
+
+# Scratch: measurement, compare, verify and patch scripts, and backups. They run from pipeline/ but are not part of the product.
+*.bak
+*.bak[0-9]*
+*.bak_*
+*.bb_bak
+pipeline/measure_*.py
+pipeline/compare_*.py
+pipeline/verify_*.py
+pipeline/patch_*.py
