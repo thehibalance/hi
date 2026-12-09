@@ -116,7 +116,7 @@ def main():
         real_decay_index = hb.get("decay_index", 0)
 
         # Recompute momentum gate
-        new_gate_momentum = real_decay_level not in GOLD_DECAY_BLOCKING
+        new_gate_momentum = True  # decay withheld 2026-12-09 (part 2): decay no longer gates the badge
 
         # Other gates stay as-is (dimensions and evidence don't depend on heartbeat)
         gate_dimensions = gates.get("dimensions", False)
@@ -132,8 +132,7 @@ def main():
             "momentum": new_gate_momentum,
             "_detail": {
                 **gates_detail,
-                "decay_level": real_decay_level,
-                "decay_index": real_decay_index,
+                "decay_level": "withheld",
             },
         }
 
@@ -148,8 +147,8 @@ def main():
         rec["hi_balanced"] = new_hi_balanced
         rec["hi_balanced_gates"] = new_gates
         # Also expose decay at top level for surface consistency
-        rec["decay_level"] = real_decay_level
-        rec["decay_index"] = real_decay_index
+        rec.pop("decay_level", None)  # withheld: not published on the row
+        rec.pop("decay_index", None)
 
     # Report
     print()
