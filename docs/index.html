@@ -1421,18 +1421,14 @@ function renderDet(c) {
   };
   var hb = hbCfg[dl] || hbCfg.watch;
 
-  var SECTOR_MEDIANS = {
-    'tech': 65, 'healthcare': 68, 'finance': 62, 'energy': 55, 'retail': 60,
-    'food': 64, 'manufacturing': 60, 'auto': 58, 'media': 58, 'telecom': 60,
-    'defense': 56, 'transportation': 60, 'apparel': 62, 'hospitality': 60,
-    'utilities': 64, 'default': 60
-  };
-  var sectorMed = SECTOR_MEDIANS[c.industry] || SECTOR_MEDIANS['default'];
-  var sectorDiff = comp - sectorMed;
-  var SP500_AVG = 58;
-  var spDiff = comp - SP500_AVG;
-  var indRaw = (c.industry && c.industry !== 'default') ? c.industry : 'sector';
-  var industryName = indRaw.charAt(0).toUpperCase() + indRaw.slice(1);
+  // Comparison medians, computed nightly from graded companies by publish_coverage.py (2026-12-09).
+  // Replaced a typed SECTOR_MEDIANS table (55-68) and SP500_AVG = 58.
+  var cmpGraded = c.grade_status === 'graded';
+  var sectorMed = (cmpGraded && c.peer_median != null) ? c.peer_median : null;
+  var sectorDiff = sectorMed != null ? Math.round((comp - sectorMed) * 10) / 10 : 0;
+  var SP500_AVG = (cmpGraded && c.graded_median != null) ? c.graded_median : null;
+  var spDiff = SP500_AVG != null ? Math.round((comp - SP500_AVG) * 10) / 10 : 0;
+  var industryName = c.industry_group || 'sector';
 
   var hasAHI = (c.algo_harm && c.algo_harm.has_harm);
   var hasHW = (c.humanwashing_flags && c.humanwashing_flags.length > 0);
@@ -1611,20 +1607,27 @@ function renderDet(c) {
   h += '<div style="margin-bottom:28px">';
   h += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">How it compares</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">';
+  if (!cmpGraded) {
+  h += '<div style="font-size:12px;color:var(--muted)">Comparisons appear once this company has enough measured signals to be graded.</div>';
+  }
+  if (sectorMed != null) {
   h += '<div style="padding:14px 16px;background:#F9FAFB;border-radius:10px;border:1px solid #E5E7EB">';
-  h += '<div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px">vs ' + industryName + ' median</div>';
+  h += '<div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px">vs ' + industryName + ' median <span style="text-transform:none;letter-spacing:0">(' + c.peer_n + ' graded)</span></div>';
   h += '<div style="display:flex;align-items:baseline;gap:8px">';
   h += '<span style="font-size:22px;font-weight:800;color:var(--navy)">' + sectorMed + '</span>';
   h += '<span style="font-size:13px;font-weight:700;color:' + (sectorDiff >= 0 ? '#16A34A' : '#DC2626') + '">' + (sectorDiff > 0 ? '+' : '') + sectorDiff + '</span>';
   h += '</div>';
   h += '</div>';
+  }
+  if (SP500_AVG != null) {
   h += '<div style="padding:14px 16px;background:#F9FAFB;border-radius:10px;border:1px solid #E5E7EB">';
-  h += '<div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px">vs S&P 500 average</div>';
+  h += '<div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px">vs all graded companies <span style="text-transform:none;letter-spacing:0">(' + c.graded_n + ')</span></div>';
   h += '<div style="display:flex;align-items:baseline;gap:8px">';
   h += '<span style="font-size:22px;font-weight:800;color:var(--navy)">' + SP500_AVG + '</span>';
   h += '<span style="font-size:13px;font-weight:700;color:' + (spDiff >= 0 ? '#16A34A' : '#DC2626') + '">' + (spDiff > 0 ? '+' : '') + spDiff + '</span>';
   h += '</div>';
   h += '</div>';
+  }
   if (c.score_30d_ago) {
     var d30 = comp - c.score_30d_ago;
     h += '<div style="padding:14px 16px;background:#F9FAFB;border-radius:10px;border:1px solid #E5E7EB">';
