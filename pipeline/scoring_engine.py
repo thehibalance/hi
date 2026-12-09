@@ -270,6 +270,22 @@ def _load_ff30(path="data/reference/Siccodes30.txt"):
     return _FF30
 
 
+def ff30_name(code):
+    """Full name of a Fama-French 30 group, verbatim from the header lines of Siccodes30.txt. industry_group 2026-12-09"""
+    global _FF30_NAMES
+    if _FF30_NAMES is None:
+        import re as _re
+        _FF30_NAMES = {}
+        for line in Path("data/reference/Siccodes30.txt").read_text(errors="ignore").splitlines():
+            m = _re.match(r"^\s*(\d{1,2})\s+(\S+)\s+(.*\S)\s*$", line)
+            if m and not _re.match(r"^\s*\d{4}-\d{4}", line):
+                _FF30_NAMES[m.group(2)] = m.group(3)
+    return _FF30_NAMES.get(code) if code else None
+
+
+_FF30_NAMES = None
+
+
 def ff30_group(sic):
     """Fama-French 30 short name for a SIC code; 'Other' for anything not listed, as the file defines it."""
     try:
@@ -2343,6 +2359,8 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
         "confidence": _compute_confidence(real_count, len(all_details)), "spec_version": "1.15.0",
         # Industry label withheld 2026-12-08: every branch that adds "Industry" is a withheld table; the label is not a source.
         "data_sources": [x for x in all_sources if not str(x).startswith("Industry")],
+        "industry_group_code": ff30_group(sic) if sic else None,   # industry_group 2026-12-09
+        "industry_group": ff30_name(ff30_group(sic)) if sic else None,
         # Published beside the score, never folded into it: the complaint volume a
         # resolution-based U.1 cannot express. Equifax resolves slightly better than
         # its published benchmark AND carries about a third of every complaint CFPB

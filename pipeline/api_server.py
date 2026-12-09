@@ -666,6 +666,7 @@ def build_index():
             "D_H": c.get("D_H", 0), "D_U": c.get("D_U", 0), "D_M": c.get("D_M", 0),
             "D_A": c.get("D_A", 0), "D_N": c.get("D_N", 0),
             "industry": c.get("industry", ""),
+            "industry_group": c.get("industry_group"),
             "hi_balanced": c.get("hi_balanced", False),
             "hi_grade": c.get("hi_grade", "scored"),
             "decay_index": c.get("decay_index", 0),
