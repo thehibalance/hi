@@ -48,6 +48,27 @@ except ImportError:
 
 app = Flask(__name__)
 
+
+# decay and features withheld 2026-12-09: decay (news-keyword and 8-K counts, out of the score since #108/#109) is withheld everywhere;
+# the derived features (Wave, Contagion, Arbitrage, Moat, Watermark) until enough companies are measured.
+# Their pipelines still run; only publishing stops. DECIDED by Aaron, 2026-12-09.
+_WITHHELD_KEYS = ('heartbeat', 'decay', 'collective', 'wave', 'contagion', 'arbitrage', 'moat', 'watermark')
+
+
+@app.before_request
+def _withhold_decay_and_features():
+    from flask import request as _rq
+    parts = _rq.path.split("/")
+    if len(parts) > 3 and parts[1] == "api" and parts[2] == "v1" and any(k in parts[3].lower() for k in _WITHHELD_KEYS):
+        decay = any(k in parts[3].lower() for k in ("heartbeat", "decay"))
+        return jsonify({
+            "status": "withheld",
+            "message": ("Decay is withheld: it counted news keywords and 8-K filings, not company conduct."
+                        if decay else
+                        "Withheld until enough companies are measured for this comparison to mean something."),
+            "results": [], "alerts": [], "signals": [], "pulse": "withheld",
+        })
+
 # ═══ CORS WHITELIST ═══
 # Only allow requests from our domains + extension + localhost dev
 ALLOWED_ORIGINS = [
@@ -259,7 +280,7 @@ def check_hi_balanced(company, threshold=None):
     
     # Gate 3: decay momentum (api_server has decay attached at index time)
     decay_level = company.get("decay_level", "stable")
-    gate_momentum = decay_level not in GOLD_DECAY_BLOCKING
+    gate_momentum = True  # decay and features withheld 2026-12-09: decay no longer gates the badge
     
     gates = {
         "dimensions": gate_dimensions,
@@ -268,7 +289,7 @@ def check_hi_balanced(company, threshold=None):
         "_detail": {
             "dim_pass": dim_pass,
             "evidence_pass": evidence_pass,
-            "decay_level": decay_level,
+            "decay_level": "withheld",
         }
     }
     
@@ -510,9 +531,9 @@ def build_index():
             # Inject heartbeat data
             if t and t.upper() in HEARTBEAT:
                 hb = HEARTBEAT[t.upper()]
-                c["decay_index"] = hb.get("decay_index", 0)
-                c["decay_level"] = hb.get("decay_level", "stable")
-                c["decay_factors"] = hb.get("factors", [])
+                pass  # c["decay_index"] = hb.get("decay_index", 0)   <- decay and features withheld 2026-12-09
+                pass  # c["decay_level"] = hb.get("decay_level", "stable")   <- decay and features withheld 2026-12-09
+                pass  # c["decay_factors"] = hb.get("factors", [])   <- decay and features withheld 2026-12-09
             
             # v1.2.0: normalize spec_version at load time so cache never serves null.
             # Seed-only tickers (RIVN class) store spec_version: null in their source
@@ -669,8 +690,6 @@ def build_index():
             "industry_group": c.get("industry_group"),
             "hi_balanced": c.get("hi_balanced", False),
             "hi_grade": c.get("hi_grade", "scored"),
-            "decay_index": c.get("decay_index", 0),
-            "decay_level": c.get("decay_level", "stable"),
             "balance_floor": c.get("balance_floor", False),
         }
         HUMAN100.append(entry)
@@ -687,7 +706,6 @@ def build_index():
             "average_composite": h100_avg,
             "dimension_averages": dim_avgs,
             "rebalance_date": "Quarterly",
-            "watchlist_count": sum(1 for c in HUMAN100 if c.get("decay_index", 0) >= 30),
             "hi_balanced_count": sum(1 for c in HUMAN100 if c.get("hi_balanced")),
         }
     print(f"  HUMAN 100: {len(HUMAN100)} constituents")
