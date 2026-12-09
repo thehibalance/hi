@@ -27,6 +27,24 @@ def load_json(path):
     return []
 
 
+def _measured_count(c):
+    """measured_count, computed the nightly way if the row does not carry it yet. HUMAN 100 ties: more evidence first 2026-12-09"""
+    if c.get("measured_count") is not None:
+        return c["measured_count"]
+    import copy
+    from publish_coverage import annotate_row
+    return annotate_row(copy.deepcopy(c)).get("measured_count") or 0
+
+
+def _grade_status(c):
+    """grade_status, computed the nightly way if the row does not carry it yet. HUMAN 100 measured only 2026-12-09"""
+    if c.get("grade_status"):
+        return c["grade_status"]
+    import copy
+    from publish_coverage import annotate_row
+    return annotate_row(copy.deepcopy(c)).get("grade_status")
+
+
 def compute_human100():
     print(f"\n{'='*60}")
     print(f"  HUMAN 100 Index — Monthly Rebalance")
@@ -57,11 +75,11 @@ def compute_human100():
         sources = c.get("data_sources", [])
         floor = c.get("floor_triggered", False)
 
-        if not ticker:
-            excluded.append({"company": name, "reason": "No ticker (private)"})
-            continue
-        if len(sources) < 3:
-            excluded.append({"company": name, "ticker": ticker, "reason": f"Insufficient data ({len(sources)} sources)"})
+        # HUMAN 100 measured only 2026-12-09 (Aaron): the top 100 graded companies, ticker or not. Excluded only by measured rules:
+        # not graded (fewer than 2 measured signals), the floor, grade F. The humanwashing, AHI and decay gates
+        # read typed or withheld inputs, and the 3-label count stopped meaning anything after #127.
+        if _grade_status(c) != "graded":
+            excluded.append({"company": name, "ticker": ticker, "reason": "Not graded (fewer than 2 measured signals)"})
             continue
         if floor:
             excluded.append({"company": name, "ticker": ticker, "reason": "Hard floor triggered"})
@@ -69,30 +87,11 @@ def compute_human100():
         if grade == "F":
             excluded.append({"company": name, "ticker": ticker, "reason": f"Grade F ({composite})"})
             continue
-        # Integrity gate: no active humanwashing flags (matches Gold gating)
-        hw_flags = c.get("humanwashing_flags", [])
-        if hw_flags:
-            first_flag = (hw_flags[0][:60] if isinstance(hw_flags[0], str) else "flagged")
-            excluded.append({"company": name, "ticker": ticker, "reason": f"Humanwashing: {first_flag}"})
-            continue
-        # Integrity gate: AHI == 0 (zero tolerance)
-        ah = c.get("algo_harm") or {}
-        ahi = (ah.get("algo_harm_score", 0) if isinstance(ah, dict) else 0) or 0
-        if ahi > 0:
-            excluded.append({"company": name, "ticker": ticker, "reason": f"AHI {ahi}"})
-            continue
-        # Integrity gate: Heartbeat decay stable or watch
-        hb = heartbeats.get(ticker.upper(), {})
-        dl = hb.get("decay_level", "stable")
-        if dl in ("warning", "critical"):
-            di = hb.get("decay_index", 0)
-            excluded.append({"company": name, "ticker": ticker, "reason": f"Decay {dl} ({di})"})
-            continue
 
         eligible.append(c)
 
     # Sort by composite score (descending), then alphabetically for ties
-    eligible.sort(key=lambda x: (-x.get("composite", 0), x.get("company", "")))
+    eligible.sort(key=lambda x: (-x.get("composite", 0), -_measured_count(x), x.get("company", "")))  # HUMAN 100 ties: more evidence first 2026-12-09
 
     # Take top 100
     human100 = eligible[:100]
@@ -117,9 +116,8 @@ def compute_human100():
             "industry": c.get("industry", ""),
             "data_sources": c.get("data_sources", []),
             "balance_floor": c.get("balance_floor", False),
-            "decay_index": hb.get("decay_index", 0),
-            "decay_level": hb.get("decay_level", "stable"),
-            "humanwashing_flags": len(c.get("humanwashing_flags", [])),
+            "industry_group": c.get("industry_group"),
+            "price_tracked": bool(ticker),   # the backtest needs a price; private companies are listed, not tracked
         }
         index.append(entry)
 
@@ -145,16 +143,16 @@ def compute_human100():
         dim_avgs[d] = round(sum(vals) / len(vals)) if vals else 0
 
     # Watchlist: companies in the 100 with decay signals
-    watchlist = [e for e in index if e["decay_level"] != "stable"]
-    watchlist.sort(key=lambda x: -x["decay_index"])
+    watchlist = []  # decay withheld (#132): no decay-based watchlist, 2026-12-09
+    watchlist.sort(key=lambda x: -x.get("decay_index", 0))
 
     # ═══ DETECT CHANGES (if previous index exists) ═══
     changes = {"additions": [], "removals": [], "rank_changes": []}
     prev_path = output_dir / "index.json"
     if prev_path.exists():
         prev = json.load(open(prev_path))
-        prev_tickers = {e["ticker"]: e for e in prev}
-        curr_tickers = {e["ticker"]: e for e in index}
+        prev_tickers = {(e.get("ticker") or e.get("company")): e for e in prev}
+        curr_tickers = {(e.get("ticker") or e.get("company")): e for e in index}
 
         for t, e in curr_tickers.items():
             if t not in prev_tickers:
@@ -226,7 +224,7 @@ def compute_human100():
     if watchlist:
         print(f"\n  ⚠ Watchlist ({len(watchlist)} companies with active decay):")
         for w in watchlist[:10]:
-            print(f"    #{w['rank']:3d} {w['company']:30s}  Decay: {w['decay_index']}")
+            print(f"    #{w['rank']:3d} {w['company']:30s}  Decay: {w.get('decay_index', 0)}")
 
     if changes["additions"]:
         print(f"\n  ✚ New additions: {len(changes['additions'])}")
@@ -242,8 +240,8 @@ def compute_human100():
     for e in index[:10]:
         flags = ""
         if e["balance_floor"]: flags += " ⚖"
-        if e["decay_level"] != "stable": flags += f" ♥{e['decay_index']}"
-        if e["humanwashing_flags"]: flags += " ⚑"
+        if e.get("decay_level", "stable") != "stable": flags += f" ♥{e.get('decay_index', 0)}"
+        if not e.get("price_tracked", True): flags += " (private)"
         print(f"    #{e['rank']:3d}  {e['hi_grade']:12s}  {e['composite']:3d}  {e['company']:30s}  [{e['ticker']}]{flags}")
 
     print(f"\n  {'='*60}")
