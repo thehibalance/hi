@@ -52,7 +52,8 @@ app = Flask(__name__)
 # decay and features withheld 2026-12-09: decay (news-keyword and 8-K counts, out of the score since #108/#109) is withheld everywhere;
 # the derived features (Wave, Contagion, Arbitrage, Moat, Watermark) until enough companies are measured.
 # Their pipelines still run; only publishing stops. DECIDED by Aaron, 2026-12-09.
-_WITHHELD_KEYS = ('heartbeat', 'decay', 'collective', 'wave', 'contagion', 'arbitrage', 'moat', 'watermark')
+_WITHHELD_KEYS = ('heartbeat', 'decay', 'collective', 'wave', 'contagion', 'arbitrage', 'moat', 'watermark',
+                  'empathy')  # decay withheld 2026-12-09 (part 2): the Watermark routes are /api/v1/empathy*
 
 
 @app.before_request
