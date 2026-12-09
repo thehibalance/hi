@@ -675,9 +675,11 @@ def build_index():
     for _c in ALL_COMPANIES:
         if isinstance(_c, dict) and "grade_status" not in _c:
             _annotate_row(_c)
-    eligible = [c for c in ALL_COMPANIES if c.get("composite", 0) > 0 and not c.get("humanwashing_flags") and c.get("ticker")
-                and c.get("grade_status") == "graded"]
-    eligible.sort(key=lambda x: (x.get("hi_balanced", False), x.get("composite", 0)), reverse=True)
+    # HUMAN 100 measured only 2026-12-09 (Aaron): top 100 graded companies, ticker or not; out only on measured rules (floor).
+    eligible = [c for c in ALL_COMPANIES if c.get("composite", 0) > 0 and c.get("grade_status") == "graded"
+                and not c.get("floor_triggered")]
+    eligible.sort(key=lambda x: (not x.get("hi_balanced", False), -(x.get("composite", 0) or 0),
+                                 -(x.get("measured_count") or 0), x.get("company", "")))  # HUMAN 100 ties: more evidence first 2026-12-09
     HUMAN100 = []
     for rank, c in enumerate(eligible[:100], 1):
         entry = {
@@ -692,6 +694,7 @@ def build_index():
             "hi_balanced": c.get("hi_balanced", False),
             "hi_grade": c.get("hi_grade", "scored"),
             "balance_floor": c.get("balance_floor", False),
+            "price_tracked": bool(c.get("ticker")),
         }
         HUMAN100.append(entry)
     
