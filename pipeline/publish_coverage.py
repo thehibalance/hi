@@ -27,7 +27,9 @@ from pathlib import Path
 
 THRESHOLD = 2
 NOT_EVIDENCE = {"Industry", "Manual Scoring"}
-ADDED = ("measured_sources", "measured_dimensions", "measured_count", "grade_status", "graded", "coverage_label")
+ADDED = ("measured_sources", "measured_dimensions", "measured_count", "grade_status", "graded", "coverage_label",
+         "peer_median", "peer_n", "graded_median", "graded_n")
+PEER_MIN = 8   # peer medians 2026-12-09: a group median needs this many graded companies
 
 
 def annotate_row(r, seed=None):
@@ -63,6 +65,26 @@ def main():
         annotate_row(r)
     if strip(rows) != before:
         raise SystemExit("  an existing field changed — stopping, nothing written")
+    # Peer medians for the company page (DECIDED 2026-12-09, replacing typed SECTOR_MEDIANS and SP500_AVG).
+    import statistics
+    g = [r for r in rows if isinstance(r, dict) and r.get("grade_status") == "graded"
+         and isinstance(r.get("composite"), (int, float))]
+    allm = round(statistics.median([r["composite"] for r in g]), 1) if g else None
+    by = C.defaultdict(list)
+    for r in g:
+        if r.get("industry_group"):
+            by[r["industry_group"]].append(r["composite"])
+    med = {k: round(statistics.median(v), 1) for k, v in by.items() if len(v) >= PEER_MIN}
+    for r in rows:
+        if isinstance(r, dict):
+            r["peer_median"] = med.get(r.get("industry_group"))
+            r["peer_n"] = len(by.get(r.get("industry_group"), []))
+            r["graded_median"] = allm
+            r["graded_n"] = len(g)
+    print(f"  graded median {allm} (n={len(g)}); group medians where {PEER_MIN}+ graded: "
+          + ", ".join(f"{k} {v} (n={len(by[k])})" for k, v in sorted(med.items(), key=lambda x: -len(by[x[0]]))))
+    small = sorted((k, len(v)) for k, v in by.items() if len(v) < PEER_MIN)
+    print(f"  groups under {PEER_MIN} graded (no peer median): " + ", ".join(f"{k} {n}" for k, n in small))
     status = C.Counter(r["grade_status"] for r in rows if isinstance(r, dict))
     print(f"  {P}: {len(rows)} rows   " + ", ".join(f"{k} {v}" for k, v in sorted(status.items())))
     dims = C.Counter(d for r in rows if isinstance(r, dict) and r.get("_source") != "seed" for d in r["measured_dimensions"])
