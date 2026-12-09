@@ -1442,6 +1442,48 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
     return round_score(D_U), scores, sources_used
 
 
+# HIBP breaches only lower M.2 2026-12-09. A breach on record can only pull M.2 below 50; no breach on record is not measured.
+HIBP_POINTS_PER_TENFOLD = 5     # points per tenfold more accounts exposed, above 1,000
+HIBP_HALF_LIFE_YEARS = 5        # a breach's weight halves every 5 years
+HIBP_FLOOR = 20                 # lowest M.2 a breach record can produce (same floor as H.1)
+
+
+def _hibp_m2(hibp, ticker):
+    """M.2 from HIBP breach records: max(20, 50 - sum 5 x log10(accounts/1000) x 0.5^(age/5))."""
+    if not isinstance(hibp, dict) or hibp.get("M.2") is None:      # not verified by the collector
+        return None
+    raw = hibp.get("raw")
+    if not (isinstance(raw, dict) and isinstance(raw.get("breaches"), list)):
+        try:
+            raw = json.load(open(Path("data/subsignals") / f"hibp2_{str(ticker).upper()}.json"))
+        except Exception:
+            return None
+    by_date = {}
+    for b in raw.get("breaches") or []:
+        if not isinstance(b, dict):
+            continue
+        d = str(b.get("BreachDate") or b.get("date") or "")[:10]
+        try:
+            n = int(b.get("PwnCount") or b.get("pwn_count") or 0)
+        except Exception:
+            n = 0
+        if d and n > by_date.get(d, 0):
+            by_date[d] = n          # a breach re-released under a second name counts once, at its larger size
+    if not by_date:
+        return None
+    from datetime import date as _date
+    today = _date.today()
+    pen = 0.0
+    for d, n in by_date.items():
+        try:
+            y, m, dd = (int(x) for x in d.split("-"))
+            age = max(0.0, (today - _date(y, m, dd)).days / 365.25)
+        except Exception:
+            continue
+        pen += HIBP_POINTS_PER_TENFOLD * math.log10(max(n, 1000) / 1000) * 0.5 ** (age / HIBP_HALF_LIFE_YEARS)
+    return round(max(HIBP_FLOOR, 50 - pen), 1)
+
+
 def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None, ticker=None, company_name=None, ftc=None, eeoc=None, fda=None, pay_ratio=None, insider=None):
     scores = {}
     sources_used = []
@@ -1456,7 +1498,7 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
         scores["M.1"] = 50  # No data = neutral, not generous
 
     # M.2 Data Ethics — HIBP breach data
-    hibp_m2 = ss.get("hibp", {}).get("M.2")
+    hibp_m2 = _hibp_m2(ss.get("hibp"), ticker)   # HIBP breaches only lower M.2 2026-12-09
     if hibp_m2 is not None:
         scores["M.2"] = hibp_m2
         sources_used.append("HIBP")
@@ -2230,7 +2272,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
                 # typed tables withheld 2026-12-02 (decided by Aaron). PAY_RATIOS, GRI_REPORTERS, SBTI_STATUS, BBB_*, FTC_ACTIONS,
                 # EEOC_DATA and CHARITY_LEVELS are dicts typed into extended_pipelines.py, never refreshed, no
                 # date or link per record: the rule CDP was withheld under (#117). They return from fetched sources.
-                ext = {k: v for k, v in (ext or {}).items() if k not in ['gri', 'sbti', 'bbb', 'ftc', 'eeoc', 'pay_ratio', 'charity']}
+                ext = {k: v for k, v in (ext or {}).items() if k not in ['gri', 'sbti', 'bbb', 'ftc', 'eeoc', 'pay_ratio', 'charity','insider']}   # insider: typed INSIDER_FLAGS, 2026-12-09
         except:
             pass
 
