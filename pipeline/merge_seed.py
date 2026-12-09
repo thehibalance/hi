@@ -11,6 +11,7 @@ Usage:
   python3 merge_seed.py --seed ../human-edge/lib/seed-data.js --scores data/scores/all_scores.json
 """
 
+from name_matching import normalize, NAME_MAP  # one copy of each, 2026-12-09
 import json, re, os, sys
 from pathlib import Path
 from datetime import datetime
@@ -33,100 +34,8 @@ def parse_seed_js(seed_path):
     return json.loads(raw)
 
 
-def normalize(name):
-    """Normalize company name for matching."""
-    n = name.lower().strip()
-    # Remove common suffixes
-    for s in [' inc.', ' inc', ' corp.', ' corp', ' llc', ' ltd.', ' ltd',
-              ' co.', ' co', ' plc', ' sa', ' ag', ' se', ' nv',
-              ' group', ' holdings', ' company', ' companies',
-              ', inc.', ', inc', ', corp.', ', corp', ', llc']:
-        n = n.replace(s, '')
-    # Remove parentheticals
-    n = re.sub(r'\s*\(.*?\)', '', n)
-    # Remove slashes (like "Alphabet / Google")
-    n = re.sub(r'\s*/\s*', ' ', n)
-    return n.strip()
 
 
-# Known name mappings: seed name → pipeline name patterns
-NAME_MAP = {
-    "alphabet / google": ["alphabet"],
-    "alphabet": ["alphabet"],
-    "ibm": ["international business machines"],
-    "tiktok / bytedance": ["bytedance"],
-    "meta / facebook": ["meta platforms"],
-    "activision blizzard (microsoft)": ["microsoft"],  # owner's measured grade (decided 2026-11-29)
-    "x / twitter": ["x corp", "twitter"],
-    "ring (amazon)": ["amazon"],  # owner's measured grade (decided 2026-11-29); "ring" matched BrightSpring
-    "one medical (amazon)": ["amazon"],  # owner's measured grade (decided 2026-11-29)
-    "zara / inditex": ["inditex", "industria de diseno"],
-    "37signals / basecamp": ["37signals", "basecamp"],
-    "automattic / wordpress": ["automattic"],
-    "ikea / ingka group": ["ikea", "ingka"],
-    "ben & jerry's": ["ben jerry", "ben & jerry"],  # The Magnum Ice Cream Company since Dec 2025, not Unilever
-    "kellanova / wk kellogg": ["kellanova", "kellogg"],
-    "block (square)": ["block"],
-    "whole foods market": ["whole foods", "amazon"],
-    "zappos": ["amazon"],  # owner's measured grade (decided 2026-11-29)
-    "ups": ["united parcel"],
-    "exxonmobil": ["exxon mobil"],
-    "lowe's": ["lowes", "lowe"],
-    "mcdonald's": ["mcdonald"],
-    "trader joe's": ["trader joe"],  # owned by Aldi Nord; ALDI in the US is Aldi Sud
-    "annie's homegrown": ["annies", "annie", "general mills"],
-    "burt's bees": ["burts bees", "burt", "clorox"],
-    "newman's own": ["newmans own", "newman"],
-    "levi strauss & co.": ["levi strauss", "levi"],
-    "samsung electronics": ["samsung"],
-    "shell plc": ["shell"],
-    "bp": ["bp plc", "british petroleum"],
-    "toyota": ["toyota motor"],
-    "subaru": ["subaru corp", "fuji heavy"],
-    "rivian": ["rivian automotive"],
-    "accenture": ["accenture plc"],
-    "deloitte": ["deloitte touche"],
-    "unilever": ["unilever plc", "unilever nv"],
-    "hp inc.": ["hp inc", "hewlett"],
-    "dell technologies": ["dell tech"],
-    "lyft": ["lyft inc"],
-    "doordash": ["doordash inc"],
-    "instacart": ["maplebear"],
-    "robinhood": ["robinhood markets"],
-    "beyond meat": ["beyond meat inc"],
-    "impossible foods": ["impossible"],
-    "oatly": ["oatly group"],
-    "warby parker": ["warby parker inc"],
-    "allbirds": ["allbirds inc"],
-    "lululemon": ["lululemon athletica"],
-    "gap inc.": ["gap inc"],
-    "nordstrom": ["nordstrom inc"],
-    "coursera": ["coursera inc"],
-    "duolingo": ["duolingo inc"],
-    "chegg": ["chegg inc"],
-    "nintendo": ["nintendo co"],
-    "danone": ["danone sa"],
-    "h&m": ["hennes", "h & m"],
-    "spacex": ["space exploration"],
-    "dropbox": ["dropbox inc"],
-    "stripe": ["stripe inc"],
-    "valve corporation": ["valve corp"],
-    "the new york times": ["new york times"],
-    "the guardian": ["guardian media", "guardian news"],
-    "fidelity investments": [],  # FMR LLC, private; "fidelity" matched Fidelity National Financial
-    "vanguard": ["vanguard group"],
-    "seventh generation": ["seventh gen", "unilever"],
-    "kaiser permanente": ["kaiser"],
-    "mayo clinic": ["mayo"],
-    "wegmans": ["wegmans food"],
-    "publix": ["publix super"],
-    "aldi": ["aldi inc", "aldi us"],
-    "biogen": ["biogen inc"],
-    "moderna": ["moderna inc"],
-    "reuters / thomson reuters": ["thomson reuters"],
-    "aspiration": ["aspiration partners"],
-    "amalgamated bank": ["amalgamated"],
-}
 
 
 import re

@@ -22,6 +22,7 @@ Usage:
   python3 dedupe_scores.py --scores PATH      # explicit path
 """
 
+from name_matching import normalize, NAME_MAP  # one copy of each, 2026-12-09
 import argparse
 import json
 import re
@@ -31,74 +32,8 @@ from pathlib import Path
 from datetime import datetime
 
 
-# Mirrors merge_seed.py NAME_MAP — keep in sync if you edit one
-NAME_MAP = {
-    "alphabet / google": ["alphabet"],
-    "alphabet": ["alphabet"],
-    "ibm": ["international business machines"],
-    "tiktok / bytedance": ["bytedance"],
-    "meta / facebook": ["meta platforms"],
-    "x / twitter": ["x corp", "twitter"],
-    "zara / inditex": ["inditex", "industria de diseno"],
-    "37signals / basecamp": ["37signals", "basecamp"],
-    "automattic / wordpress": ["automattic"],
-    "ikea / ingka group": ["ikea", "ingka"],
-    "kellanova / wk kellogg": ["kellanova", "kellogg"],
-    "block (square)": ["block"],
-    "ups": ["united parcel"],
-    "exxonmobil": ["exxon mobil"],
-    "samsung electronics": ["samsung"],
-    "shell plc": ["shell"],
-    "bp": ["bp plc", "british petroleum"],
-    "toyota": ["toyota motor"],
-    "subaru": ["subaru corp", "fuji heavy"],
-    "rivian": ["rivian automotive"],
-    "accenture": ["accenture plc"],
-    "deloitte": ["deloitte touche"],
-    "unilever": ["unilever plc", "unilever nv"],
-    "hp inc.": ["hp inc", "hewlett"],
-    "dell technologies": ["dell tech"],
-    "lyft": ["lyft inc"],
-    "doordash": ["doordash inc"],
-    "instacart": ["maplebear"],
-    "robinhood": ["robinhood markets"],
-    "beyond meat": ["beyond meat inc"],
-    "impossible foods": ["impossible"],
-    "oatly": ["oatly group"],
-    "warby parker": ["warby parker inc"],
-    "allbirds": ["allbirds inc"],
-    "lululemon": ["lululemon athletica"],
-    "gap inc.": ["gap inc"],
-    "nordstrom": ["nordstrom inc"],
-    "coursera": ["coursera inc"],
-    "duolingo": ["duolingo inc"],
-    "chegg": ["chegg inc"],
-    "nintendo": ["nintendo co"],
-    "danone": ["danone sa"],
-    "spacex": ["space exploration"],
-    "dropbox": ["dropbox inc"],
-    "stripe": ["stripe inc"],
-    "valve corporation": ["valve corp"],
-    "the new york times": ["new york times"],
-    "fidelity investments": ["fidelity", "fmr"],
-    "vanguard": ["vanguard group"],
-    "biogen": ["biogen inc"],
-    "moderna": ["moderna inc"],
-}
 
 
-def normalize(name):
-    """Normalize for matching. Mirrors merge_seed.py normalize()."""
-    n = (name or "").lower().strip()
-    for s in [' inc.', ' inc', ' corporation', ' corp.', ' corp', ' llc', ' ltd.', ' ltd',
-              ' co.', ' co', ' plc', ' sa', ' ag', ' se', ' nv',
-              ' group', ' holdings', ' company', ' companies',
-              ', inc.', ', inc', ', corporation', ', corp.', ', corp', ', llc']:
-        n = n.replace(s, '')
-    n = re.sub(r'\s*\(.*?\)', '', n)        # strip parentheticals
-    n = re.sub(r'\s*/\s*', ' ', n)          # strip slashes
-    n = re.sub(r'[^a-z0-9 &]', '', n)       # strip punctuation
-    return re.sub(r'\s+', ' ', n).strip()
 
 
 def has_parent_in_parens(company):
