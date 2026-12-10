@@ -49,7 +49,7 @@ SOURCE_REGISTRY = [
     {"id": 24, "name": "IRS 990 Charity",      "dir": "subsignals/extended", "file": "all_extended.json", "feeds": "U.5",                   "type": "extended", "key": "charity"},
 
     # Government sources 25-30 (collect_gov_data.py + collect_extra_sources.py)
-    {"id": 25, "name": "OSHA via DOL",         "dir": "gov",          "file": "osha_violations.json",    "feeds": "(collected, not scored)",              "type": "gov"},
+    {"id": 25, "name": "OSHA via DOL",         "dir": "gov",          "file": "osha_violations.json",    "feeds": "(retired 2026-12-10: typed headcounts, read by nothing; #139)",              "type": "gov"},
     {"id": 27, "name": "FEC Spending",         "dir": "gov",          "file": "fec_donations.json",       "feeds": "(collected, not scored)",                   "type": "gov"},
     {"id": 28, "name": "CPSC (gov direct)",    "dir": "gov",          "file": "cpsc_recalls.json",       "feeds": "(collected, not scored)",                   "type": "gov"},
     {"id": 29, "name": "FDA (gov direct)",     "dir": "gov",          "file": "fda_enforcement.json",       "feeds": "(collected, not scored)",                   "type": "gov"},
