@@ -119,10 +119,7 @@ def main():
 
         # Phase 1b (collect_gov_data, a typed OSHA-inspection score read by nothing) retired 2026-12-10, #139.
 
-        # Extra gov sources (FEC, CPSC, FDA, USPTO, EPA ECHO, NHTSA)
-        run_if_exists("collect_extra_sources.py",
-                      "Phase 1c: Extra Gov Sources (FEC, CPSC, FDA, USPTO, EPA ECHO, NHTSA)",
-                      f"--all --output {args.output}/gov --subsignals {args.output}/gov/by_company")
+        # Phase 1c (collect_extra_sources: 5 of 6 outputs empty since March, typed scores, read by nothing) retired 2026-12-10 (collect_extra_sources).
 
         # v1.5.0: CFPB complaints, matched to CFPB's own registered company names.
         run_if_exists("cfpb_pipeline.py",
