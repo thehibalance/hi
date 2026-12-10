@@ -9,18 +9,18 @@
       "products": {},
       "timely_responses": 0,
       "timely_rate": 0.0,
-      "fetched": "2026-12-03T05:24:15.360941",
+      "fetched": "2026-12-10T17:50:49.788735",
       "source": "CFPB"
     }
   },
   "hibp": {
-    "M.2": 70,
+    "M.2": 30,
     "raw": {
       "company": "DoorDash, Inc.",
       "ticker": "DASH",
       "domain": "doordash.com",
       "match": "domain",
-      "breach_count": 1,
+      "breach_count": 2,
       "breaches": [
         {
           "name": "DoorDash",
@@ -34,11 +34,24 @@
           ],
           "is_verified": true,
           "domain": "doordash.com"
+        },
+        {
+          "name": "DoorDash2026",
+          "date": "2026-10-22",
+          "pwn_count": 273905108,
+          "data_classes": [
+            "Email addresses",
+            "Names",
+            "Phone numbers",
+            "Physical addresses"
+          ],
+          "is_verified": true,
+          "domain": "doordash.com"
         }
       ],
-      "total_records_exposed": 367476,
+      "total_records_exposed": 274272584,
       "sensitive_data_exposed": false,
-      "fetched": "2026-12-03T05:24:15.749808",
+      "fetched": "2026-12-10T17:50:50.309892",
       "source": "HIBP"
     }
   },

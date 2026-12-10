@@ -3,7 +3,7 @@
   "ticker": "DASH",
   "domain": "doordash.com",
   "match": "domain",
-  "breach_count": 1,
+  "breach_count": 2,
   "breaches": [
     {
       "name": "DoorDash",
@@ -17,10 +17,23 @@
       ],
       "is_verified": true,
       "domain": "doordash.com"
+    },
+    {
+      "name": "DoorDash2026",
+      "date": "2026-10-22",
+      "pwn_count": 273905108,
+      "data_classes": [
+        "Email addresses",
+        "Names",
+        "Phone numbers",
+        "Physical addresses"
+      ],
+      "is_verified": true,
+      "domain": "doordash.com"
     }
   ],
-  "total_records_exposed": 367476,
+  "total_records_exposed": 274272584,
   "sensitive_data_exposed": false,
-  "fetched": "2026-12-03T05:24:15.749808",
+  "fetched": "2026-12-10T17:50:50.309892",
   "source": "HIBP"
 }
