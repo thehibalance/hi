@@ -50,12 +50,12 @@ SOURCE_REGISTRY = [
 
     # Government sources 25-30 (collect_gov_data.py + collect_extra_sources.py)
     {"id": 25, "name": "OSHA via DOL",         "dir": "gov",          "file": "osha_violations.json",    "feeds": "(retired 2026-12-10: typed headcounts, read by nothing; #139)",              "type": "gov"},
-    {"id": 27, "name": "FEC Spending",         "dir": "gov",          "file": "fec_donations.json",       "feeds": "(collected, not scored)",                   "type": "gov"},
-    {"id": 28, "name": "CPSC (gov direct)",    "dir": "gov",          "file": "cpsc_recalls.json",       "feeds": "(collected, not scored)",                   "type": "gov"},
-    {"id": 29, "name": "FDA (gov direct)",     "dir": "gov",          "file": "fda_enforcement.json",       "feeds": "(collected, not scored)",                   "type": "gov"},
-    {"id": 30, "name": "USPTO (gov direct)",   "dir": "gov",          "file": "uspto_patents.json",    "feeds": "(collected, not scored)",                   "type": "gov"},
-    {"id": 31, "name": "EPA ECHO (gov direct)","dir": "gov",          "file": "epa_echo.json",           "feeds": "(collected, not scored)",                   "type": "gov"},
-    {"id": 32, "name": "NHTSA Vehicle Safety", "dir": "gov",          "file": "nhtsa_complaints.json",   "feeds": "(collected, not scored)",                   "type": "gov"},
+    {"id": 27, "name": "FEC Spending",         "dir": "gov",          "file": "fec_donations.json",       "feeds": "(retired 2026-12-10 (collect_extra_sources); read by nothing)",                   "type": "gov"},
+    {"id": 28, "name": "CPSC (gov direct)",    "dir": "gov",          "file": "cpsc_recalls.json",       "feeds": "(retired 2026-12-10 (collect_extra_sources); read by nothing)",                   "type": "gov"},
+    {"id": 29, "name": "FDA (gov direct)",     "dir": "gov",          "file": "fda_enforcement.json",       "feeds": "(retired 2026-12-10 (collect_extra_sources); read by nothing)",                   "type": "gov"},
+    {"id": 30, "name": "USPTO (gov direct)",   "dir": "gov",          "file": "uspto_patents.json",    "feeds": "(retired 2026-12-10 (collect_extra_sources); read by nothing)",                   "type": "gov"},
+    {"id": 31, "name": "EPA ECHO (gov direct)","dir": "gov",          "file": "epa_echo.json",           "feeds": "(retired 2026-12-10 (collect_extra_sources); read by nothing)",                   "type": "gov"},
+    {"id": 32, "name": "NHTSA Vehicle Safety", "dir": "gov",          "file": "nhtsa_complaints.json",   "feeds": "(retired 2026-12-10 (collect_extra_sources); read by nothing)",                   "type": "gov"},
 
     # Standalone enrichment pipelines 33-42
     {"id": 33, "name": "FMP Financial",        "dir": "fmp",          "file": "all_companies.json",      "feeds": "H.1, H.4, H.5, M",     "type": "standalone"},
