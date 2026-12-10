@@ -1890,6 +1890,11 @@ def round_score(val):
     return int(math.ceil(val)) if remainder >= 0.6 else int(math.floor(val))
 
 
+def _pub_sources(src):
+    """A published source list: sorted, unique, without "Industry..." labels (not evidence). one measured rule 2026-12-10"""
+    return sorted({str(x) for x in (src or []) if not str(x).startswith("Industry")})
+
+
 def _compute_confidence(real_count, total=18):
     """v1.15.0: four plain labels, banded on the ABSOLUTE count of sub-signals with real
     data about this company.
@@ -2354,6 +2359,8 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     real_count = sum(1 for k, v in all_details.items()
                      if v != 50 and k not in INDUSTRY_DERIVED
                      and k not in ABSENCE_DERIVED)
+    _real = {k for k, v in all_details.items() if v != 50 and k not in INDUSTRY_DERIVED
+             and k not in ABSENCE_DERIVED}   # one measured rule 2026-12-10: the set real_count counts
 
     hw_flags = []
     rpe = sec_h.get("revenue_per_employee")
@@ -2400,7 +2407,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
         "floor_triggered": floor_triggered, "balance_floor": balance_floor_triggered, "triggering_dimension": triggering_dim,
         "confidence": _compute_confidence(real_count, len(all_details)), "spec_version": "1.15.0",
         # Industry label withheld 2026-12-08: every branch that adds "Industry" is a withheld table; the label is not a source.
-        "data_sources": [x for x in all_sources if not str(x).startswith("Industry")],
+        "data_sources": _pub_sources(all_sources),
         "industry_group_code": ff30_group(sic) if sic else None,   # industry_group 2026-12-09
         "industry_group": ff30_name(ff30_group(sic)) if sic else None,
         # Published beside the score, never folded into it: the complaint volume a
@@ -2421,16 +2428,18 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
         # No spec bump: this moves no score, and the stamp is paired to the formula.
         # Sorted so a nightly diff shows real changes rather than set iteration order.
         "industry_derived": sorted(INDUSTRY_DERIVED),
-        "absence_derived": sorted(ABSENCE_DERIVED),
+        # one measured rule 2026-12-10: absent = everything real_count does not count, so the lists agree with signal_coverage.
+        "absence_derived": sorted(k for k in all_details if k not in _real and k not in INDUSTRY_DERIVED),
+        "measured_subsignals": sorted(_real),
         "humanwashing_flags": hw_flags,
         "algo_harm": algo_harm,
         "harm_documentation": harm_doc,
         "genome": {
-            "H": {"scores": h_detail, "sources": h_src},
-            "U": {"scores": u_detail, "sources": u_src},
-            "M": {"scores": m_detail, "sources": m_src},
-            "A": {"scores": a_detail, "sources": a_src},
-            "N": {"scores": n_detail, "sources": n_src},
+            "H": {"scores": h_detail, "sources": _pub_sources(h_src)},
+            "U": {"scores": u_detail, "sources": _pub_sources(u_src)},
+            "M": {"scores": m_detail, "sources": _pub_sources(m_src)},
+            "A": {"scores": a_detail, "sources": _pub_sources(a_src)},
+            "N": {"scores": n_detail, "sources": _pub_sources(n_src)},
         },
         "key_signals": {
             "headcount": sec_h.get("headcount", {}).get("value") if isinstance(sec_h.get("headcount"), dict) else None,
