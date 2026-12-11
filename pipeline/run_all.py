@@ -198,6 +198,11 @@ def main():
         # PHASE 3: Scoring Engine
         # ═══════════════════════════════════════════════════════════
 
+        # A.1 from EPA GHGRP 2026-12-11: after Phase 2 (H.1's revenue check reads Yahoo), before scoring.
+        # Downloads only when EPA publishes a new file; every other night it only recomputes the references.
+        run_if_exists("ghgrp_a1.py",
+                      "Phase 2f: EPA GHGRP emissions (A.1)")
+
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")
 
