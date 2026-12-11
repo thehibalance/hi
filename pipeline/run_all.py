@@ -202,6 +202,10 @@ def main():
         # Downloads only when EPA publishes a new file; every other night it only recomputes the references.
         run_if_exists("ghgrp_a1.py",
                       "Phase 2f: EPA GHGRP emissions (A.1)")
+        # A.3 from EPA TRI 2026-12-11: after Phase 2 (H.1's revenue check reads Yahoo), before scoring.
+        # Downloads only when EPA publishes a newer reporting year; otherwise it only recomputes the references.
+        run_if_exists("tri_a3.py",
+                      "Phase 2g: EPA TRI toxic releases (A.3)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")

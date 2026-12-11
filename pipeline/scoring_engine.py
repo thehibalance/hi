@@ -1685,6 +1685,32 @@ def _ghgrp_a1(ticker):
     return round(float(r["a1"]), 1), f"EPA GHGRP {year}"
 
 
+# A.3 from EPA TRI 2026-12-11 (DECISION-a3-is-toxic-releases-from-tri-by-its-own-parent-field-only-lowering.md).
+# tri_a3.py writes data/gov/tri_a3.json. TRI sees only reporting US facilities, so a company's on-site releases per
+# $ revenue are a lower bound: it can only lower A.3. Only a "measured" record (above its reference, so below 50) is
+# used. A missing file leaves A.3 unmeasured; a corrupt file raises.
+_TRI_A3 = None
+
+
+def _tri_a3(ticker):
+    """(A.3, source label) for a company TRI shows above its reference, else None."""
+    global _TRI_A3
+    if _TRI_A3 is None:
+        _p = Path(__file__).resolve().parent / "data" / "gov" / "tri_a3.json"
+        if _p.exists():
+            with open(_p) as _f:
+                _d = json.load(_f)
+            _TRI_A3 = (_d.get("companies") or {}, (_d.get("meta") or {}).get("data_year"))
+        else:
+            _TRI_A3 = ({}, None)
+    cos, year = _TRI_A3
+    r = cos.get(str(ticker or "").upper())
+    if not isinstance(r, dict) or r.get("status") != "measured" or not isinstance(r.get("a3"), (int, float)) \
+            or not 0 < r["a3"] < 50:
+        return None
+    return round(float(r["a3"]), 1), f"EPA TRI {year}"
+
+
 def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, ticker=None, company_name=None, sbti=None):
     scores = {}
     sources_used = []
@@ -1847,6 +1873,14 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
         ABSENCE_DERIVED.discard("A.1")
         if _g[1] not in sources_used:
             sources_used.append(_g[1])
+    # A.3 from EPA TRI, only lowers 2026-12-11: after every other A.3 path, before the reset below.
+    _t3 = _tri_a3(ticker)
+    if _t3 is not None:
+        scores["A.3"] = _t3[0]
+        INDUSTRY_DERIVED.discard("A.3")
+        ABSENCE_DERIVED.discard("A.3")
+        if _t3[1] not in sources_used:
+            sources_used.append(_t3[1])
     for _k in ['A.1', 'A.3', 'A.4']:
         if _k in INDUSTRY_DERIVED:
             scores[_k] = 50
