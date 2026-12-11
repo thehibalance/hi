@@ -1659,6 +1659,32 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
     return round_score(D_M), scores, list(set(sources_used))
 
 
+# A.1 from EPA GHGRP 2026-12-11 (DECISION-a1-is-epa-ghgrp-2023-and-only-lowers-like-m2.md). ghgrp_a1.py writes
+# data/gov/ghgrp_a1.json. GHGRP sees only large US facilities, so its intensity is a lower bound on a company's real
+# one: it can only lower A.1. Only a "measured" record (above its reference, so below 50) is used. A missing file
+# leaves A.1 unmeasured; a corrupt file raises, so a broken collector is never published as "no emissions".
+_GHGRP_A1 = None
+
+
+def _ghgrp_a1(ticker):
+    """(A.1, source label) for a company GHGRP shows above its reference, else None."""
+    global _GHGRP_A1
+    if _GHGRP_A1 is None:
+        _p = Path(__file__).resolve().parent / "data" / "gov" / "ghgrp_a1.json"
+        if _p.exists():
+            with open(_p) as _f:
+                _d = json.load(_f)
+            _GHGRP_A1 = (_d.get("companies") or {}, (_d.get("meta") or {}).get("data_year"))
+        else:
+            _GHGRP_A1 = ({}, None)
+    cos, year = _GHGRP_A1
+    r = cos.get(str(ticker or "").upper())
+    if not isinstance(r, dict) or r.get("status") != "measured" or not isinstance(r.get("a1"), (int, float)) \
+            or not 0 < r["a1"] < 50:
+        return None
+    return round(float(r["a1"]), 1), f"EPA GHGRP {year}"
+
+
 def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, ticker=None, company_name=None, sbti=None):
     scores = {}
     sources_used = []
@@ -1813,6 +1839,14 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     # industry tables withheld 2026-12-01 (decided by Aaron, as #113 did for H.2). These values came from
     # per-industry lookup tables, not from the company, and caused 33 of the 34 A floor caps.
     # A value from a measured path is never marked INDUSTRY_DERIVED and is kept.
+    # A.1 from EPA GHGRP, only lowers 2026-12-11: after every other A.1 path, before the reset below.
+    _g = _ghgrp_a1(ticker)
+    if _g is not None:
+        scores["A.1"] = _g[0]
+        INDUSTRY_DERIVED.discard("A.1")
+        ABSENCE_DERIVED.discard("A.1")
+        if _g[1] not in sources_used:
+            sources_used.append(_g[1])
     for _k in ['A.1', 'A.3', 'A.4']:
         if _k in INDUSTRY_DERIVED:
             scores[_k] = 50
