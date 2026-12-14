@@ -410,7 +410,7 @@
         },
         "total_complaints_3yr": 16237,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:38:55.755359",
+        "fetched": "2026-12-14T17:28:37.390671",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 71.04,
@@ -507,7 +507,7 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:39:21.785709",
+          "computed": "2026-12-14T17:29:26.368605",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 48,
@@ -648,6 +648,196 @@
         "total_disbursements": 278286.0,
         "fetched": "2026-11-20T14:40:46.223486",
         "source": "FEC"
+      }
+    },
+    "cfpb": {
+      "U.1": 65,
+      "M.1": 51,
+      "raw": {
+        "company": "Bank of America Corporation",
+        "ticker": "BAC",
+        "cfpb_names": [
+          "BANK OF AMERICA, NATIONAL ASSOCIATION"
+        ],
+        "counts": {
+          "BANK OF AMERICA, NATIONAL ASSOCIATION": 58564
+        },
+        "total_complaints_3yr": 58564,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T16:45:22.920605",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 102.77,
+        "headcount": 210000,
+        "per_b": 569.9,
+        "per_10k_emp": 2788.8,
+        "U.1_volume": 55,
+        "M.1": 51,
+        "benchmark": {
+          "delta": 15.2,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 11127,
+              "relief": 42.2,
+              "delta": 21.7,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 6131,
+                  "relief": 38.4,
+                  "benchmark": 20,
+                  "delta": 18.4
+                },
+                {
+                  "year": 2024,
+                  "n": 4996,
+                  "relief": 46.8,
+                  "benchmark": 21,
+                  "delta": 25.8
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 6984,
+              "relief": 44.0,
+              "delta": 7.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 3603,
+                  "relief": 42.1,
+                  "benchmark": 35,
+                  "delta": 7.1
+                },
+                {
+                  "year": 2024,
+                  "n": 3381,
+                  "relief": 46.0,
+                  "benchmark": 38,
+                  "delta": 8.0
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 1889,
+              "relief": 23.7,
+              "delta": 11.7,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 959,
+                  "relief": 21.9,
+                  "benchmark": 12,
+                  "delta": 9.9
+                },
+                {
+                  "year": 2024,
+                  "n": 930,
+                  "relief": 25.6,
+                  "benchmark": 12,
+                  "delta": 13.6
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 1027,
+              "relief": 19.0,
+              "delta": 14.0,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 527,
+                  "relief": 16.3,
+                  "benchmark": 5,
+                  "delta": 11.3
+                },
+                {
+                  "year": 2024,
+                  "n": 500,
+                  "relief": 21.8,
+                  "benchmark": 5,
+                  "delta": 16.8
+                }
+              ]
+            },
+            {
+              "product": "Prepaid card",
+              "n": 773,
+              "relief": 32.3,
+              "delta": 2.0,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 264,
+                  "relief": 38.6,
+                  "benchmark": 29,
+                  "delta": 9.6
+                },
+                {
+                  "year": 2024,
+                  "n": 509,
+                  "relief": 29.1,
+                  "benchmark": 31,
+                  "delta": -1.9
+                }
+              ]
+            },
+            {
+              "product": "Vehicle loan or lease",
+              "n": 377,
+              "relief": 20.4,
+              "delta": 12.3,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 174,
+                  "relief": 13.8,
+                  "benchmark": 7,
+                  "delta": 6.8
+                },
+                {
+                  "year": 2024,
+                  "n": 203,
+                  "relief": 26.1,
+                  "benchmark": 9,
+                  "delta": 17.1
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 22177,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 5421,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 925,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T16:47:28.895696",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 65,
+        "U.1": 65,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 58564,
+          "benchmarked_complaints": 22177,
+          "relief_vs_benchmark_pts": 15.2
+        }
       }
     }
   },
@@ -859,6 +1049,174 @@
         "fetched": "2026-05-06T15:36:57.465916",
         "source": "FEC"
       }
+    },
+    "cfpb": {
+      "U.1": 48,
+      "M.1": 59,
+      "raw": {
+        "company": "PNC FINANCIAL SERVICES GROUP, INC.",
+        "ticker": "PNC",
+        "cfpb_names": [
+          "PNC Bank N.A."
+        ],
+        "counts": {
+          "PNC Bank N.A.": 9602
+        },
+        "total_complaints_3yr": 9602,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:05:36.951638",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 21.49,
+        "headcount": 55572,
+        "per_b": 446.8,
+        "per_10k_emp": 1727.8,
+        "U.1_volume": 59,
+        "M.1": 59,
+        "benchmark": {
+          "delta": -2.0,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 2370,
+              "relief": 19.7,
+              "delta": -0.8,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 1193,
+                  "relief": 23.9,
+                  "benchmark": 20,
+                  "delta": 3.9
+                },
+                {
+                  "year": 2024,
+                  "n": 1177,
+                  "relief": 15.5,
+                  "benchmark": 21,
+                  "delta": -5.5
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 667,
+              "relief": 10.7,
+              "delta": 5.7,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 343,
+                  "relief": 8.2,
+                  "benchmark": 5,
+                  "delta": 3.2
+                },
+                {
+                  "year": 2024,
+                  "n": 324,
+                  "relief": 13.3,
+                  "benchmark": 5,
+                  "delta": 8.3
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 431,
+              "relief": 15.1,
+              "delta": -21.4,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 210,
+                  "relief": 16.7,
+                  "benchmark": 35,
+                  "delta": -18.3
+                },
+                {
+                  "year": 2024,
+                  "n": 221,
+                  "relief": 13.6,
+                  "benchmark": 38,
+                  "delta": -24.4
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 372,
+              "relief": 9.5,
+              "delta": -2.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 186,
+                  "relief": 10.8,
+                  "benchmark": 12,
+                  "delta": -1.2
+                },
+                {
+                  "year": 2024,
+                  "n": 186,
+                  "relief": 8.1,
+                  "benchmark": 12,
+                  "delta": -3.9
+                }
+              ]
+            },
+            {
+              "product": "Vehicle loan or lease",
+              "n": 143,
+              "relief": 11.2,
+              "delta": 3.1,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 63,
+                  "relief": 14.3,
+                  "benchmark": 7,
+                  "delta": 7.3
+                },
+                {
+                  "year": 2024,
+                  "n": 80,
+                  "relief": 8.8,
+                  "benchmark": 9,
+                  "delta": -0.2
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 3983,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 631,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 167,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:06:22.942072",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 48,
+        "U.1": 48,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 9602,
+          "benchmarked_complaints": 3983,
+          "relief_vs_benchmark_pts": -2.0
+        }
+      }
     }
   },
   "PRU": {
@@ -935,6 +1293,174 @@
     "hrc": {
       "U.3": 100,
       "source": "HRC CEI"
+    },
+    "cfpb": {
+      "U.1": 46,
+      "M.1": 51,
+      "raw": {
+        "company": "WELLS FARGO & COMPANY/MN",
+        "ticker": "WFC",
+        "cfpb_names": [
+          "WELLS FARGO & COMPANY"
+        ],
+        "counts": {
+          "WELLS FARGO & COMPANY": 56893
+        },
+        "total_complaints_3yr": 56893,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:12:06.086617",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 83.11,
+        "headcount": 194369,
+        "per_b": 684.5,
+        "per_10k_emp": 2927.1,
+        "U.1_volume": 55,
+        "M.1": 51,
+        "benchmark": {
+          "delta": -4.5,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 16722,
+              "relief": 14.9,
+              "delta": -5.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 9917,
+                  "relief": 12.8,
+                  "benchmark": 20,
+                  "delta": -7.2
+                },
+                {
+                  "year": 2024,
+                  "n": 6805,
+                  "relief": 17.9,
+                  "benchmark": 21,
+                  "delta": -3.1
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 4941,
+              "relief": 3.8,
+              "delta": -1.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 3456,
+                  "relief": 3.0,
+                  "benchmark": 5,
+                  "delta": -2.0
+                },
+                {
+                  "year": 2024,
+                  "n": 1485,
+                  "relief": 5.6,
+                  "benchmark": 5,
+                  "delta": 0.6
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 4147,
+              "relief": 29.4,
+              "delta": -7.1,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 2010,
+                  "relief": 30.1,
+                  "benchmark": 35,
+                  "delta": -4.9
+                },
+                {
+                  "year": 2024,
+                  "n": 2137,
+                  "relief": 28.8,
+                  "benchmark": 38,
+                  "delta": -9.2
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 2179,
+              "relief": 8.4,
+              "delta": -3.6,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 1096,
+                  "relief": 7.9,
+                  "benchmark": 12,
+                  "delta": -4.1
+                },
+                {
+                  "year": 2024,
+                  "n": 1083,
+                  "relief": 9.0,
+                  "benchmark": 12,
+                  "delta": -3.0
+                }
+              ]
+            },
+            {
+              "product": "Vehicle loan or lease",
+              "n": 2024,
+              "relief": 7.4,
+              "delta": 0.1,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 1636,
+                  "relief": 6.1,
+                  "benchmark": 7,
+                  "delta": -0.9
+                },
+                {
+                  "year": 2024,
+                  "n": 388,
+                  "relief": 13.1,
+                  "benchmark": 9,
+                  "delta": 4.1
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 30013,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 4545,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 947,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:12:16.504227",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 46,
+        "U.1": 46,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 56893,
+          "benchmarked_complaints": 30013,
+          "relief_vs_benchmark_pts": -4.5
+        }
+      }
     }
   },
   "ABBV": {
@@ -1640,6 +2166,130 @@
         "fetched": "2026-03-30T21:25:56.310553",
         "source": "FEC"
       }
+    },
+    "cfpb": {
+      "U.1": 52,
+      "M.1": 50,
+      "raw": {
+        "company": "AMERICAN EXPRESS CO",
+        "ticker": "AXP",
+        "cfpb_names": [
+          "AMERICAN EXPRESS COMPANY"
+        ],
+        "counts": {
+          "AMERICAN EXPRESS COMPANY": 31238
+        },
+        "total_complaints_3yr": 31238,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T16:42:27.045291",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 72.85,
+        "headcount": 76800,
+        "per_b": 428.8,
+        "per_10k_emp": 4067.4,
+        "U.1_volume": 53,
+        "M.1": 50,
+        "benchmark": {
+          "delta": 1.8,
+          "cells": [
+            {
+              "product": "Credit card",
+              "n": 7357,
+              "relief": 24.0,
+              "delta": -12.6,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 3407,
+                  "relief": 25.6,
+                  "benchmark": 35,
+                  "delta": -9.4
+                },
+                {
+                  "year": 2024,
+                  "n": 3950,
+                  "relief": 22.6,
+                  "benchmark": 38,
+                  "delta": -15.4
+                }
+              ]
+            },
+            {
+              "product": "Prepaid card",
+              "n": 2754,
+              "relief": 68.7,
+              "delta": 38.3,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 800,
+                  "relief": 75.1,
+                  "benchmark": 29,
+                  "delta": 46.1
+                },
+                {
+                  "year": 2024,
+                  "n": 1954,
+                  "relief": 66.1,
+                  "benchmark": 31,
+                  "delta": 35.1
+                }
+              ]
+            },
+            {
+              "product": "Checking or savings",
+              "n": 498,
+              "relief": 33.3,
+              "delta": 12.8,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 257,
+                  "relief": 31.1,
+                  "benchmark": 20,
+                  "delta": 11.1
+                },
+                {
+                  "year": 2024,
+                  "n": 241,
+                  "relief": 35.7,
+                  "benchmark": 21,
+                  "delta": 14.7
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 10609,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 3432,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 804,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T16:43:27.490420",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 52,
+        "U.1": 52,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 31238,
+          "benchmarked_complaints": 10609,
+          "relief_vs_benchmark_pts": 1.8
+        }
+      }
     }
   },
   "AIG": {
@@ -1789,6 +2439,152 @@
         "total_disbursements": 820105.0,
         "fetched": "2026-04-01T10:37:38.930833",
         "source": "FEC"
+      }
+    },
+    "cfpb": {
+      "U.1": 42,
+      "M.1": 41,
+      "raw": {
+        "company": "CAPITAL ONE FINANCIAL CORP",
+        "ticker": "COF",
+        "cfpb_names": [
+          "CAPITAL ONE FINANCIAL CORPORATION"
+        ],
+        "counts": {
+          "CAPITAL ONE FINANCIAL CORPORATION": 89269
+        },
+        "total_complaints_3yr": 89269,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T16:49:10.751623",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 36.79,
+        "headcount": 77500,
+        "per_b": 2426.6,
+        "per_10k_emp": 11518.6,
+        "U.1_volume": 46,
+        "M.1": 41,
+        "benchmark": {
+          "delta": -7.5,
+          "cells": [
+            {
+              "product": "Credit card",
+              "n": 13255,
+              "relief": 27.3,
+              "delta": -9.3,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 6197,
+                  "relief": 29.2,
+                  "benchmark": 35,
+                  "delta": -5.8
+                },
+                {
+                  "year": 2024,
+                  "n": 7058,
+                  "relief": 25.7,
+                  "benchmark": 38,
+                  "delta": -12.3
+                }
+              ]
+            },
+            {
+              "product": "Checking or savings",
+              "n": 3913,
+              "relief": 18.0,
+              "delta": -2.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 1849,
+                  "relief": 15.4,
+                  "benchmark": 20,
+                  "delta": -4.6
+                },
+                {
+                  "year": 2024,
+                  "n": 2064,
+                  "relief": 20.4,
+                  "benchmark": 21,
+                  "delta": -0.6
+                }
+              ]
+            },
+            {
+              "product": "Vehicle loan or lease",
+              "n": 1120,
+              "relief": 1.9,
+              "delta": -6.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 506,
+                  "relief": 2.2,
+                  "benchmark": 7,
+                  "delta": -4.8
+                },
+                {
+                  "year": 2024,
+                  "n": 614,
+                  "relief": 1.6,
+                  "benchmark": 9,
+                  "delta": -7.4
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 362,
+              "relief": 13.5,
+              "delta": 1.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 157,
+                  "relief": 11.5,
+                  "benchmark": 12,
+                  "delta": -0.5
+                },
+                {
+                  "year": 2024,
+                  "n": 205,
+                  "relief": 15.1,
+                  "benchmark": 12,
+                  "delta": 3.1
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 18650,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 16027,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 2705,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T16:51:09.417708",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 42,
+        "U.1": 42,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 89269,
+          "benchmarked_complaints": 18650,
+          "relief_vs_benchmark_pts": -7.5
+        }
       }
     }
   },
@@ -2070,7 +2866,7 @@
         },
         "total_complaints_3yr": 911,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:44:32.409581",
+        "fetched": "2026-12-14T17:38:14.399496",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 79.79,
@@ -2118,7 +2914,7 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:44:42.832410",
+          "computed": "2026-12-14T17:38:45.791370",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 30,
@@ -2291,6 +3087,174 @@
         "total_disbursements": 1097488.5,
         "fetched": "2026-06-16T17:26:43.999124",
         "source": "FEC"
+      }
+    },
+    "cfpb": {
+      "U.1": 45,
+      "M.1": 52,
+      "raw": {
+        "company": "TRUIST FINANCIAL CORP",
+        "ticker": "TFC",
+        "cfpb_names": [
+          "TRUIST FINANCIAL CORPORATION"
+        ],
+        "counts": {
+          "TRUIST FINANCIAL CORPORATION": 14735
+        },
+        "total_complaints_3yr": 14735,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:10:50.251479",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 18.28,
+        "headcount": 37833,
+        "per_b": 806.2,
+        "per_10k_emp": 3894.7,
+        "U.1_volume": 53,
+        "M.1": 52,
+        "benchmark": {
+          "delta": -4.7,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 2991,
+              "relief": 13.0,
+              "delta": -7.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 1462,
+                  "relief": 14.4,
+                  "benchmark": 20,
+                  "delta": -5.6
+                },
+                {
+                  "year": 2024,
+                  "n": 1529,
+                  "relief": 11.6,
+                  "benchmark": 21,
+                  "delta": -9.4
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 805,
+              "relief": 15.3,
+              "delta": 10.3,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 477,
+                  "relief": 13.0,
+                  "benchmark": 5,
+                  "delta": 8.0
+                },
+                {
+                  "year": 2024,
+                  "n": 328,
+                  "relief": 18.6,
+                  "benchmark": 5,
+                  "delta": 13.6
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 612,
+              "relief": 21.1,
+              "delta": -15.6,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 272,
+                  "relief": 23.2,
+                  "benchmark": 35,
+                  "delta": -11.8
+                },
+                {
+                  "year": 2024,
+                  "n": 340,
+                  "relief": 19.4,
+                  "benchmark": 38,
+                  "delta": -18.6
+                }
+              ]
+            },
+            {
+              "product": "Vehicle loan or lease",
+              "n": 470,
+              "relief": 10.9,
+              "delta": 2.8,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 204,
+                  "relief": 12.3,
+                  "benchmark": 7,
+                  "delta": 5.3
+                },
+                {
+                  "year": 2024,
+                  "n": 266,
+                  "relief": 9.8,
+                  "benchmark": 9,
+                  "delta": 0.8
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 297,
+              "relief": 5.4,
+              "delta": -6.6,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 137,
+                  "relief": 4.4,
+                  "benchmark": 12,
+                  "delta": -7.6
+                },
+                {
+                  "year": 2024,
+                  "n": 160,
+                  "relief": 6.2,
+                  "benchmark": 12,
+                  "delta": -5.8
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 5175,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 1701,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 351,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:11:36.630899",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 45,
+        "U.1": 45,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 14735,
+          "benchmarked_complaints": 5175,
+          "relief_vs_benchmark_pts": -4.7
+        }
       }
     }
   },
@@ -3439,17 +4403,17 @@
           "Paypal Holdings, Inc"
         ],
         "counts": {
-          "Paypal Holdings, Inc": 25108
+          "Paypal Holdings, Inc": 25107
         },
-        "total_complaints_3yr": 25108,
+        "total_complaints_3yr": 25107,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:59:43.718545",
+        "fetched": "2026-12-14T18:14:17.868451",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 29.77,
         "headcount": 23800,
-        "per_b": 843.4,
-        "per_10k_emp": 10549.6,
+        "per_b": 843.3,
+        "per_10k_emp": 10549.2,
         "U.1_volume": 47,
         "M.1": 45,
         "benchmark": {
@@ -3562,14 +4526,14 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T02:00:07.957898",
+          "computed": "2026-12-14T18:14:55.768695",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 62,
         "U.1": 62,
         "u1_source": "benchmark",
         "disclosure": {
-          "complaints_3yr": 25108,
+          "complaints_3yr": 25107,
           "benchmarked_complaints": 7476,
           "relief_vs_benchmark_pts": 12.1
         }
@@ -5051,7 +6015,7 @@
         },
         "total_complaints_3yr": 508,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:50:57.606328",
+        "fetched": "2026-12-14T17:56:50.008572",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 96.77,
@@ -5104,7 +6068,7 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:51:08.573737",
+          "computed": "2026-12-14T17:57:02.738440",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 42,
@@ -5284,17 +6248,17 @@
           "ROBINHOOD MARKETS INC."
         ],
         "counts": {
-          "ROBINHOOD MARKETS INC.": 4698
+          "ROBINHOOD MARKETS INC.": 4699
         },
-        "total_complaints_3yr": 4698,
+        "total_complaints_3yr": 4699,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T02:00:38.259191",
+        "fetched": "2026-12-14T18:15:33.711432",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 1.86,
         "headcount": 2900,
-        "per_b": 2519.0,
-        "per_10k_emp": 16200.0,
+        "per_b": 2519.6,
+        "per_10k_emp": 16203.4,
         "U.1_volume": 44,
         "M.1": 44,
         "benchmark": {
@@ -5363,14 +6327,14 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T02:01:00.554722",
+          "computed": "2026-12-14T18:15:54.469322",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 34,
         "U.1": 34,
         "u1_source": "benchmark",
         "disclosure": {
-          "complaints_3yr": 4698,
+          "complaints_3yr": 4699,
           "benchmarked_complaints": 1161,
           "relief_vs_benchmark_pts": -16.1
         }
@@ -5617,7 +6581,7 @@
         },
         "total_complaints_3yr": 69946,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:42:23.857555",
+        "fetched": "2026-12-14T17:32:05.643703",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 158.1,
@@ -5758,7 +6722,7 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:42:52.998725",
+          "computed": "2026-12-14T17:32:55.642398",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 44,
@@ -5864,6 +6828,130 @@
         "fetched": "2026-09-26T10:33:57.483344",
         "source": "FEC"
       }
+    },
+    "cfpb": {
+      "U.1": 45,
+      "M.1": 40,
+      "raw": {
+        "company": "Synchrony Financial",
+        "ticker": "SYF",
+        "cfpb_names": [
+          "SYNCHRONY FINANCIAL"
+        ],
+        "counts": {
+          "SYNCHRONY FINANCIAL": 39971
+        },
+        "total_complaints_3yr": 39971,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:09:51.759538",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 9.78,
+        "headcount": 20000,
+        "per_b": 4085.8,
+        "per_10k_emp": 19985.5,
+        "U.1_volume": 43,
+        "M.1": 40,
+        "benchmark": {
+          "delta": -4.6,
+          "cells": [
+            {
+              "product": "Credit card",
+              "n": 9074,
+              "relief": 31.6,
+              "delta": -5.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 3773,
+                  "relief": 35.6,
+                  "benchmark": 35,
+                  "delta": 0.6
+                },
+                {
+                  "year": 2024,
+                  "n": 5301,
+                  "relief": 28.7,
+                  "benchmark": 38,
+                  "delta": -9.3
+                }
+              ]
+            },
+            {
+              "product": "Checking or savings",
+              "n": 419,
+              "relief": 20.1,
+              "delta": -0.4,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 201,
+                  "relief": 29.4,
+                  "benchmark": 20,
+                  "delta": 9.4
+                },
+                {
+                  "year": 2024,
+                  "n": 218,
+                  "relief": 11.5,
+                  "benchmark": 21,
+                  "delta": -9.5
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 137,
+              "relief": 37.2,
+              "delta": 25.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 71,
+                  "relief": 42.3,
+                  "benchmark": 12,
+                  "delta": 30.3
+                },
+                {
+                  "year": 2024,
+                  "n": 66,
+                  "relief": 31.8,
+                  "benchmark": 12,
+                  "delta": 19.8
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 9630,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 5432,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 1836,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:10:23.296769",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 45,
+        "U.1": 45,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 39971,
+          "benchmarked_complaints": 9630,
+          "relief_vs_benchmark_pts": -4.6
+        }
+      }
     }
   },
   "XRX": {
@@ -5920,7 +7008,88 @@
   "TTE.PA": {},
   "MELI": {},
   "NYT": {},
-  "FHN": {},
+  "FHN": {
+    "cfpb": {
+      "U.1": 52,
+      "M.1": 64,
+      "raw": {
+        "company": "FIRST HORIZON CORP",
+        "ticker": "FHN",
+        "cfpb_names": [
+          "FIRST HORIZON BANK"
+        ],
+        "counts": {
+          "FIRST HORIZON BANK": 559
+        },
+        "total_complaints_3yr": 559,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:00:22.227413",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 3.47,
+        "headcount": 7400,
+        "per_b": 161.2,
+        "per_10k_emp": 755.4,
+        "U.1_volume": 64,
+        "M.1": 64,
+        "benchmark": {
+          "delta": 1.6,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 171,
+              "relief": 22.2,
+              "delta": 1.6,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 63,
+                  "relief": 11.1,
+                  "benchmark": 20,
+                  "delta": -8.9
+                },
+                {
+                  "year": 2024,
+                  "n": 108,
+                  "relief": 28.7,
+                  "benchmark": 21,
+                  "delta": 7.7
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 171,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 29,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 5,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:00:31.781306",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 52,
+        "U.1": 52,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 559,
+          "benchmarked_complaints": 171,
+          "relief_vs_benchmark_pts": 1.6
+        }
+      }
+    }
+  },
   "APP": {},
   "ANSS": {},
   "SUBSTACK": {},
@@ -6104,7 +7273,132 @@
   "AMERICAN": {},
   "BMO": {},
   "ENR.DE": {},
-  "RF": {},
+  "RF": {
+    "cfpb": {
+      "U.1": 66,
+      "M.1": 59,
+      "raw": {
+        "company": "REGIONS FINANCIAL CORP",
+        "ticker": "RF",
+        "cfpb_names": [
+          "REGIONS FINANCIAL CORPORATION"
+        ],
+        "counts": {
+          "REGIONS FINANCIAL CORPORATION": 3256
+        },
+        "total_complaints_3yr": 3256,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:06:55.616452",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 7.33,
+        "headcount": 19968,
+        "per_b": 444.1,
+        "per_10k_emp": 1630.6,
+        "U.1_volume": 59,
+        "M.1": 59,
+        "benchmark": {
+          "delta": 16.0,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 900,
+              "relief": 39.0,
+              "delta": 18.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 443,
+                  "relief": 44.7,
+                  "benchmark": 20,
+                  "delta": 24.7
+                },
+                {
+                  "year": 2024,
+                  "n": 457,
+                  "relief": 33.5,
+                  "benchmark": 21,
+                  "delta": 12.5
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 173,
+              "relief": 35.3,
+              "delta": -0.9,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 104,
+                  "relief": 38.5,
+                  "benchmark": 35,
+                  "delta": 3.5
+                },
+                {
+                  "year": 2024,
+                  "n": 69,
+                  "relief": 30.4,
+                  "benchmark": 38,
+                  "delta": -7.6
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 127,
+              "relief": 26.0,
+              "delta": 21.0,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 66,
+                  "relief": 16.7,
+                  "benchmark": 5,
+                  "delta": 11.7
+                },
+                {
+                  "year": 2024,
+                  "n": 61,
+                  "relief": 36.1,
+                  "benchmark": 5,
+                  "delta": 31.1
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 1200,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 247,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 57,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:07:45.915330",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 66,
+        "U.1": 66,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 3256,
+          "benchmarked_complaints": 1200,
+          "relief_vs_benchmark_pts": 16.0
+        }
+      }
+    }
+  },
   "BLOCK_(SQUARE)": {},
   "CUBE": {},
   "INGR": {},
@@ -6153,17 +7447,17 @@
           "EQUIFAX, INC."
         ],
         "counts": {
-          "EQUIFAX, INC.": 4403384
+          "EQUIFAX, INC.": 4410667
         },
-        "total_complaints_3yr": 4403384,
+        "total_complaints_3yr": 4410667,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:57:06.237666",
+        "fetched": "2026-12-14T18:10:21.307308",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 5.27,
         "headcount": 15000,
-        "per_b": 836318.5,
-        "per_10k_emp": 2935589.3,
+        "per_b": 837701.7,
+        "per_10k_emp": 2940444.7,
         "U.1_volume": 25,
         "M.1": 20,
         "benchmark": {
@@ -6287,14 +7581,14 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:57:47.259082",
+          "computed": "2026-12-14T18:11:39.607347",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 56,
         "U.1": 56,
         "u1_source": "benchmark",
         "disclosure": {
-          "complaints_3yr": 4403384,
+          "complaints_3yr": 4410667,
           "benchmarked_complaints": 1081644,
           "relief_vs_benchmark_pts": 6.1
         }
@@ -6471,7 +7765,154 @@
   "SHAK": {},
   "CEG": {},
   "ENTG": {},
-  "CFG": {},
+  "CFG": {
+    "cfpb": {
+      "U.1": 54,
+      "M.1": 54,
+      "raw": {
+        "company": "CITIZENS FINANCIAL GROUP INC/RI",
+        "ticker": "CFG",
+        "cfpb_names": [
+          "CITIZENS FINANCIAL GROUP, INC."
+        ],
+        "counts": {
+          "CITIZENS FINANCIAL GROUP, INC.": 6121
+        },
+        "total_complaints_3yr": 6121,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T16:52:06.326898",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 8.22,
+        "headcount": 17609,
+        "per_b": 744.3,
+        "per_10k_emp": 3476.1,
+        "U.1_volume": 54,
+        "M.1": 54,
+        "benchmark": {
+          "delta": 3.7,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 2067,
+              "relief": 27.7,
+              "delta": 7.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 1076,
+                  "relief": 29.0,
+                  "benchmark": 20,
+                  "delta": 9.0
+                },
+                {
+                  "year": 2024,
+                  "n": 991,
+                  "relief": 26.2,
+                  "benchmark": 21,
+                  "delta": 5.2
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 515,
+              "relief": 5.3,
+              "delta": 0.3,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 260,
+                  "relief": 5.4,
+                  "benchmark": 5,
+                  "delta": 0.4
+                },
+                {
+                  "year": 2024,
+                  "n": 255,
+                  "relief": 5.1,
+                  "benchmark": 5,
+                  "delta": 0.1
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 312,
+              "relief": 22.7,
+              "delta": -13.8,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 157,
+                  "relief": 24.8,
+                  "benchmark": 35,
+                  "delta": -10.2
+                },
+                {
+                  "year": 2024,
+                  "n": 155,
+                  "relief": 20.6,
+                  "benchmark": 38,
+                  "delta": -17.4
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 159,
+              "relief": 16.3,
+              "delta": 4.3,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 74,
+                  "relief": 14.9,
+                  "benchmark": 12,
+                  "delta": 2.9
+                },
+                {
+                  "year": 2024,
+                  "n": 85,
+                  "relief": 17.6,
+                  "benchmark": 12,
+                  "delta": 5.6
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 3053,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 545,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 129,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T16:52:13.300378",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 54,
+        "U.1": 54,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 6121,
+          "benchmarked_complaints": 3053,
+          "relief_vs_benchmark_pts": 3.7
+        }
+      }
+    }
+  },
   "KGF.L": {},
   "SGI": {},
   "CPT": {},
@@ -6610,7 +8051,88 @@
     }
   },
   "GOLD": {},
-  "CFR": {},
+  "CFR": {
+    "cfpb": {
+      "U.1": 39,
+      "M.1": 66,
+      "raw": {
+        "company": "CULLEN/FROST BANKERS, INC.",
+        "ticker": "CFR",
+        "cfpb_names": [
+          "CULLEN/FROST BANKERS, INC."
+        ],
+        "counts": {
+          "CULLEN/FROST BANKERS, INC.": 320
+        },
+        "total_complaints_3yr": 320,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T16:54:04.172649",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 1.99,
+        "headcount": 6008,
+        "per_b": 161.0,
+        "per_10k_emp": 532.6,
+        "U.1_volume": 66,
+        "M.1": 66,
+        "benchmark": {
+          "delta": -11.2,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 119,
+              "relief": 9.2,
+              "delta": -11.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 65,
+                  "relief": 7.7,
+                  "benchmark": 20,
+                  "delta": -12.3
+                },
+                {
+                  "year": 2024,
+                  "n": 54,
+                  "relief": 11.1,
+                  "benchmark": 21,
+                  "delta": -9.9
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 119,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 8,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 2,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T16:54:37.581750",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 39,
+        "U.1": 39,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 320,
+          "benchmarked_complaints": 119,
+          "relief_vs_benchmark_pts": -11.2
+        }
+      }
+    }
+  },
   "STAN.L": {},
   "FRAMEWORK_COMPUTER": {},
   "ADS.DE": {},
@@ -6619,7 +8141,110 @@
   "WHO_GIVES_A_CRAP": {},
   "6098.T": {},
   "MNTS": {},
-  "KEY": {},
+  "KEY": {
+    "cfpb": {
+      "U.1": 59,
+      "M.1": 60,
+      "raw": {
+        "company": "KEYCORP /NEW/",
+        "ticker": "KEY",
+        "cfpb_names": [
+          "KEYCORP"
+        ],
+        "counts": {
+          "KEYCORP": 2336
+        },
+        "total_complaints_3yr": 2336,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:03:33.473200",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 6.41,
+        "headcount": 17562,
+        "per_b": 364.3,
+        "per_10k_emp": 1330.1,
+        "U.1_volume": 60,
+        "M.1": 60,
+        "benchmark": {
+          "delta": 9.2,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 812,
+              "relief": 32.4,
+              "delta": 11.9,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 422,
+                  "relief": 32.5,
+                  "benchmark": 20,
+                  "delta": 12.5
+                },
+                {
+                  "year": 2024,
+                  "n": 390,
+                  "relief": 32.3,
+                  "benchmark": 21,
+                  "delta": 11.3
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 106,
+              "relief": 24.5,
+              "delta": -11.7,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 62,
+                  "relief": 24.2,
+                  "benchmark": 35,
+                  "delta": -10.8
+                },
+                {
+                  "year": 2024,
+                  "n": 44,
+                  "relief": 25.0,
+                  "benchmark": 38,
+                  "delta": -13.0
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 918,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 125,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 35,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:03:49.791328",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 59,
+        "U.1": 59,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 2336,
+          "benchmarked_complaints": 918,
+          "relief_vs_benchmark_pts": 9.2
+        }
+      }
+    }
+  },
   "MC.PA": {},
   "FCN": {},
   "GHC": {},
@@ -7005,7 +8630,7 @@
         },
         "total_complaints_3yr": 8137,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T02:01:25.840692",
+        "fetched": "2026-12-14T18:16:16.584684",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 0.42,
@@ -7051,7 +8676,7 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T02:01:48.101559",
+          "computed": "2026-12-14T18:16:29.289916",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 36,
@@ -7154,17 +8779,17 @@
           "Affirm Holdings, Inc"
         ],
         "counts": {
-          "Affirm Holdings, Inc": 16767
+          "Affirm Holdings, Inc": 16769
         },
-        "total_complaints_3yr": 16767,
+        "total_complaints_3yr": 16769,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T02:03:14.119377",
+        "fetched": "2026-12-14T18:17:37.203944",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 2.32,
         "headcount": 2358,
-        "per_b": 7217.8,
-        "per_10k_emp": 71106.9,
+        "per_b": 7218.7,
+        "per_10k_emp": 71115.4,
         "U.1_volume": 34,
         "M.1": 33,
         "benchmark": {
@@ -7211,14 +8836,14 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T02:03:52.481796",
+          "computed": "2026-12-14T18:17:59.346497",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 25,
         "U.1": 25,
         "u1_source": "benchmark",
         "disclosure": {
-          "complaints_3yr": 16767,
+          "complaints_3yr": 16769,
           "benchmarked_complaints": 278,
           "relief_vs_benchmark_pts": -36.7
         }
@@ -7301,7 +8926,88 @@
   "BARC.L": {},
   "MAXN": {},
   "RTO.L": {},
-  "ASB": {},
+  "ASB": {
+    "cfpb": {
+      "U.1": 35,
+      "M.1": 63,
+      "raw": {
+        "company": "ASSOCIATED BANC-CORP",
+        "ticker": "ASB",
+        "cfpb_names": [
+          "ASSOCIATED BANC-CORP"
+        ],
+        "counts": {
+          "ASSOCIATED BANC-CORP": 365
+        },
+        "total_complaints_3yr": 365,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T16:43:52.525798",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 1.06,
+        "headcount": 4173,
+        "per_b": 344.9,
+        "per_10k_emp": 874.7,
+        "U.1_volume": 63,
+        "M.1": 63,
+        "benchmark": {
+          "delta": -14.9,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 108,
+              "relief": 5.6,
+              "delta": -14.9,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 52,
+                  "relief": 7.7,
+                  "benchmark": 20,
+                  "delta": -12.3
+                },
+                {
+                  "year": 2024,
+                  "n": 56,
+                  "relief": 3.6,
+                  "benchmark": 21,
+                  "delta": -17.4
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 108,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 15,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 5,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T16:44:18.911627",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 35,
+        "U.1": 35,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 365,
+          "benchmarked_complaints": 108,
+          "relief_vs_benchmark_pts": -14.9
+        }
+      }
+    }
+  },
   "R": {},
   "RMBS": {},
   "VITAMIX": {},
@@ -7499,7 +9205,7 @@
         },
         "total_complaints_3yr": 314,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:51:57.335848",
+        "fetched": "2026-12-14T17:59:09.897180",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 2.9,
@@ -7552,7 +9258,7 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:52:05.774120",
+          "computed": "2026-12-14T17:59:26.860408",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 35,
@@ -7602,17 +9308,17 @@
           "SLM CORPORATION"
         ],
         "counts": {
-          "SLM CORPORATION": 2744
+          "SLM CORPORATION": 2746
         },
-        "total_complaints_3yr": 2744,
+        "total_complaints_3yr": 2746,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T01:49:36.392561",
+        "fetched": "2026-12-14T17:54:58.998043",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 1.48,
         "headcount": 1788,
-        "per_b": 1852.1,
-        "per_10k_emp": 15346.8,
+        "per_b": 1853.4,
+        "per_10k_emp": 15357.9,
         "U.1_volume": 44,
         "M.1": 44,
         "benchmark": {
@@ -7659,14 +9365,14 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T01:49:44.636130",
+          "computed": "2026-12-14T17:55:21.496661",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 58,
         "U.1": 58,
         "u1_source": "benchmark",
         "disclosure": {
-          "complaints_3yr": 2744,
+          "complaints_3yr": 2746,
           "benchmarked_complaints": 685,
           "relief_vs_benchmark_pts": 7.9
         }
@@ -7695,7 +9401,110 @@
   "GPN": {},
   "SAF.PA": {},
   "NOVA": {},
-  "MTB": {},
+  "MTB": {
+    "cfpb": {
+      "U.1": 58,
+      "M.1": 59,
+      "raw": {
+        "company": "M&T BANK CORP",
+        "ticker": "MTB",
+        "cfpb_names": [
+          "M&T BANK CORPORATION"
+        ],
+        "counts": {
+          "M&T BANK CORPORATION": 3502
+        },
+        "total_complaints_3yr": 3502,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:04:12.973391",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 5.99,
+        "headcount": 21562,
+        "per_b": 584.4,
+        "per_10k_emp": 1624.2,
+        "U.1_volume": 59,
+        "M.1": 59,
+        "benchmark": {
+          "delta": 7.6,
+          "cells": [
+            {
+              "product": "Checking or savings",
+              "n": 767,
+              "relief": 29.7,
+              "delta": 9.2,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 389,
+                  "relief": 29.8,
+                  "benchmark": 20,
+                  "delta": 9.8
+                },
+                {
+                  "year": 2024,
+                  "n": 378,
+                  "relief": 29.6,
+                  "benchmark": 21,
+                  "delta": 8.6
+                }
+              ]
+            },
+            {
+              "product": "Mortgage",
+              "n": 431,
+              "relief": 9.7,
+              "delta": 4.7,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 218,
+                  "relief": 7.3,
+                  "benchmark": 5,
+                  "delta": 2.3
+                },
+                {
+                  "year": 2024,
+                  "n": 213,
+                  "relief": 12.2,
+                  "benchmark": 5,
+                  "delta": 7.2
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 1198,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 265,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 43,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:04:16.250582",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 58,
+        "U.1": 58,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 3502,
+          "benchmarked_complaints": 1198,
+          "relief_vs_benchmark_pts": 7.6
+        }
+      }
+    }
+  },
   "HLI": {},
   "GLT": {},
   "RGTI": {},
@@ -7721,7 +9530,154 @@
   "AJG": {},
   "KELLANOVA___WK_KELLOGG": {},
   "G": {},
-  "ALLY": {},
+  "ALLY": {
+    "cfpb": {
+      "U.1": 55,
+      "M.1": 43,
+      "raw": {
+        "company": "Ally Financial Inc.",
+        "ticker": "ALLY",
+        "cfpb_names": [
+          "ALLY FINANCIAL INC."
+        ],
+        "counts": {
+          "ALLY FINANCIAL INC.": 15679
+        },
+        "total_complaints_3yr": 15679,
+        "since": "2023-12-15",
+        "fetched": "2026-12-14T17:14:17.386095",
+        "source": "CFPB",
+        "match": "suggest-exact",
+        "revenue_b": 8.23,
+        "headcount": 10300,
+        "per_b": 1904.2,
+        "per_10k_emp": 15222.3,
+        "U.1_volume": 44,
+        "M.1": 43,
+        "benchmark": {
+          "delta": 4.7,
+          "cells": [
+            {
+              "product": "Vehicle loan or lease",
+              "n": 1785,
+              "relief": 11.9,
+              "delta": 3.8,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 805,
+                  "relief": 12.8,
+                  "benchmark": 7,
+                  "delta": 5.8
+                },
+                {
+                  "year": 2024,
+                  "n": 980,
+                  "relief": 11.2,
+                  "benchmark": 9,
+                  "delta": 2.2
+                }
+              ]
+            },
+            {
+              "product": "Checking or savings",
+              "n": 1339,
+              "relief": 34.4,
+              "delta": 13.9,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 673,
+                  "relief": 32.7,
+                  "benchmark": 20,
+                  "delta": 12.7
+                },
+                {
+                  "year": 2024,
+                  "n": 666,
+                  "relief": 36.2,
+                  "benchmark": 21,
+                  "delta": 15.2
+                }
+              ]
+            },
+            {
+              "product": "Credit card",
+              "n": 444,
+              "relief": 13.1,
+              "delta": -23.5,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 219,
+                  "relief": 4.6,
+                  "benchmark": 35,
+                  "delta": -30.4
+                },
+                {
+                  "year": 2024,
+                  "n": 225,
+                  "relief": 21.3,
+                  "benchmark": 38,
+                  "delta": -16.7
+                }
+              ]
+            },
+            {
+              "product": "Money transfer/virtual currency",
+              "n": 148,
+              "relief": 29.0,
+              "delta": 17.0,
+              "by_year": [
+                {
+                  "year": 2023,
+                  "n": 55,
+                  "relief": 12.7,
+                  "benchmark": 12,
+                  "delta": 0.7
+                },
+                {
+                  "year": 2024,
+                  "n": 93,
+                  "relief": 38.7,
+                  "benchmark": 12,
+                  "delta": 26.7
+                }
+              ]
+            }
+          ],
+          "benchmarked_n": 3716,
+          "role_gated": [
+            {
+              "product": "Credit or consumer reporting",
+              "n": 3336,
+              "reason": "role"
+            },
+            {
+              "product": "Debt collection",
+              "n": 451,
+              "reason": "role"
+            }
+          ],
+          "is_bureau": false,
+          "years": [
+            2023,
+            2024
+          ],
+          "computed": "2026-12-14T17:15:37.607626",
+          "source": "CFPB Consumer Response Annual Report, Table 1"
+        },
+        "U.1_benchmark": 55,
+        "U.1": 55,
+        "u1_source": "benchmark",
+        "disclosure": {
+          "complaints_3yr": 15679,
+          "benchmarked_complaints": 3716,
+          "relief_vs_benchmark_pts": 4.7
+        }
+      }
+    }
+  },
   "FLR": {},
   "INF.L": {},
   "BYD": {},
@@ -7877,17 +9833,17 @@
           "Block, Inc."
         ],
         "counts": {
-          "Block, Inc.": 67115
+          "Block, Inc.": 67121
         },
-        "total_complaints_3yr": 67115,
+        "total_complaints_3yr": 67121,
         "since": "2023-12-15",
-        "fetched": "2026-12-14T02:09:12.811163",
+        "fetched": "2026-12-14T18:21:44.705339",
         "source": "CFPB",
         "match": "suggest-exact",
         "revenue_b": 21.92,
         "headcount": 10205,
-        "per_b": 3062.4,
-        "per_10k_emp": 65766.8,
+        "per_b": 3062.7,
+        "per_10k_emp": 65772.7,
         "U.1_volume": 35,
         "M.1": 31,
         "benchmark": {
@@ -8000,14 +9956,14 @@
             2023,
             2024
           ],
-          "computed": "2026-12-14T02:11:00.773425",
+          "computed": "2026-12-14T18:22:20.191552",
           "source": "CFPB Consumer Response Annual Report, Table 1"
         },
         "U.1_benchmark": 32,
         "U.1": 32,
         "u1_source": "benchmark",
         "disclosure": {
-          "complaints_3yr": 67115,
+          "complaints_3yr": 67121,
           "benchmarked_complaints": 6318,
           "relief_vs_benchmark_pts": -17.6
         }
