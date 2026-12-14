@@ -124,6 +124,38 @@ def run_pipeline(limit=None):
         if i < len(tickers) - 1:
             time.sleep(0.5)
     
+    # keep-last-good 2026-12-14 (DECISION-h1-requires-yahoo-confirmation-and-yahoo-keeps-its-last-dated-record.md):
+    # a ticker whose fetch failed tonight, or came back without headcount or revenue per employee, keeps last
+    # night's record if that one had both. On 2026-12-11 only 421 of 1,070 records had them.
+    from datetime import datetime as _dt
+    _now = _dt.now().isoformat(timespec="seconds")
+    for _r in records:
+        if isinstance(_r, dict):
+            _r.setdefault("fetched", _now)
+    _ok = lambda _r: isinstance(_r, dict) and bool((_r.get("h_signals") or {}).get("headcount")) \
+        and bool((_r.get("h_signals") or {}).get("revenue_per_employee"))
+    try:
+        _prev = {str(_r.get("ticker")).upper(): _r for _r in json.load(open(output_dir / "all_companies.json"))
+                 if isinstance(_r, dict) and _r.get("ticker")}
+    except (OSError, ValueError, TypeError, AttributeError):
+        _prev = {}
+    _want = {str(_t).upper() for _t in tickers}
+    _at = {str(_r.get("ticker")).upper(): _i for _i, _r in enumerate(records) if isinstance(_r, dict) and _r.get("ticker")}
+    _kept = 0
+    for _t, _old in _prev.items():
+        if _t not in _want or not _ok(_old):
+            continue
+        if _t in _at and _ok(records[_at[_t]]):
+            continue
+        _k = dict(_old, refresh_failed=_now)
+        _k.setdefault("fetched", "before 2026-12-14")
+        if _t in _at:
+            records[_at[_t]] = _k
+        else:
+            records.append(_k)
+        _kept += 1
+    print(f"  keep-last-good: {_kept} tickers kept last night's record because tonight's fetch failed or came back empty")
+
     # Save
     output_file = output_dir / "all_companies.json"
     with open(output_file, "w") as f:
