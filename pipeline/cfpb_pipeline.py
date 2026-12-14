@@ -443,6 +443,12 @@ def main():
     rev, emp, sic = revenue_by_ticker(data), headcount_by_ticker(data), sic_by_ticker(data)
     want = {t.strip().upper() for t in (a.tickers or "").split(",") if t.strip()}
     rows, matched, checked, scored, unsized, benched = {}, 0, 0, 0, 0, 0
+    kept_last_good = 0
+    try:   # keep-last-good: last night's published records, the fallback when the cache is not kept
+        prev = json.load(open(data / "cfpb" / "all_companies.json"))
+        prev = prev if isinstance(prev, dict) else {}
+    except (OSError, ValueError):
+        prev = {}
     cache_dir = data / "cfpb" / "cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -461,6 +467,9 @@ def main():
         # Age comes from the timestamp inside the file, never the file's mtime: a fresh git
         # checkout resets mtimes, which is exactly how the pipeline stopped refreshing data.
         row = json.load(open(cache)) if cache.exists() else None
+        # keep-last-good 2026-12-14: a dated record survives a night the API does not answer
+        last_good = next((x for x in (row, prev.get(ticker)) if isinstance(x, dict)
+                          and x.get("total_complaints_3yr") is not None), None)
         if row and (datetime.now() - datetime.fromisoformat(row.get("fetched", "2000-01-01"))).days >= CACHE_DAYS:
             row = None
         if row is not None:
@@ -472,16 +481,27 @@ def main():
                 row["counts"] = {k: v for k, v in (row.get("counts") or {}).items() if k in keep}
                 row["total_complaints_3yr"] = sum(row["counts"].values()) if row["counts"] else None
         if row is None:
-            names = suggest_all(name)
-            counts = {}
+            names = suggest_all(name) or []
+            counts, failed = {}, []
             for n in names[:8]:
                 v = count_for(n, since)
                 if v is not None:
                     counts[n] = v
+                else:
+                    failed.append(n)
             total = sum(counts.values()) if counts else None
             row = {"company": name, "ticker": ticker, "cfpb_names": names, "counts": counts,
                    "total_complaints_3yr": total, "since": since,
                    "fetched": datetime.now().isoformat(), "source": "CFPB", "match": "suggest-exact"}
+            if last_good is not None and (not names or failed or total is None):
+                why = "no names returned" if not names else (f"{len(failed)} of {len(names[:8])} counts failed" if failed else "no count")
+                row = dict(last_good)
+                row["refresh_failed"] = datetime.now().isoformat()
+                kept_last_good += 1
+                print(f"  {ticker:6} {name[:30]:30} refresh failed ({why}): kept the record fetched {str(last_good.get('fetched'))[:10]}")
+            elif failed:
+                print(f"  {ticker:6} {name[:30]:30} {len(failed)} of {len(names[:8])} counts failed and no earlier record: not published")
+                continue
         if row.get("total_complaints_3yr") is None:
             continue
 
@@ -545,7 +565,7 @@ def main():
               f"   M.1 {row['M.1']}")
 
     print(f"\n  CFPB: {matched} of {checked} matched; {scored} scored, {unsized} unscored, "
-          f"{benched} with a benchmark delta")
+          f"{benched} with a benchmark delta; {kept_last_good} kept from an earlier fetch because the refresh failed")
     if not a.dry_run:
         out = data / "cfpb" / "all_companies.json"
         out.parent.mkdir(parents=True, exist_ok=True)
