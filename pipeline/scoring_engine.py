@@ -332,6 +332,10 @@ def _rpe_inputs_ok(ticker, rpe, headcount=None):
     if not rpe or rpe < H1_MIN_RPE:
         return False
     y_hc, y_rpe = _load_yahoo_rpe().get(str(ticker or "").upper(), (None, None))
+    # H.1 input check v4 2026-12-14: a missing Yahoo value is not a confirmation. Before, it skipped the comparison
+    # and passed (Dec 11: Yahoo had 421 companies, ~600 were measured on SEC alone). A.1 and A.3 use this check too.
+    if not (y_hc and y_rpe):
+        return False
     # H.1 input check v3 (headcount and revenue): both inputs are compared; either disagreeing means the ratio is not a measurement.
     for mine, theirs in ((headcount, y_hc), (rpe, y_rpe)):
         if mine and theirs:
