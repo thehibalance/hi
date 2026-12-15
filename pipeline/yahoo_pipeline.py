@@ -46,6 +46,53 @@ def load_tickers():
     return sorted(tickers)
 
 
+# USD 2026-12-14: totalRevenue is in financialCurrency, not USD (as data_collector.py found on 2026-11-27).
+_FX = {}
+_SUBUNIT = {"GBp": ("GBP", 100.0), "GBX": ("GBP", 100.0), "ZAc": ("ZAR", 100.0), "ZAC": ("ZAR", 100.0),
+            "ILA": ("ILS", 100.0)}
+
+
+def _usd_per_unit(ccy):
+    """USD per one unit of ccy from yfinance's {CCY}USD=X quote, cached per run. None if no sane rate."""
+    if ccy in _FX:
+        return _FX[ccy]
+    rate = None
+    for _try in range(2):
+        try:
+            q = yf.Ticker(f"{ccy}USD=X")
+            p = None
+            try:
+                p = q.fast_info["last_price"]
+            except Exception:
+                p = None
+            if not p:
+                h = q.history(period="5d")
+                if len(h):
+                    p = float(h["Close"].dropna().iloc[-1])
+            if p and 0 < float(p) < 5:
+                rate = float(p)
+                break
+        except Exception:
+            pass
+        time.sleep(1)
+    _FX[ccy] = rate
+    print(f"    fx {ccy}USD=X = {rate}" if rate else f"    ✗ fx {ccy}USD=X: no rate, {ccy} revenue left out tonight")
+    return rate
+
+
+def _revenue_fx(raw):
+    """(ISO currency, USD per unit of the reported figure) for a financialCurrency value; rate None if unknown."""
+    c = str(raw or "USD").strip() or "USD"
+    div = 1.0
+    if c in _SUBUNIT:
+        c, div = _SUBUNIT[c]
+    c = c.upper()
+    if c == "USD":
+        return "USD", 1.0
+    r = _usd_per_unit(c)
+    return c, (r / div if r else None)
+
+
 def fetch_company(ticker):
     """Fetch company data from Yahoo Finance."""
     try:
@@ -62,6 +109,12 @@ def fetch_company(ticker):
         sector = info.get("sector", "")
         industry = info.get("industry", "")
         
+        # USD 2026-12-14: convert revenue to dollars before dividing by headcount. Without a rate there is no
+        # revenue tonight, so keep-last-good keeps last night's record for this ticker.
+        revenue_local = revenue
+        revenue_currency, fx_to_usd = _revenue_fx(info.get("financialCurrency"))
+        revenue = round(revenue_local * fx_to_usd) if (revenue_local and fx_to_usd) else None
+
         # Calculate revenue per employee
         rpe = None
         if employees and revenue and employees > 0:
@@ -81,6 +134,10 @@ def fetch_company(ticker):
                 "sector": sector,
                 "industry": industry,
                 "revenue": revenue,
+                "revenue_local": revenue_local,
+                "revenue_currency": revenue_currency,
+                "fx_to_usd": fx_to_usd,
+                "quote_currency": info.get("currency"),
             },
             "source": "Yahoo Finance",
         }
