@@ -50,7 +50,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", help="write here instead of data/gov (dry run)")
 ap.add_argument("--cache", default=str(Path.home() / ".hi_cache" / "tri"))
 ap.add_argument("--refresh", action="store_true", help="redo stage 1 even if no newer year exists")
+ap.add_argument("--year", type=int, help="build this reporting year (only with --out: a review dry run)")
 args = ap.parse_args()
+if args.year and not args.out:
+    sys.exit("--year builds an unreviewed year: use it with --out. To approve a year, change EPA_APPROVED_YEARS in scoring_engine.py.")
 OUT = Path(args.out).expanduser() if args.out else Path("data/gov")
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE = Path(args.cache).expanduser()
@@ -87,6 +90,23 @@ def load_sec():
     raw = json.load(open("data/sec/all_companies.json"))
     recs = raw if isinstance(raw, list) else (raw.get("companies") or list(raw.values()))
     return {str(r["ticker"]).upper(): r for r in recs if isinstance(r, dict) and r.get("ticker") and r.get("company")}
+
+
+def approved_year(name):
+    """EPA_APPROVED_YEARS[name] from scoring_engine.py (read, not imported). EPA years 2026-12-16."""
+    import ast
+    t = (Path(__file__).resolve().parent / "scoring_engine.py").read_text()
+    m = re.search(r"^EPA_APPROVED_YEARS\s*=\s*(\{[^}]*\})", t, re.M)
+    return ast.literal_eval(m.group(1)).get(name) if m else None
+
+
+def published(y):
+    """True if EPA serves a TRI file for year y, from its first megabyte only (no full download)."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL.format(y=y), headers=UA), timeout=120) as r:
+            return len(r.read(1_000_001)) > 1_000_000
+    except Exception:
+        return False
 
 
 def fetch_year(y):
@@ -284,19 +304,23 @@ def stage2():
 print(f"TRI A.3 ({VERSION})")
 old = json.load(open(F_CO))["meta"] if F_CO.exists() else {}
 have = old.get("data_year")
-try_years = [have + 1] if have and not args.refresh and old.get("collector") == VERSION else \
-            [date.today().year - 1, date.today().year - 2, date.today().year - 3]
-got = None
-for y in try_years:
-    f = fetch_year(y)
+# EPA years 2026-12-16: build only the approved year (or --year in a dry run); a newer year waits for review.
+APPROVED = approved_year("TRI")
+want = args.year or APPROVED
+if not want:
+    print("   no approved TRI year in scoring_engine.py EPA_APPROVED_YEARS: stage 1 skipped")
+elif args.refresh or have != want or old.get("collector") != VERSION:
+    f = fetch_year(want)
     if f:
-        got = (f, y)
-        break
-if got:
-    print(f"   stage 1: reporting year {got[1]}")
-    stage1(*got)
-elif have:
-    print(f"   no newer TRI year than {have}: stage 1 skipped")
+        print(f"   stage 1: reporting year {want}" + (" (review dry run)" if args.year else " (approved)"))
+        stage1(f, want)
+    else:
+        print(f"   TRI {want} could not be downloaded: keeping {have}")
+else:
+    print(f"   TRI {have} is the approved year and is built: stage 1 skipped")
+if not args.out and APPROVED and published(APPROVED + 1):
+    print(f"   REVIEW: EPA has published TRI {APPROVED + 1}; the approved year is {APPROVED}. Dry run:")
+    print(f"      python3 tri_a3.py --year {APPROVED + 1} --out ~/.hi_cache/tri/review_{APPROVED + 1}")
 if not F_CO.exists():
     print("   no TRI companies file: A.3 stays unmeasured")
     sys.exit(0)
