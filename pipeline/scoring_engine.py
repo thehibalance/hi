@@ -220,6 +220,9 @@ INDUSTRY_DERIVED = set()
 # default of 85 (M.3, no legal record found) or 90 (N.5) sailed through and was
 # counted as evidence for years. A number is not a measurement because it is not 50.
 ABSENCE_DERIVED = set()
+# measured by source 2026-12-16: sub-signals whose value came from a confirmed measurement, whatever the number.
+# A ratio equal to its group median scores exactly 50 and is still a measurement. Cleared with the two above.
+MEASURED_BY_SOURCE = set()
 
 
 def get_industry(sic_code):
@@ -1089,6 +1092,8 @@ def score_h_dimension(sec_h, job_data, industry, patents=None, sic=None, ticker=
     rpe_ratio = (industry_median / max(rpe, 1)) if (rpe and _med_ok) else None
     # H.1 peers 2026-12-04: an extreme ratio is a measurement (scored, clipped in _rpe_score); only bad inputs are withheld.
     _ratio_ok = rpe_ratio is not None and _inputs_ok
+    if _ratio_ok:   # measured by source 2026-12-16: on the group median it scores 50 and is measured
+        MEASURED_BY_SOURCE.add("H.1")
 
     # v1.14.0: the branch condition is `_ratio_ok`, not `rpe`. An RPE that exists but
     # whose ratio to its industry median is outside the declared domain is not a
@@ -2311,6 +2316,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     job_data = None
     INDUSTRY_DERIVED.clear()
     ABSENCE_DERIVED.clear()
+    MEASURED_BY_SOURCE.clear()
     sic = sec_data.get("n_signals", {}).get("sic", "") if sec_data else ""
     industry = get_industry(sic)
     
@@ -2452,11 +2458,11 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
 
     all_details = {**h_detail, **u_detail, **m_detail, **a_detail, **n_detail}
     # A value that is not 50 still is not evidence if an industry constant produced it.
-    real_count = sum(1 for k, v in all_details.items()
-                     if v != 50 and k not in INDUSTRY_DERIVED
-                     and k not in ABSENCE_DERIVED)
-    _real = {k for k, v in all_details.items() if v != 50 and k not in INDUSTRY_DERIVED
-             and k not in ABSENCE_DERIVED}   # one measured rule 2026-12-10: the set real_count counts
+    # one measured rule 2026-12-10, measured by source 2026-12-16: not 50 OR measured from a source (H.1 on its
+    # group median), and never industry- or absence-derived. real_count is the size of the same set.
+    _real = {k for k, v in all_details.items()
+             if (v != 50 or k in MEASURED_BY_SOURCE) and k not in INDUSTRY_DERIVED and k not in ABSENCE_DERIVED}
+    real_count = len(_real)
 
     hw_flags = []
     rpe = sec_h.get("revenue_per_employee")
