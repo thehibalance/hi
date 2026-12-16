@@ -53,7 +53,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", help="write here instead of data/gov (dry run)")
 ap.add_argument("--cache", default=str(Path.home() / ".hi_cache" / "ghgrp"))
 ap.add_argument("--refresh", action="store_true", help="redo stage 1 even if EPA's files are unchanged")
+ap.add_argument("--year", type=int, help="build this reporting year (only with --out: a review dry run)")
 args = ap.parse_args()
+if args.year and not args.out:
+    sys.exit("--year builds an unreviewed year: use it with --out. To approve a year, change EPA_APPROVED_YEARS in scoring_engine.py.")
 OUT = Path(args.out).expanduser() if args.out else Path("data/gov")
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE = Path(args.cache).expanduser()
@@ -97,6 +100,14 @@ def load_sec():
 
 
 # ── stage 1 ─────────────────────────────────────────────────────────────────────────────────────────
+def approved_year(name):
+    """EPA_APPROVED_YEARS[name] from scoring_engine.py (read, not imported). EPA years 2026-12-16."""
+    import ast
+    t = (Path(__file__).resolve().parent / "scoring_engine.py").read_text()
+    m = re.search(r"^EPA_APPROVED_YEARS\s*=\s*(\{[^}]*\})", t, re.M)
+    return ast.literal_eval(m.group(1)).get(name) if m else None
+
+
 def find_files():
     html = get(PAGE, 60).decode("utf-8", "ignore")
     abs_ = lambda l: ("https://www.epa.gov" + l) if l.startswith("/") else l
@@ -106,7 +117,16 @@ def find_files():
         zips[int(l[1])] = abs_(l[0])
     if not parents or not zips:
         raise RuntimeError(f"EPA page changed: parent files {parents}, summary zips {sorted(zips)}")
-    year = max(zips)
+    # EPA years 2026-12-16: the approved year's file (or --year in a dry run), not the newest; a newer one waits.
+    approved = approved_year("GHGRP")
+    year = args.year or approved
+    if not year:
+        raise RuntimeError("no approved GHGRP year in scoring_engine.py EPA_APPROVED_YEARS")
+    if not args.out and approved and max(zips) > approved:
+        print(f"   REVIEW: EPA lists GHGRP {max(zips)}; the approved year is {approved}. Dry run:")
+        print(f"      python3 ghgrp_a1.py --year {max(zips)} --out ~/.hi_cache/ghgrp/review_{max(zips)}")
+    if year not in zips:
+        raise RuntimeError(f"EPA's page has no {year} summary file (it lists {sorted(zips)})")
     return parents[-1], zips[year], year
 
 

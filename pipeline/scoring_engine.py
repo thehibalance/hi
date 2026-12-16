@@ -1696,6 +1696,9 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
 # data/gov/ghgrp_a1.json. GHGRP sees only large US facilities, so its intensity is a lower bound on a company's real
 # one: it can only lower A.1. Only a "measured" record (above its reference, so below 50) is used. A missing file
 # leaves A.1 unmeasured; a corrupt file raises, so a broken collector is never published as "no emissions".
+# EPA years 2026-12-16 (decided by Aaron): a new EPA reporting year waits for review. ghgrp_a1.py and tri_a3.py build
+# only these years, and A.1 / A.3 use a file only if it is this year. To approve a reviewed year, change it here.
+EPA_APPROVED_YEARS = {"GHGRP": 2023, "TRI": 2025}
 _GHGRP_A1 = None
 
 
@@ -1711,6 +1714,8 @@ def _ghgrp_a1(ticker):
         else:
             _GHGRP_A1 = ({}, None)
     cos, year = _GHGRP_A1
+    if year != EPA_APPROVED_YEARS.get("GHGRP"):   # EPA years 2026-12-16: unreviewed year, not used
+        return None
     r = cos.get(str(ticker or "").upper())
     if not isinstance(r, dict) or r.get("status") != "measured" or not isinstance(r.get("a1"), (int, float)) \
             or not 0 < r["a1"] < 50:
@@ -1737,6 +1742,8 @@ def _tri_a3(ticker):
         else:
             _TRI_A3 = ({}, None)
     cos, year = _TRI_A3
+    if year != EPA_APPROVED_YEARS.get("TRI"):   # EPA years 2026-12-16: unreviewed year, not used
+        return None
     r = cos.get(str(ticker or "").upper())
     if not isinstance(r, dict) or r.get("status") != "measured" or not isinstance(r.get("a3"), (int, float)) \
             or not 0 < r["a3"] < 50:
