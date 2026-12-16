@@ -336,25 +336,6 @@
     "composite": 75
   },
   {
-    "company": "Johnson & Johnson",
-    "ticker": "JNJ",
-    "industry": "healthcare",
-    "hi_composite": 49,
-    "esg_composite": 55.1,
-    "esg_components": {
-      "environmental": 65,
-      "social": 50.6,
-      "governance": 49.0
-    },
-    "gap": -6.1,
-    "arbitrage_type": "esg_washing",
-    "arbitrage_label": "ESG Washing",
-    "gap_reasons": [
-      "3 humanwashing flags \u2014 ESG misses performative claims"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Filson",
     "ticker": "",
     "industry": "retail",
@@ -412,21 +393,23 @@
     "composite": 80
   },
   {
-    "company": "NextEra Energy, Inc.",
-    "ticker": "NEE",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 55.8,
+    "company": "Johnson & Johnson",
+    "ticker": "JNJ",
+    "industry": "healthcare",
+    "hi_composite": 49,
+    "esg_composite": 54.7,
     "esg_components": {
-      "environmental": 65,
-      "social": 51.2,
-      "governance": 50.5
+      "environmental": 64,
+      "social": 50.6,
+      "governance": 49.0
     },
-    "gap": -5.8,
-    "arbitrage_type": "esg_washing",
-    "arbitrage_label": "ESG Washing",
-    "gap_reasons": [],
-    "composite": 50
+    "gap": -5.7,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
   },
   {
     "company": "Automattic / WordPress",
@@ -558,6 +541,23 @@
       "HI and ESG agree \u2014 strong across both frameworks"
     ],
     "composite": 62
+  },
+  {
+    "company": "NextEra Energy, Inc.",
+    "ticker": "NEE",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 55.4,
+    "esg_components": {
+      "environmental": 64,
+      "social": 51.2,
+      "governance": 50.5
+    },
+    "gap": -5.4,
+    "arbitrage_type": "esg_washing",
+    "arbitrage_label": "ESG Washing",
+    "gap_reasons": [],
+    "composite": 50
   },
   {
     "company": "General Motors Company",
@@ -1197,6 +1197,25 @@
     "composite": 57
   },
   {
+    "company": "DARLING INGREDIENTS INC.",
+    "ticker": "DAR",
+    "industry": "food",
+    "hi_composite": 47,
+    "esg_composite": 44.2,
+    "esg_components": {
+      "environmental": 35,
+      "social": 48.2,
+      "governance": 50.0
+    },
+    "gap": 2.8,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 47
+  },
+  {
     "company": "REI Co-op",
     "ticker": "",
     "industry": "retail",
@@ -1311,25 +1330,6 @@
     "composite": 30
   },
   {
-    "company": "MARTIN MARIETTA MATERIALS INC",
-    "ticker": "MLM",
-    "industry": "mining",
-    "hi_composite": 49,
-    "esg_composite": 46.5,
-    "esg_components": {
-      "environmental": 39,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 2.5,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Associated Press",
     "ticker": "",
     "industry": "media",
@@ -1341,25 +1341,6 @@
       "governance": 66.5
     },
     "gap": -2.5,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Goldman Sachs Group, Inc.",
-    "ticker": "GS",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 52.4,
-    "esg_components": {
-      "environmental": 55,
-      "social": 49.4,
-      "governance": 52.5
-    },
-    "gap": -2.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -1385,6 +1366,25 @@
       "HI and ESG agree \u2014 strong across both frameworks"
     ],
     "composite": 74
+  },
+  {
+    "company": "MICROCHIP TECHNOLOGY INC",
+    "ticker": "MCHP",
+    "industry": "tech",
+    "hi_composite": 48,
+    "esg_composite": 45.8,
+    "esg_components": {
+      "environmental": 39,
+      "social": 48.8,
+      "governance": 50.0
+    },
+    "gap": 2.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
   },
   {
     "company": "3M CO",
@@ -1461,6 +1461,44 @@
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
     "composite": 50
+  },
+  {
+    "company": "OCCIDENTAL PETROLEUM CORP /DE/",
+    "ticker": "OXY",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 47.9,
+    "esg_components": {
+      "environmental": 44,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 2.1,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "TYSON FOODS, INC.",
+    "ticker": "TSN",
+    "industry": "food",
+    "hi_composite": 49,
+    "esg_composite": 46.9,
+    "esg_components": {
+      "environmental": 41,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 2.1,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
   },
   {
     "company": "Block, Inc.",
@@ -1558,9 +1596,9 @@
     "composite": 48
   },
   {
-    "company": "ANNALY CAPITAL MANAGEMENT INC",
-    "ticker": "NLY",
-    "industry": "reit",
+    "company": "Apollo Global Management, Inc.",
+    "ticker": "APO",
+    "industry": "finance",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -1577,8 +1615,46 @@
     "composite": 48
   },
   {
-    "company": "Apollo Global Management, Inc.",
-    "ticker": "APO",
+    "company": "AppLovin Corp",
+    "ticker": "APP",
+    "industry": "tech",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Arista Networks, Inc.",
+    "ticker": "ANET",
+    "industry": "tech",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Brighthouse Financial, Inc.",
+    "ticker": "BHF",
     "industry": "finance",
     "hi_composite": 48,
     "esg_composite": 50.0,
@@ -1599,6 +1675,25 @@
     "company": "Bumble Inc.",
     "ticker": "BMBL",
     "industry": "tech",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "CareTrust REIT, Inc.",
+    "ticker": "CTRE",
+    "industry": "reit",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -1675,25 +1770,6 @@
     "company": "EASTGROUP PROPERTIES INC",
     "ticker": "EGP",
     "industry": "reit",
-    "hi_composite": 48,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -2.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
-  },
-  {
-    "company": "ENBRIDGE INC",
-    "ticker": "ENB",
-    "industry": "energy",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -1805,9 +1881,9 @@
     "composite": 48
   },
   {
-    "company": "GILEAD SCIENCES, INC.",
-    "ticker": "GILD",
-    "industry": "healthcare",
+    "company": "Gold.com, Inc.",
+    "ticker": "GOLD",
+    "industry": "retail",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -1862,6 +1938,25 @@
     "composite": 48
   },
   {
+    "company": "INCYTE CORP",
+    "ticker": "INCY",
+    "industry": "healthcare",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
     "company": "KILROY REALTY CORP",
     "ticker": "KRC",
     "industry": "reit",
@@ -1881,9 +1976,9 @@
     "composite": 48
   },
   {
-    "company": "KITE REALTY GROUP TRUST",
-    "ticker": "KRG",
-    "industry": "reit",
+    "company": "KKR & Co. Inc.",
+    "ticker": "KKR",
+    "industry": "finance",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -1960,6 +2055,25 @@
     "company": "NEIGHBORHOOD INTELLIGENCE, INC.",
     "ticker": "NXH",
     "industry": "retail",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Nextpower Inc.",
+    "ticker": "NXT",
+    "industry": "tech",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -2128,9 +2242,85 @@
     "composite": 48
   },
   {
+    "company": "Rexford Industrial Realty, Inc.",
+    "ticker": "REXR",
+    "industry": "reit",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "ROYAL GOLD INC",
+    "ticker": "RGLD",
+    "industry": "reit",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
     "company": "Sabra Health Care REIT, Inc.",
     "ticker": "SBRA",
     "industry": "reit",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Sandisk Corp",
+    "ticker": "SNDK",
+    "industry": "tech",
+    "hi_composite": 48,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -2.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Sarepta Therapeutics, Inc.",
+    "ticker": "SRPT",
+    "industry": "healthcare",
     "hi_composite": 48,
     "esg_composite": 50.0,
     "esg_components": {
@@ -2187,25 +2377,6 @@
   {
     "company": "Super Micro Computer, Inc.",
     "ticker": "SMCI",
-    "industry": "tech",
-    "hi_composite": 48,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -2.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
-  },
-  {
-    "company": "Taiwan Semiconductor Manufacturing Company Limited",
-    "ticker": "TSM",
     "industry": "tech",
     "hi_composite": 48,
     "esg_composite": 50.0,
@@ -2356,25 +2527,6 @@
     "composite": 48
   },
   {
-    "company": "WYNDHAM HOTELS & RESORTS, INC.",
-    "ticker": "WH",
-    "industry": "hospitality",
-    "hi_composite": 48,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -2.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
-  },
-  {
     "company": "Fidelity Investments",
     "ticker": "",
     "industry": "finance",
@@ -2440,25 +2592,6 @@
     "esg_components": {
       "environmental": 39,
       "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.9,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
-  },
-  {
-    "company": "MICROCHIP TECHNOLOGY INC",
-    "ticker": "MCHP",
-    "industry": "tech",
-    "hi_composite": 48,
-    "esg_composite": 46.1,
-    "esg_components": {
-      "environmental": 40,
-      "social": 48.8,
       "governance": 50.0
     },
     "gap": 1.9,
@@ -2584,25 +2717,6 @@
     "composite": 53
   },
   {
-    "company": "nVent Electric plc",
-    "ticker": "NVT",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 48.2,
-    "esg_components": {
-      "environmental": 45,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.8,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Starbucks Corporation",
     "ticker": "SBUX",
     "industry": "food",
@@ -2622,14 +2736,14 @@
     "composite": 50
   },
   {
-    "company": "FREEPORT-MCMORAN INC",
-    "ticker": "FCX",
-    "industry": "mining",
+    "company": "INTERNATIONAL PAPER CO /NEW/",
+    "ticker": "IP",
+    "industry": "materials",
     "hi_composite": 49,
     "esg_composite": 47.2,
     "esg_components": {
-      "environmental": 42,
-      "social": 50.0,
+      "environmental": 41,
+      "social": 51.2,
       "governance": 50.0
     },
     "gap": 1.8,
@@ -2660,46 +2774,8 @@
     "composite": 49
   },
   {
-    "company": "OCCIDENTAL PETROLEUM CORP /DE/",
-    "ticker": "OXY",
-    "industry": "energy",
-    "hi_composite": 49,
-    "esg_composite": 47.2,
-    "esg_components": {
-      "environmental": 42,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.8,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "INTERNATIONAL PAPER CO /NEW/",
-    "ticker": "IP",
-    "industry": "materials",
-    "hi_composite": 48,
-    "esg_composite": 46.2,
-    "esg_components": {
-      "environmental": 38,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 1.8,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
-  },
-  {
-    "company": "Snap Inc",
-    "ticker": "SNAP",
+    "company": "NVIDIA",
+    "ticker": "NVDA",
     "industry": "tech",
     "hi_composite": 48,
     "esg_composite": 49.8,
@@ -2725,6 +2801,25 @@
     "esg_components": {
       "environmental": 48,
       "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.7,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "MOHAWK INDUSTRIES INC",
+    "ticker": "MHK",
+    "industry": "manufacturing",
+    "hi_composite": 51,
+    "esg_composite": 49.3,
+    "esg_components": {
+      "environmental": 47,
+      "social": 51.2,
       "governance": 50.0
     },
     "gap": 1.7,
@@ -2793,23 +2888,23 @@
     "composite": 50
   },
   {
-    "company": "Visa",
-    "ticker": "V",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.7,
+    "company": "Ingredion Inc",
+    "ticker": "INGR",
+    "industry": "food",
+    "hi_composite": 48,
+    "esg_composite": 46.3,
     "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 52.0
+      "environmental": 39,
+      "social": 50.6,
+      "governance": 50.0
     },
-    "gap": -1.7,
+    "gap": 1.7,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 49
+    "composite": 48
   },
   {
     "company": "Nestl\u00e9",
@@ -2964,14 +3059,71 @@
     "composite": 50
   },
   {
-    "company": "LAM RESEARCH CORP",
-    "ticker": "LRCX",
+    "company": "Bloom Energy Corp",
+    "ticker": "BE",
     "industry": "tech",
     "hi_composite": 48,
     "esg_composite": 49.6,
     "esg_components": {
       "environmental": 50,
       "social": 48.8,
+      "governance": 50.0
+    },
+    "gap": -1.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Duolingo, Inc.",
+    "ticker": "DUOL",
+    "industry": "tech",
+    "hi_composite": 48,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 49.0
+    },
+    "gap": -1.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "ELI LILLY & Co",
+    "ticker": "LLY",
+    "industry": "healthcare",
+    "hi_composite": 48,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 50,
+      "social": 48.2,
+      "governance": 50.5
+    },
+    "gap": -1.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "ENBRIDGE INC",
+    "ticker": "ENB",
+    "industry": "energy",
+    "hi_composite": 48,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.0,
       "governance": 50.0
     },
     "gap": -1.6,
@@ -3021,6 +3173,25 @@
     "composite": 51
   },
   {
+    "company": "WATERS CORP /DE/",
+    "ticker": "WAT",
+    "industry": "tech",
+    "hi_composite": 51,
+    "esg_composite": 49.5,
+    "esg_components": {
+      "environmental": 48,
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": 1.5,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "ASHLAND INC.",
     "ticker": "ASH",
     "industry": "retail",
@@ -3059,9 +3230,9 @@
     "composite": 48
   },
   {
-    "company": "EASTMAN CHEMICAL CO",
-    "ticker": "EMN",
-    "industry": "chemicals",
+    "company": "MARTIN MARIETTA MATERIALS INC",
+    "ticker": "MLM",
+    "industry": "mining",
     "hi_composite": 48,
     "esg_composite": 46.5,
     "esg_components": {
@@ -3135,9 +3306,9 @@
     "composite": 53
   },
   {
-    "company": "SASOL LTD",
-    "ticker": "SSL",
-    "industry": "energy",
+    "company": "AMPHENOL CORP /DE/",
+    "ticker": "APH",
+    "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 49.6,
     "esg_components": {
@@ -3146,6 +3317,25 @@
       "governance": 50.0
     },
     "gap": 1.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "Goldman Sachs Group, Inc.",
+    "ticker": "GS",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 52.4,
+    "esg_components": {
+      "environmental": 55,
+      "social": 49.4,
+      "governance": 52.5
+    },
+    "gap": -1.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -3192,6 +3382,25 @@
     "composite": 50
   },
   {
+    "company": "DIODES INC /DEL/",
+    "ticker": "DIOD",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 48.6,
+    "esg_components": {
+      "environmental": 46,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "IDACORP INC",
     "ticker": "IDA",
     "industry": "energy",
@@ -3222,25 +3431,6 @@
       "governance": 53.5
     },
     "gap": -1.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "WOLFSPEED, INC.",
-    "ticker": "WOLF",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 48.6,
-    "esg_components": {
-      "environmental": 46,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -3401,6 +3591,25 @@
     "composite": 49
   },
   {
+    "company": "Affirm Holdings, Inc.",
+    "ticker": "AFRM",
+    "industry": "finance",
+    "hi_composite": 47,
+    "esg_composite": 48.4,
+    "esg_components": {
+      "environmental": 50,
+      "social": 46.4,
+      "governance": 48.5
+    },
+    "gap": -1.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 47
+  },
+  {
     "company": "Pela Case",
     "ticker": "",
     "industry": "tech",
@@ -3553,9 +3762,28 @@
     "composite": 50
   },
   {
-    "company": "TEXAS INSTRUMENTS INC",
-    "ticker": "TXN",
-    "industry": "tech",
+    "company": "ONEOK INC /NEW/",
+    "ticker": "OKE",
+    "industry": "energy",
+    "hi_composite": 48,
+    "esg_composite": 49.3,
+    "esg_components": {
+      "environmental": 48,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.3,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Talen Energy Corp",
+    "ticker": "TLN",
+    "industry": "energy",
     "hi_composite": 48,
     "esg_composite": 46.7,
     "esg_components": {
@@ -3572,17 +3800,17 @@
     "composite": 48
   },
   {
-    "company": "VALERO ENERGY CORP/TX",
-    "ticker": "VLO",
-    "industry": "energy",
+    "company": "TEXAS INSTRUMENTS INC",
+    "ticker": "TXN",
+    "industry": "tech",
     "hi_composite": 48,
-    "esg_composite": 49.3,
+    "esg_composite": 46.7,
     "esg_components": {
-      "environmental": 48,
-      "social": 50.0,
+      "environmental": 40,
+      "social": 50.6,
       "governance": 50.0
     },
-    "gap": -1.3,
+    "gap": 1.3,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -3629,14 +3857,33 @@
     "composite": 51
   },
   {
-    "company": "WHIRLPOOL CORP /DE/",
-    "ticker": "WHR",
-    "industry": "tech",
+    "company": "JD.com, Inc.",
+    "ticker": "JD",
+    "industry": "retail",
     "hi_composite": 51,
     "esg_composite": 49.8,
     "esg_components": {
-      "environmental": 49,
-      "social": 50.6,
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 49.5
+    },
+    "gap": 1.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "WELLS FARGO & COMPANY/MN",
+    "ticker": "WFC",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 49.8,
+    "esg_components": {
+      "environmental": 50,
+      "social": 49.4,
       "governance": 50.0
     },
     "gap": 1.2,
@@ -3689,25 +3936,6 @@
     "company": "Netflix",
     "ticker": "NFLX",
     "industry": "media",
-    "hi_composite": 50,
-    "esg_composite": 51.2,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 53.5
-    },
-    "gap": -1.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "PACCAR INC",
-    "ticker": "PCAR",
-    "industry": "manufacturing",
     "hi_composite": 50,
     "esg_composite": 51.2,
     "esg_components": {
@@ -3857,25 +4085,6 @@
     "composite": 49
   },
   {
-    "company": "Targa Resources Corp.",
-    "ticker": "TRGP",
-    "industry": "energy",
-    "hi_composite": 47,
-    "esg_composite": 48.2,
-    "esg_components": {
-      "environmental": 45,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 47
-  },
-  {
     "company": "EAGLE MATERIALS INC",
     "ticker": "EXP",
     "industry": "materials",
@@ -3933,6 +4142,25 @@
     "composite": 63
   },
   {
+    "company": "ALLIANT ENERGY CORP",
+    "ticker": "LNT",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 47.9,
+    "esg_components": {
+      "environmental": 44,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.1,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "GRAPHIC PACKAGING HOLDING CO",
     "ticker": "GPK",
     "industry": "materials",
@@ -3971,14 +4199,14 @@
     "composite": 49
   },
   {
-    "company": "SOUTHERN CO",
-    "ticker": "SO",
-    "industry": "energy",
-    "hi_composite": 49,
-    "esg_composite": 47.9,
+    "company": "EASTMAN CHEMICAL CO",
+    "ticker": "EMN",
+    "industry": "chemicals",
+    "hi_composite": 48,
+    "esg_composite": 46.9,
     "esg_components": {
-      "environmental": 46,
-      "social": 47.6,
+      "environmental": 40,
+      "social": 51.2,
       "governance": 50.0
     },
     "gap": 1.1,
@@ -3987,26 +4215,7 @@
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 49
-  },
-  {
-    "company": "TYSON FOODS, INC.",
-    "ticker": "TSN",
-    "industry": "food",
-    "hi_composite": 49,
-    "esg_composite": 47.9,
-    "esg_components": {
-      "environmental": 44,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.1,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
+    "composite": 48
   },
   {
     "company": "GENERAL ELECTRIC CO",
@@ -4020,25 +4229,6 @@
       "governance": 50.0
     },
     "gap": -1.1,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
-  },
-  {
-    "company": "PACKAGING CORP OF AMERICA",
-    "ticker": "PKG",
-    "industry": "materials",
-    "hi_composite": 48,
-    "esg_composite": 46.9,
-    "esg_components": {
-      "environmental": 41,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.1,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -4218,47 +4408,9 @@
     "composite": 51
   },
   {
-    "company": "AMPHENOL CORP /DE/",
-    "ticker": "APH",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "Aon plc",
     "ticker": "AON",
     "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "APTARGROUP, INC.",
-    "ticker": "ATR",
-    "industry": "apparel",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -4351,6 +4503,25 @@
     "composite": 51
   },
   {
+    "company": "AUTOZONE INC",
+    "ticker": "AZO",
+    "industry": "auto",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "Ballard Power Systems Inc.",
     "ticker": "BLDP",
     "industry": "tech",
@@ -4370,47 +4541,9 @@
     "composite": 51
   },
   {
-    "company": "BANK OF MONTREAL /CAN/",
-    "ticker": "BMO",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "BANK OF NOVA SCOTIA",
-    "ticker": "BNS",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Barclays PLC",
-    "ticker": "BCS",
-    "industry": "finance",
+    "company": "Beam Therapeutics Inc.",
+    "ticker": "BEAM",
+    "industry": "healthcare",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -4446,14 +4579,33 @@
     "composite": 51
   },
   {
-    "company": "Blink Charging Co.",
-    "ticker": "BLNK",
+    "company": "BENTLEY SYSTEMS INC",
+    "ticker": "BSY",
     "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
       "environmental": 50,
       "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "BOSTON SCIENTIFIC CORP",
+    "ticker": "BSX",
+    "industry": "tech",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 49,
+      "social": 51.2,
       "governance": 50.0
     },
     "gap": 1.0,
@@ -4522,25 +4674,6 @@
     "composite": 51
   },
   {
-    "company": "CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
-    "ticker": "CM",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "CANADIAN NATURAL RESOURCES Ltd",
     "ticker": "CNQ",
     "industry": "energy",
@@ -4550,25 +4683,6 @@
       "environmental": 50,
       "social": 50.0,
       "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "CAPITAL ONE FINANCIAL CORP",
-    "ticker": "COF",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 48.8,
-      "governance": 51.0
     },
     "gap": 1.0,
     "arbitrage_type": "double_risk",
@@ -4693,6 +4807,25 @@
     "composite": 51
   },
   {
+    "company": "Churchill Downs Inc",
+    "ticker": "CHDN",
+    "industry": "hospitality",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "Cinemark Holdings, Inc.",
     "ticker": "CNK",
     "industry": "media",
@@ -4702,6 +4835,25 @@
       "environmental": 50,
       "social": 50.0,
       "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "CMS ENERGY CORP",
+    "ticker": "CMS",
+    "industry": "energy",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 48,
+      "social": 50.0,
+      "governance": 52.0
     },
     "gap": 1.0,
     "arbitrage_type": "double_risk",
@@ -4731,9 +4883,9 @@
     "composite": 51
   },
   {
-    "company": "COLUMBIA SPORTSWEAR CO",
-    "ticker": "COLM",
-    "industry": "apparel",
+    "company": "COLUMBIA BANKING SYSTEM, INC.",
+    "ticker": "COLB",
+    "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -4791,25 +4943,6 @@
     "company": "CORNING INC /NY",
     "ticker": "GLW",
     "industry": "materials",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Crane Co",
-    "ticker": "CR",
-    "industry": "manufacturing",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -4886,25 +5019,6 @@
     "company": "DAVITA INC.",
     "ticker": "DVA",
     "industry": "healthcare",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
-    "ticker": "DB",
-    "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -5057,25 +5171,6 @@
     "company": "EQUITY LIFESTYLE PROPERTIES INC",
     "ticker": "ELS",
     "industry": "reit",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Essential Utilities, Inc.",
-    "ticker": "WTRG",
-    "industry": "energy",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -5358,25 +5453,6 @@
     "composite": 51
   },
   {
-    "company": "Gitlab Inc.",
-    "ticker": "GTLB",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "GLACIER BANCORP, INC.",
     "ticker": "GBCI",
     "industry": "finance",
@@ -5529,47 +5605,9 @@
     "composite": 51
   },
   {
-    "company": "HSBC Holdings plc",
-    "ticker": "HSBC",
+    "company": "HUNTINGTON BANCSHARES INC /MD/",
+    "ticker": "HBAN",
     "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Hyatt Hotels Corp",
-    "ticker": "H",
-    "industry": "hospitality",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "IES Holdings, Inc.",
-    "ticker": "IESC",
-    "industry": "construction",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -5589,25 +5627,6 @@
     "company": "Infosys Limited",
     "ticker": "INFY",
     "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "ING GROEP NV",
-    "ticker": "ING",
-    "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -5664,6 +5683,25 @@
   {
     "company": "INTERNATIONAL BUSINESS MACHINES CORP",
     "ticker": "IBM",
+    "industry": "tech",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "IPG PHOTONICS CORP",
+    "ticker": "IPGP",
     "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.0,
@@ -5757,25 +5795,6 @@
     "composite": 51
   },
   {
-    "company": "Knife River Corp",
-    "ticker": "KNF",
-    "industry": "mining",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "Knight-Swift Transportation Holdings Inc.",
     "ticker": "KNX",
     "industry": "transportation",
@@ -5833,6 +5852,25 @@
     "composite": 51
   },
   {
+    "company": "Lemonade, Inc.",
+    "ticker": "LMND",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "LITTELFUSE INC /DE",
     "ticker": "LFUS",
     "industry": "tech",
@@ -5852,9 +5890,9 @@
     "composite": 51
   },
   {
-    "company": "Lloyds Banking Group plc",
-    "ticker": "LYG",
-    "industry": "finance",
+    "company": "Lucid Group, Inc.",
+    "ticker": "LCID",
+    "industry": "manufacturing",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -5947,6 +5985,25 @@
     "composite": 51
   },
   {
+    "company": "MERCADOLIBRE INC",
+    "ticker": "MELI",
+    "industry": "tech",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "METTLER TOLEDO INTERNATIONAL INC/",
     "ticker": "MTD",
     "industry": "tech",
@@ -6004,9 +6061,9 @@
     "composite": 51
   },
   {
-    "company": "Mondelez International, Inc.",
-    "ticker": "MDLZ",
-    "industry": "food",
+    "company": "MIZUHO FINANCIAL GROUP INC",
+    "ticker": "MFG",
+    "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -6061,9 +6118,9 @@
     "composite": 51
   },
   {
-    "company": "NatWest Group plc",
-    "ticker": "NWG",
-    "industry": "finance",
+    "company": "MSC INDUSTRIAL DIRECT CO INC",
+    "ticker": "MSM",
+    "industry": "retail",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -6137,8 +6194,65 @@
     "composite": 51
   },
   {
+    "company": "OLD NATIONAL BANCORP /IN/",
+    "ticker": "ONB",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "ONE Gas, Inc.",
     "ticker": "OGS",
+    "industry": "energy",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "ORIX CORP",
+    "ticker": "IX",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "ORMAT TECHNOLOGIES, INC.",
+    "ticker": "ORA",
     "industry": "energy",
     "hi_composite": 51,
     "esg_composite": 50.0,
@@ -6270,25 +6384,6 @@
     "composite": 51
   },
   {
-    "company": "PROCORE TECHNOLOGIES, INC.",
-    "ticker": "PCOR",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "PROSPERITY BANCSHARES INC",
     "ticker": "PB",
     "industry": "finance",
@@ -6308,8 +6403,8 @@
     "composite": 51
   },
   {
-    "company": "Rapid7, Inc.",
-    "ticker": "RPD",
+    "company": "QUALYS, INC.",
+    "ticker": "QLYS",
     "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.0,
@@ -6384,47 +6479,9 @@
     "composite": 51
   },
   {
-    "company": "Riot Platforms, Inc.",
-    "ticker": "RIOT",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Rivian Automotive, Inc. / DE",
-    "ticker": "RIVN",
+    "company": "Rocket Lab Corp",
+    "ticker": "RKLB",
     "industry": "manufacturing",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Roivant Sciences Ltd.",
-    "ticker": "ROIV",
-    "industry": "healthcare",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -6444,25 +6501,6 @@
     "company": "ROSS STORES, INC.",
     "ticker": "ROST",
     "industry": "retail",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Royal Bank of Canada",
-    "ticker": "RY",
-    "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -6536,9 +6574,9 @@
     "composite": 51
   },
   {
-    "company": "Samsara Inc.",
-    "ticker": "IOT",
-    "industry": "tech",
+    "company": "SASOL LTD",
+    "ticker": "SSL",
+    "industry": "energy",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -6555,8 +6593,8 @@
     "composite": 51
   },
   {
-    "company": "SANMINA CORP",
-    "ticker": "SANM",
+    "company": "Sea Ltd",
+    "ticker": "SE",
     "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.0,
@@ -6595,25 +6633,6 @@
   {
     "company": "Sensata Technologies Holding plc",
     "ticker": "ST",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "SentinelOne, Inc.",
-    "ticker": "S",
     "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.0,
@@ -6764,6 +6783,25 @@
     "composite": 51
   },
   {
+    "company": "SPIRE INC",
+    "ticker": "SR",
+    "industry": "energy",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "Sprouts Farmers Market, Inc.",
     "ticker": "SFM",
     "industry": "retail",
@@ -6804,25 +6842,6 @@
   {
     "company": "Strategy Inc",
     "ticker": "MSTR",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "SUMITOMO MITSUI FINANCIAL GROUP, INC.",
-    "ticker": "SMFG",
     "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
@@ -6935,25 +6954,6 @@
     "composite": 51
   },
   {
-    "company": "Toronto-Dominion Bank",
-    "ticker": "TD",
-    "industry": "finance",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "TotalEnergies SE",
     "ticker": "TTE",
     "industry": "energy",
@@ -7011,6 +7011,25 @@
     "composite": 51
   },
   {
+    "company": "UNITED BANKSHARES INC/WV",
+    "ticker": "UBSI",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "US BANCORP \\DE\\",
     "ticker": "USB",
     "industry": "finance",
@@ -7049,9 +7068,9 @@
     "composite": 51
   },
   {
-    "company": "VALVOLINE INC",
-    "ticker": "VVV",
-    "industry": "energy",
+    "company": "VALLEY NATIONAL BANCORP",
+    "ticker": "VLY",
+    "industry": "finance",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7068,9 +7087,9 @@
     "composite": 51
   },
   {
-    "company": "VIAVI SOLUTIONS INC.",
-    "ticker": "VIAV",
-    "industry": "tech",
+    "company": "VALVOLINE INC",
+    "ticker": "VVV",
+    "industry": "energy",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7106,28 +7125,9 @@
     "composite": 51
   },
   {
-    "company": "WEST PHARMACEUTICAL SERVICES INC",
-    "ticker": "WST",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "WESTERN DIGITAL CORP",
-    "ticker": "WDC",
-    "industry": "tech",
+    "company": "VORNADO REALTY TRUST",
+    "ticker": "VNO",
+    "industry": "reit",
     "hi_composite": 51,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7239,13 +7239,13 @@
     "composite": 51
   },
   {
-    "company": "BLACK HILLS CORP /SD/",
-    "ticker": "BKH",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 49.0,
+    "company": "ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/",
+    "ticker": "ZION",
+    "industry": "finance",
+    "hi_composite": 51,
+    "esg_composite": 50.0,
     "esg_components": {
-      "environmental": 47,
+      "environmental": 50,
       "social": 50.0,
       "governance": 50.0
     },
@@ -7255,12 +7255,12 @@
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 50
+    "composite": 51
   },
   {
-    "company": "DIODES INC /DEL/",
-    "ticker": "DIOD",
-    "industry": "tech",
+    "company": "BLACK HILLS CORP /SD/",
+    "ticker": "BKH",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 49.0,
     "esg_components": {
@@ -7296,66 +7296,9 @@
     "composite": 50
   },
   {
-    "company": "LINDE PLC",
-    "ticker": "LIN",
-    "industry": "chemicals",
-    "hi_composite": 50,
-    "esg_composite": 49.0,
-    "esg_components": {
-      "environmental": 47,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "PINNACLE WEST CAPITAL CORP",
-    "ticker": "PNW",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 49.0,
-    "esg_components": {
-      "environmental": 47,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Sotera Health Co",
     "ticker": "SHC",
     "industry": "healthcare",
-    "hi_composite": 50,
-    "esg_composite": 49.0,
-    "esg_components": {
-      "environmental": 47,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "THOR INDUSTRIES INC",
-    "ticker": "THO",
-    "industry": "manufacturing",
     "hi_composite": 50,
     "esg_composite": 49.0,
     "esg_components": {
@@ -7391,23 +7334,23 @@
     "composite": 50
   },
   {
-    "company": "AFLAC INC",
-    "ticker": "AFL",
-    "industry": "finance",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
+    "company": "WOLFSPEED, INC.",
+    "ticker": "WOLF",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 49.0,
     "esg_components": {
-      "environmental": 50,
+      "environmental": 47,
       "social": 50.0,
       "governance": 50.0
     },
-    "gap": -1.0,
+    "gap": 1.0,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 49
+    "composite": 50
   },
   {
     "company": "Airbnb, Inc.",
@@ -7432,6 +7375,25 @@
     "company": "Alibaba Group Holding Limited",
     "ticker": "BABA",
     "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "ALNYLAM PHARMACEUTICALS, INC.",
+    "ticker": "ALNY",
+    "industry": "healthcare",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7486,6 +7448,25 @@
     "composite": 49
   },
   {
+    "company": "ANTERO RESOURCES Corp",
+    "ticker": "AR",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "ARCH CAPITAL GROUP LTD.",
     "ticker": "ACGL",
     "industry": "finance",
@@ -7505,47 +7486,9 @@
     "composite": 49
   },
   {
-    "company": "Arista Networks, Inc.",
-    "ticker": "ANET",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Array Technologies, Inc.",
     "ticker": "ARRY",
     "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "AstraZeneca plc",
-    "ticker": "AZN",
-    "industry": "healthcare",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7584,25 +7527,6 @@
     "company": "AVIS BUDGET GROUP, INC.",
     "ticker": "CAR",
     "industry": "transportation",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "AXCELIS TECHNOLOGIES INC",
-    "ticker": "ACLS",
-    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7752,25 +7676,6 @@
     "composite": 49
   },
   {
-    "company": "Brighthouse Financial, Inc.",
-    "ticker": "BHF",
-    "industry": "finance",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Brixmor Property Group Inc.",
     "ticker": "BRX",
     "industry": "reit",
@@ -7828,6 +7733,25 @@
     "composite": 49
   },
   {
+    "company": "Carlyle Group Inc.",
+    "ticker": "CG",
+    "industry": "finance",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "CASEYS GENERAL STORES INC",
     "ticker": "CASY",
     "industry": "auto",
@@ -7847,9 +7771,9 @@
     "composite": 49
   },
   {
-    "company": "Chord Energy Corp",
-    "ticker": "CHRD",
-    "industry": "energy",
+    "company": "Celsius Holdings, Inc.",
+    "ticker": "CELH",
+    "industry": "food",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -7923,82 +7847,6 @@
     "composite": 49
   },
   {
-    "company": "CLEANSPARK, INC.",
-    "ticker": "CLSK",
-    "industry": "finance",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "CNH Industrial N.V.",
-    "ticker": "CNH",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "CNX Resources Corp",
-    "ticker": "CNX",
-    "industry": "energy",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Constellation Energy Corp",
-    "ticker": "CEG",
-    "industry": "energy",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "COPT DEFENSE PROPERTIES",
     "ticker": "CDP",
     "industry": "reit",
@@ -8056,9 +7904,104 @@
     "composite": 49
   },
   {
+    "company": "DECKERS OUTDOOR CORP",
+    "ticker": "DECK",
+    "industry": "apparel",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "Dell Technologies Inc.",
     "ticker": "DELL",
     "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Diamondback Energy, Inc.",
+    "ticker": "FANG",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Doximity, Inc.",
+    "ticker": "DOCS",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "DT Midstream, Inc.",
+    "ticker": "DTM",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "e.l.f. Beauty, Inc.",
+    "ticker": "ELF",
+    "industry": "healthcare",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8096,44 +8039,6 @@
   {
     "company": "Elevance Health, Inc.",
     "ticker": "ELV",
-    "industry": "finance",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Enphase Energy, Inc.",
-    "ticker": "ENPH",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Equitable Holdings, Inc.",
-    "ticker": "EQH",
     "industry": "finance",
     "hi_composite": 49,
     "esg_composite": 50.0,
@@ -8189,6 +8094,25 @@
     "composite": 49
   },
   {
+    "company": "EVgo Inc.",
+    "ticker": "EVGO",
+    "industry": "transportation",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "FAIR ISAAC CORP",
     "ticker": "FICO",
     "industry": "tech",
@@ -8227,6 +8151,25 @@
     "composite": 49
   },
   {
+    "company": "FIRST SOLAR, INC.",
+    "ticker": "FSLR",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "FLUOR CORP",
     "ticker": "FLR",
     "industry": "construction",
@@ -8249,6 +8192,44 @@
     "company": "GameStop Corp.",
     "ticker": "GME",
     "industry": "retail",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "GATX CORP",
+    "ticker": "GATX",
+    "industry": "transportation",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "GILEAD SCIENCES, INC.",
+    "ticker": "GILD",
+    "industry": "healthcare",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8322,25 +8303,6 @@
     "composite": 49
   },
   {
-    "company": "HARLEY-DAVIDSON, INC.",
-    "ticker": "HOG",
-    "industry": "manufacturing",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Healthcare Realty Trust Inc",
     "ticker": "HR",
     "industry": "reit",
@@ -8360,28 +8322,9 @@
     "composite": 49
   },
   {
-    "company": "INCYTE CORP",
-    "ticker": "INCY",
-    "industry": "healthcare",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "INSMED Inc",
-    "ticker": "INSM",
-    "industry": "healthcare",
+    "company": "Hewlett Packard Enterprise Co",
+    "ticker": "HPE",
+    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8474,6 +8417,25 @@
     "composite": 49
   },
   {
+    "company": "Jefferies Financial Group Inc.",
+    "ticker": "JEF",
+    "industry": "finance",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "Kinsale Capital Group, Inc.",
     "ticker": "KNSL",
     "industry": "finance",
@@ -8493,9 +8455,9 @@
     "composite": 49
   },
   {
-    "company": "KKR & Co. Inc.",
-    "ticker": "KKR",
-    "industry": "finance",
+    "company": "KITE REALTY GROUP TRUST",
+    "ticker": "KRG",
+    "industry": "reit",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8531,9 +8493,9 @@
     "composite": 49
   },
   {
-    "company": "LATTICE SEMICONDUCTOR CORP",
-    "ticker": "LSCC",
-    "industry": "tech",
+    "company": "Krystal Biotech, Inc.",
+    "ticker": "KRYS",
+    "industry": "healthcare",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8721,25 +8683,6 @@
     "composite": 49
   },
   {
-    "company": "MONOLITHIC POWER SYSTEMS INC",
-    "ticker": "MPWR",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Monster Beverage Corp",
     "ticker": "MNST",
     "industry": "food",
@@ -8816,9 +8759,9 @@
     "composite": 49
   },
   {
-    "company": "Nextpower Inc.",
-    "ticker": "NXT",
-    "industry": "tech",
+    "company": "Option Care Health, Inc.",
+    "ticker": "OPCH",
+    "industry": "healthcare",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8835,8 +8778,8 @@
     "composite": 49
   },
   {
-    "company": "ONTO INNOVATION INC.",
-    "ticker": "ONTO",
+    "company": "Palantir",
+    "ticker": "PLTR",
     "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
@@ -8873,9 +8816,47 @@
     "composite": 49
   },
   {
-    "company": "Performance Food Group Co",
-    "ticker": "PFGC",
-    "industry": "retail",
+    "company": "Permian Resources Corp",
+    "ticker": "PR",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Phillips 66",
+    "ticker": "PSX",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 49,
+      "social": 51.2,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "PINTEREST, INC.",
+    "ticker": "PINS",
+    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8968,9 +8949,9 @@
     "composite": 49
   },
   {
-    "company": "RAYONIER INC",
-    "ticker": "RYN",
-    "industry": "reit",
+    "company": "RLI CORP",
+    "ticker": "RLI",
+    "industry": "finance",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -8987,66 +8968,9 @@
     "composite": 49
   },
   {
-    "company": "Rexford Industrial Realty, Inc.",
-    "ticker": "REXR",
-    "industry": "reit",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "RHYTHM PHARMACEUTICALS, INC.",
-    "ticker": "RYTM",
-    "industry": "healthcare",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Sanofi",
-    "ticker": "SNY",
-    "industry": "healthcare",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Sarepta Therapeutics, Inc.",
-    "ticker": "SRPT",
-    "industry": "healthcare",
+    "company": "Roblox Corp",
+    "ticker": "RBLX",
+    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -9084,6 +9008,25 @@
   {
     "company": "SharkNinja, Inc.",
     "ticker": "SN",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Shift4 Payments, Inc.",
+    "ticker": "FOUR",
     "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
@@ -9158,46 +9101,8 @@
     "composite": 49
   },
   {
-    "company": "SOLAREDGE TECHNOLOGIES, INC.",
-    "ticker": "SEDG",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Solo Brands, Inc.",
-    "ticker": "SBDS",
-    "industry": "manufacturing",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "SpaceX",
-    "ticker": "SPCX",
+    "company": "SITIME Corp",
+    "ticker": "SITM",
     "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 50.0,
@@ -9234,6 +9139,25 @@
     "composite": 49
   },
   {
+    "company": "StandardAero, Inc.",
+    "ticker": "SARO",
+    "industry": "manufacturing",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "SYNAPTICS Inc",
     "ticker": "SYNA",
     "industry": "tech",
@@ -9253,9 +9177,104 @@
     "composite": 49
   },
   {
-    "company": "TC ENERGY CORP",
-    "ticker": "TRP",
-    "industry": "energy",
+    "company": "Taiwan Semiconductor Manufacturing Company Limited",
+    "ticker": "TSM",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "TG THERAPEUTICS, INC.",
+    "ticker": "TGTX",
+    "industry": "healthcare",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Toast, Inc.",
+    "ticker": "TOST",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Toyota Motor Corporation",
+    "ticker": "TM",
+    "industry": "manufacturing",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Trade Desk, Inc.",
+    "ticker": "TTD",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -1.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "TREX CO INC",
+    "ticker": "TREX",
+    "industry": "materials",
     "hi_composite": 49,
     "esg_composite": 50.0,
     "esg_components": {
@@ -9348,25 +9367,6 @@
     "composite": 49
   },
   {
-    "company": "Warner Music Group Corp.",
-    "ticker": "WMG",
-    "industry": "hospitality",
-    "hi_composite": 49,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -1.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "Wayfair Inc.",
     "ticker": "W",
     "industry": "retail",
@@ -9386,23 +9386,23 @@
     "composite": 49
   },
   {
-    "company": "DARLING INGREDIENTS INC.",
-    "ticker": "DAR",
-    "industry": "food",
-    "hi_composite": 48,
-    "esg_composite": 47.0,
+    "company": "WYNDHAM HOTELS & RESORTS, INC.",
+    "ticker": "WH",
+    "industry": "hospitality",
+    "hi_composite": 49,
+    "esg_composite": 50.0,
     "esg_components": {
-      "environmental": 43,
-      "social": 48.2,
+      "environmental": 50,
+      "social": 50.0,
       "governance": 50.0
     },
-    "gap": 1.0,
+    "gap": -1.0,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 48
+    "composite": 49
   },
   {
     "company": "Qorvo, Inc.",
@@ -9557,25 +9557,6 @@
     "composite": 49
   },
   {
-    "company": "STEEL DYNAMICS INC",
-    "ticker": "STLD",
-    "industry": "materials",
-    "hi_composite": 49,
-    "esg_composite": 48.1,
-    "esg_components": {
-      "environmental": 44,
-      "social": 50.6,
-      "governance": 50.0
-    },
-    "gap": 0.9,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "ARROW ELECTRONICS, INC.",
     "ticker": "ARW",
     "industry": "retail",
@@ -9614,8 +9595,8 @@
     "composite": 48
   },
   {
-    "company": "HF Sinclair Corp",
-    "ticker": "DINO",
+    "company": "Targa Resources Corp.",
+    "ticker": "TRGP",
     "industry": "energy",
     "hi_composite": 47,
     "esg_composite": 47.9,
@@ -9690,6 +9671,25 @@
     "composite": 63
   },
   {
+    "company": "CONAGRA BRANDS INC.",
+    "ticker": "CAG",
+    "industry": "food",
+    "hi_composite": 52,
+    "esg_composite": 51.2,
+    "esg_components": {
+      "environmental": 49,
+      "social": 51.2,
+      "governance": 53.5
+    },
+    "gap": 0.8,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 52
+  },
+  {
     "company": "DuPont de Nemours, Inc.",
     "ticker": "DD",
     "industry": "chemicals",
@@ -9747,9 +9747,9 @@
     "composite": 52
   },
   {
-    "company": "ALASKA AIR GROUP, INC.",
-    "ticker": "ALK",
-    "industry": "transportation",
+    "company": "Allegion plc",
+    "ticker": "ALLE",
+    "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.2,
     "esg_components": {
@@ -9785,6 +9785,25 @@
     "composite": 51
   },
   {
+    "company": "Legend Biotech Corp",
+    "ticker": "LEGN",
+    "industry": "healthcare",
+    "hi_composite": 51,
+    "esg_composite": 50.2,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": 0.8,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "RYDER SYSTEM INC",
     "ticker": "R",
     "industry": "transportation",
@@ -9804,15 +9823,34 @@
     "composite": 51
   },
   {
-    "company": "Synchrony Financial",
-    "ticker": "SYF",
-    "industry": "finance",
+    "company": "Southwest Gas Holdings, Inc.",
+    "ticker": "SWX",
+    "industry": "energy",
     "hi_composite": 51,
     "esg_composite": 50.2,
     "esg_components": {
       "environmental": 50,
-      "social": 49.4,
-      "governance": 51.0
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": 0.8,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
+    "company": "SUN COMMUNITIES INC",
+    "ticker": "SUI",
+    "industry": "reit",
+    "hi_composite": 51,
+    "esg_composite": 50.2,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.6,
+      "governance": 50.0
     },
     "gap": 0.8,
     "arbitrage_type": "double_risk",
@@ -9832,25 +9870,6 @@
       "environmental": 50,
       "social": 50.0,
       "governance": 50.5
-    },
-    "gap": 0.8,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Weatherford International plc",
-    "ticker": "WFRD",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.2,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.6,
-      "governance": 50.0
     },
     "gap": 0.8,
     "arbitrage_type": "double_risk",
@@ -9899,15 +9918,15 @@
     "composite": 49
   },
   {
-    "company": "BrightSpring Health Services, Inc.",
-    "ticker": "BTSG",
-    "industry": "healthcare",
+    "company": "CHEGG, INC",
+    "ticker": "CHGG",
+    "industry": "services",
     "hi_composite": 49,
     "esg_composite": 49.8,
     "esg_components": {
       "environmental": 50,
-      "social": 49.4,
-      "governance": 50.0
+      "social": 50.0,
+      "governance": 49.5
     },
     "gap": -0.8,
     "arbitrage_type": "double_risk",
@@ -10032,14 +10051,33 @@
     "composite": 49
   },
   {
-    "company": "NORTHROP GRUMMAN CORP /DE/",
-    "ticker": "NOC",
+    "company": "Snap Inc",
+    "ticker": "SNAP",
     "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 49.8,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 49.5
+    },
+    "gap": -0.8,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "SOUTHERN CO",
+    "ticker": "SO",
+    "industry": "energy",
     "hi_composite": 49,
     "esg_composite": 48.2,
     "esg_components": {
-      "environmental": 46,
-      "social": 48.8,
+      "environmental": 47,
+      "social": 47.6,
       "governance": 50.0
     },
     "gap": 0.8,
@@ -10127,6 +10165,25 @@
     "composite": 48
   },
   {
+    "company": "FREEPORT-MCMORAN INC",
+    "ticker": "FCX",
+    "industry": "mining",
+    "hi_composite": 48,
+    "esg_composite": 47.2,
+    "esg_components": {
+      "environmental": 42,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.8,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
     "company": "HECLA MINING CO/DE/",
     "ticker": "HL",
     "industry": "mining",
@@ -10165,17 +10222,17 @@
     "composite": 48
   },
   {
-    "company": "Vistra Corp.",
-    "ticker": "VST",
-    "industry": "energy",
+    "company": "Robinhood Markets, Inc.",
+    "ticker": "HOOD",
+    "industry": "finance",
     "hi_composite": 48,
-    "esg_composite": 47.2,
+    "esg_composite": 48.8,
     "esg_components": {
-      "environmental": 42,
-      "social": 50.0,
-      "governance": 50.0
+      "environmental": 50,
+      "social": 47.6,
+      "governance": 48.5
     },
-    "gap": 0.8,
+    "gap": -0.8,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -10223,9 +10280,9 @@
     "composite": 51
   },
   {
-    "company": "American Homes 4 Rent",
-    "ticker": "AMH",
-    "industry": "reit",
+    "company": "AXON ENTERPRISE, INC.",
+    "ticker": "AXON",
+    "industry": "manufacturing",
     "hi_composite": 50,
     "esg_composite": 50.7,
     "esg_components": {
@@ -10337,25 +10394,6 @@
     "composite": 50
   },
   {
-    "company": "Edwards Lifesciences Corp",
-    "ticker": "EW",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 48,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.7,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "HUNTINGTON INGALLS INDUSTRIES, INC.",
     "ticker": "HII",
     "industry": "manufacturing",
@@ -10375,33 +10413,14 @@
     "composite": 50
   },
   {
-    "company": "INTERNATIONAL FLAVORS & FRAGRANCES INC",
-    "ticker": "IFF",
+    "company": "LINDE PLC",
+    "ticker": "LIN",
     "industry": "chemicals",
     "hi_composite": 50,
     "esg_composite": 49.3,
     "esg_components": {
       "environmental": 48,
       "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.7,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "MASTEC INC",
-    "ticker": "MTZ",
-    "industry": "construction",
-    "hi_composite": 50,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 50,
-      "social": 47.6,
       "governance": 50.0
     },
     "gap": 0.7,
@@ -10432,14 +10451,14 @@
     "composite": 50
   },
   {
-    "company": "MOHAWK INDUSTRIES INC",
-    "ticker": "MHK",
-    "industry": "manufacturing",
+    "company": "Penumbra Inc",
+    "ticker": "PEN",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 49.3,
     "esg_components": {
-      "environmental": 47,
-      "social": 51.2,
+      "environmental": 50,
+      "social": 47.6,
       "governance": 50.0
     },
     "gap": 0.7,
@@ -10451,14 +10470,14 @@
     "composite": 50
   },
   {
-    "company": "Penumbra Inc",
-    "ticker": "PEN",
-    "industry": "tech",
+    "company": "PINNACLE WEST CAPITAL CORP",
+    "ticker": "PNW",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 49.3,
     "esg_components": {
-      "environmental": 50,
-      "social": 47.6,
+      "environmental": 48,
+      "social": 50.0,
       "governance": 50.0
     },
     "gap": 0.7,
@@ -10489,36 +10508,17 @@
     "composite": 50
   },
   {
-    "company": "RBC Bearings INC",
-    "ticker": "RBC",
+    "company": "Visa",
+    "ticker": "V",
     "industry": "tech",
     "hi_composite": 50,
-    "esg_composite": 49.3,
+    "esg_composite": 50.7,
     "esg_components": {
       "environmental": 50,
-      "social": 47.6,
-      "governance": 50.0
-    },
-    "gap": 0.7,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "SPX Technologies, Inc.",
-    "ticker": "SPXC",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 48,
       "social": 50.0,
-      "governance": 50.0
+      "governance": 52.0
     },
-    "gap": 0.7,
+    "gap": -0.7,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -10546,17 +10546,17 @@
     "composite": 50
   },
   {
-    "company": "DEXCOM INC",
-    "ticker": "DXCM",
+    "company": "AAON, INC.",
+    "ticker": "AAON",
     "industry": "tech",
     "hi_composite": 48,
-    "esg_composite": 48.7,
+    "esg_composite": 47.3,
     "esg_components": {
-      "environmental": 50,
-      "social": 45.8,
+      "environmental": 45,
+      "social": 47.0,
       "governance": 50.0
     },
-    "gap": -0.7,
+    "gap": 0.7,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -10717,44 +10717,6 @@
     "composite": 51
   },
   {
-    "company": "CLOROX CO /DE/",
-    "ticker": "CLX",
-    "industry": "healthcare",
-    "hi_composite": 51,
-    "esg_composite": 51.6,
-    "esg_components": {
-      "environmental": 50,
-      "social": 51.2,
-      "governance": 53.5
-    },
-    "gap": -0.6,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "Crocs, Inc.",
-    "ticker": "CROX",
-    "industry": "apparel",
-    "hi_composite": 51,
-    "esg_composite": 50.4,
-    "esg_components": {
-      "environmental": 50,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 0.6,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "CURTISS WRIGHT CORP",
     "ticker": "CW",
     "industry": "tech",
@@ -10815,25 +10777,6 @@
     "company": "GENTEX CORP",
     "ticker": "GNTX",
     "industry": "manufacturing",
-    "hi_composite": 51,
-    "esg_composite": 50.4,
-    "esg_components": {
-      "environmental": 50,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 0.6,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
-    "company": "GLOBUS MEDICAL INC",
-    "ticker": "GMED",
-    "industry": "tech",
     "hi_composite": 51,
     "esg_composite": 50.4,
     "esg_components": {
@@ -10964,25 +10907,6 @@
     "composite": 51
   },
   {
-    "company": "Seagate Technology Holdings plc",
-    "ticker": "STX",
-    "industry": "tech",
-    "hi_composite": 51,
-    "esg_composite": 50.4,
-    "esg_components": {
-      "environmental": 50,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 0.6,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 51
-  },
-  {
     "company": "STANLEY BLACK & DECKER, INC.",
     "ticker": "SWK",
     "industry": "manufacturing",
@@ -11051,6 +10975,44 @@
       "governance": 50.0
     },
     "gap": -0.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "Antero Midstream Corp",
+    "ticker": "AM",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -0.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "ATI INC",
+    "ticker": "ATI",
+    "industry": "materials",
+    "hi_composite": 49,
+    "esg_composite": 48.4,
+    "esg_components": {
+      "environmental": 46,
+      "social": 49.4,
+      "governance": 50.0
+    },
+    "gap": 0.6,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -11135,9 +11097,28 @@
     "composite": 49
   },
   {
-    "company": "DT Midstream, Inc.",
-    "ticker": "DTM",
-    "industry": "energy",
+    "company": "LAM RESEARCH CORP",
+    "ticker": "LRCX",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 50,
+      "social": 48.8,
+      "governance": 50.0
+    },
+    "gap": -0.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "MOSAIC CO",
+    "ticker": "MOS",
+    "industry": "chemicals",
     "hi_composite": 49,
     "esg_composite": 49.6,
     "esg_components": {
@@ -11154,15 +11135,15 @@
     "composite": 49
   },
   {
-    "company": "Duolingo, Inc.",
-    "ticker": "DUOL",
-    "industry": "tech",
+    "company": "OLIN Corp",
+    "ticker": "OLN",
+    "industry": "chemicals",
     "hi_composite": 49,
     "esg_composite": 49.6,
     "esg_components": {
-      "environmental": 50,
+      "environmental": 49,
       "social": 50.0,
-      "governance": 49.0
+      "governance": 50.0
     },
     "gap": -0.6,
     "arbitrage_type": "double_risk",
@@ -11173,9 +11154,28 @@
     "composite": 49
   },
   {
-    "company": "MOSAIC CO",
-    "ticker": "MOS",
-    "industry": "chemicals",
+    "company": "SPX Technologies, Inc.",
+    "ticker": "SPXC",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -0.6,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "VALERO ENERGY CORP/TX",
+    "ticker": "VLO",
+    "industry": "energy",
     "hi_composite": 49,
     "esg_composite": 49.6,
     "esg_components": {
@@ -11287,25 +11287,6 @@
     "composite": 50
   },
   {
-    "company": "Ingredion Inc",
-    "ticker": "INGR",
-    "industry": "food",
-    "hi_composite": 50,
-    "esg_composite": 49.5,
-    "esg_components": {
-      "environmental": 48,
-      "social": 50.6,
-      "governance": 50.0
-    },
-    "gap": 0.5,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "OLD DOMINION FREIGHT LINE, INC.",
     "ticker": "ODFL",
     "industry": "transportation",
@@ -11314,25 +11295,6 @@
     "esg_components": {
       "environmental": 50,
       "social": 48.2,
-      "governance": 50.0
-    },
-    "gap": 0.5,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "PORTLAND GENERAL ELECTRIC CO /OR/",
-    "ticker": "POR",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 49.5,
-    "esg_components": {
-      "environmental": 48,
-      "social": 50.6,
       "governance": 50.0
     },
     "gap": 0.5,
@@ -11420,25 +11382,6 @@
     "composite": 50
   },
   {
-    "company": "WATERS CORP /DE/",
-    "ticker": "WAT",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.5,
-    "esg_components": {
-      "environmental": 48,
-      "social": 50.6,
-      "governance": 50.0
-    },
-    "gap": 0.5,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "AMERIPRISE FINANCIAL INC",
     "ticker": "AMP",
     "industry": "finance",
@@ -11448,25 +11391,6 @@
       "environmental": 50,
       "social": 50.0,
       "governance": 48.5
-    },
-    "gap": -0.5,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "CABOT CORP",
-    "ticker": "CBT",
-    "industry": "chemicals",
-    "hi_composite": 49,
-    "esg_composite": 49.5,
-    "esg_components": {
-      "environmental": 48,
-      "social": 50.6,
-      "governance": 50.0
     },
     "gap": -0.5,
     "arbitrage_type": "double_risk",
@@ -11515,8 +11439,27 @@
     "composite": 49
   },
   {
-    "company": "ALLIANT ENERGY CORP",
-    "ticker": "LNT",
+    "company": "PACKAGING CORP OF AMERICA",
+    "ticker": "PKG",
+    "industry": "materials",
+    "hi_composite": 48,
+    "esg_composite": 47.5,
+    "esg_components": {
+      "environmental": 43,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.5,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 48
+  },
+  {
+    "company": "Vistra Corp.",
+    "ticker": "VST",
     "industry": "energy",
     "hi_composite": 48,
     "esg_composite": 47.5,
@@ -11534,15 +11477,15 @@
     "composite": 48
   },
   {
-    "company": "CF Industries Holdings, Inc.",
-    "ticker": "CF",
-    "industry": "chemicals",
-    "hi_composite": 46,
-    "esg_composite": 45.5,
+    "company": "Archer-Daniels-Midland Co",
+    "ticker": "ADM",
+    "industry": "food",
+    "hi_composite": 47,
+    "esg_composite": 46.5,
     "esg_components": {
       "environmental": 37,
-      "social": 50.0,
-      "governance": 50.0
+      "social": 51.2,
+      "governance": 52.0
     },
     "gap": 0.5,
     "arbitrage_type": "double_risk",
@@ -11550,12 +11493,12 @@
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 46
+    "composite": 47
   },
   {
-    "company": "CONAGRA BRANDS INC.",
-    "ticker": "CAG",
-    "industry": "food",
+    "company": "CLOROX CO /DE/",
+    "ticker": "CLX",
+    "industry": "healthcare",
     "hi_composite": 52,
     "esg_composite": 51.6,
     "esg_components": {
@@ -11621,25 +11564,6 @@
       "governance": 50.0
     },
     "gap": -0.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Bloom Energy Corp",
-    "ticker": "BE",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.6,
-    "esg_components": {
-      "environmental": 50,
-      "social": 48.8,
-      "governance": 50.0
-    },
-    "gap": 0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -11724,15 +11648,15 @@
     "composite": 50
   },
   {
-    "company": "CMS ENERGY CORP",
-    "ticker": "CMS",
+    "company": "CNX Resources Corp",
+    "ticker": "CNX",
     "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 49.6,
     "esg_components": {
-      "environmental": 47,
+      "environmental": 49,
       "social": 50.0,
-      "governance": 52.0
+      "governance": 50.0
     },
     "gap": 0.4,
     "arbitrage_type": "double_risk",
@@ -11765,6 +11689,25 @@
     "company": "CONOCOPHILLIPS",
     "ticker": "COP",
     "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.4,
+    "esg_components": {
+      "environmental": 50,
+      "social": 51.2,
+      "governance": 50.0
+    },
+    "gap": -0.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Crocs, Inc.",
+    "ticker": "CROX",
+    "industry": "apparel",
     "hi_composite": 50,
     "esg_composite": 50.4,
     "esg_components": {
@@ -11819,25 +11762,6 @@
     "composite": 50
   },
   {
-    "company": "Diamondback Energy, Inc.",
-    "ticker": "FANG",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 49.6,
-    "esg_components": {
-      "environmental": 49,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "DTE ENERGY CO",
     "ticker": "DTE",
     "industry": "energy",
@@ -11857,6 +11781,25 @@
     "composite": 50
   },
   {
+    "company": "Edwards Lifesciences Corp",
+    "ticker": "EW",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Elanco Animal Health Inc",
     "ticker": "ELAN",
     "industry": "healthcare",
@@ -11868,25 +11811,6 @@
       "governance": 50.0
     },
     "gap": -0.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "ELI LILLY & Co",
-    "ticker": "LLY",
-    "industry": "healthcare",
-    "hi_composite": 50,
-    "esg_composite": 49.6,
-    "esg_components": {
-      "environmental": 50,
-      "social": 48.2,
-      "governance": 50.5
-    },
-    "gap": 0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -11933,17 +11857,17 @@
     "composite": 50
   },
   {
-    "company": "FIRST SOLAR, INC.",
-    "ticker": "FSLR",
+    "company": "GLOBUS MEDICAL INC",
+    "ticker": "GMED",
     "industry": "tech",
     "hi_composite": 50,
-    "esg_composite": 49.6,
+    "esg_composite": 50.4,
     "esg_components": {
-      "environmental": 49,
-      "social": 50.0,
+      "environmental": 50,
+      "social": 51.2,
       "governance": 50.0
     },
-    "gap": 0.4,
+    "gap": -0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -11963,6 +11887,25 @@
       "governance": 50.0
     },
     "gap": -0.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "INTERNATIONAL FLAVORS & FRAGRANCES INC",
+    "ticker": "IFF",
+    "industry": "chemicals",
+    "hi_composite": 50,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -12039,44 +11982,6 @@
       "governance": 50.0
     },
     "gap": -0.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "LINCOLN ELECTRIC HOLDINGS INC",
-    "ticker": "LECO",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.6,
-    "esg_components": {
-      "environmental": 49,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "LOEWS CORP",
-    "ticker": "L",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 49.6,
-    "esg_components": {
-      "environmental": 48,
-      "social": 47.0,
-      "governance": 53.5
-    },
-    "gap": 0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -12180,6 +12085,25 @@
     "composite": 50
   },
   {
+    "company": "OSHKOSH CORP",
+    "ticker": "OSK",
+    "industry": "manufacturing",
+    "hi_composite": 50,
+    "esg_composite": 49.6,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "RALPH LAUREN CORP",
     "ticker": "RL",
     "industry": "apparel",
@@ -12199,17 +12123,17 @@
     "composite": 50
   },
   {
-    "company": "ROPER TECHNOLOGIES INC",
-    "ticker": "ROP",
+    "company": "Seagate Technology Holdings plc",
+    "ticker": "STX",
     "industry": "tech",
     "hi_composite": 50,
-    "esg_composite": 49.6,
+    "esg_composite": 50.4,
     "esg_components": {
-      "environmental": 49,
-      "social": 50.0,
+      "environmental": 50,
+      "social": 51.2,
       "governance": 50.0
     },
-    "gap": 0.4,
+    "gap": -0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -12275,14 +12199,14 @@
     "composite": 50
   },
   {
-    "company": "WELLS FARGO & COMPANY/MN",
-    "ticker": "WFC",
-    "industry": "finance",
+    "company": "WEC ENERGY GROUP, INC.",
+    "ticker": "WEC",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 49.6,
     "esg_components": {
-      "environmental": 50,
-      "social": 48.8,
+      "environmental": 49,
+      "social": 50.0,
       "governance": 50.0
     },
     "gap": 0.4,
@@ -12335,25 +12259,6 @@
     "company": "ABBOTT LABORATORIES",
     "ticker": "ABT",
     "industry": "healthcare",
-    "hi_composite": 49,
-    "esg_composite": 48.6,
-    "esg_components": {
-      "environmental": 46,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.4,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "AMERICAN ELECTRIC POWER CO INC",
-    "ticker": "AEP",
-    "industry": "energy",
     "hi_composite": 49,
     "esg_composite": 48.6,
     "esg_components": {
@@ -12465,9 +12370,28 @@
     "composite": 49
   },
   {
-    "company": "OGE ENERGY CORP.",
-    "ticker": "OGE",
-    "industry": "energy",
+    "company": "NORTHROP GRUMMAN CORP /DE/",
+    "ticker": "NOC",
+    "industry": "tech",
+    "hi_composite": 49,
+    "esg_composite": 48.6,
+    "esg_components": {
+      "environmental": 47,
+      "social": 48.8,
+      "governance": 50.0
+    },
+    "gap": 0.4,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "nVent Electric plc",
+    "ticker": "NVT",
+    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 48.6,
     "esg_components": {
@@ -12522,23 +12446,23 @@
     "composite": 49
   },
   {
-    "company": "Affirm Holdings, Inc.",
-    "ticker": "AFRM",
-    "industry": "finance",
-    "hi_composite": 48,
-    "esg_composite": 48.4,
+    "company": "XCEL ENERGY INC",
+    "ticker": "XEL",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 48.6,
     "esg_components": {
-      "environmental": 50,
-      "social": 46.4,
-      "governance": 48.5
+      "environmental": 46,
+      "social": 50.0,
+      "governance": 50.0
     },
-    "gap": -0.4,
+    "gap": 0.4,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 48
+    "composite": 49
   },
   {
     "company": "Samsung Electronics",
@@ -12636,9 +12560,9 @@
     "composite": 51
   },
   {
-    "company": "AXON ENTERPRISE, INC.",
-    "ticker": "AXON",
-    "industry": "manufacturing",
+    "company": "American Homes 4 Rent",
+    "ticker": "AMH",
+    "industry": "reit",
     "hi_composite": 51,
     "esg_composite": 50.7,
     "esg_components": {
@@ -12769,47 +12693,9 @@
     "composite": 51
   },
   {
-    "company": "DOMINION ENERGY, INC",
-    "ticker": "D",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 49.7,
-    "esg_components": {
-      "environmental": 48,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Eaton Corp plc",
     "ticker": "ETN",
     "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.7,
-    "esg_components": {
-      "environmental": 48,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": 0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "EOG RESOURCES INC",
-    "ticker": "EOG",
-    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 49.7,
     "esg_components": {
@@ -12845,25 +12731,6 @@
     "composite": 50
   },
   {
-    "company": "AGCO CORP /DE",
-    "ticker": "AGCO",
-    "industry": "tech",
-    "hi_composite": 49,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 48,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
     "company": "American Airlines Group Inc.",
     "ticker": "AAL",
     "industry": "transportation",
@@ -12883,36 +12750,17 @@
     "composite": 49
   },
   {
-    "company": "Antero Midstream Corp",
-    "ticker": "AM",
-    "industry": "energy",
+    "company": "DEXCOM INC",
+    "ticker": "DXCM",
+    "industry": "tech",
     "hi_composite": 49,
-    "esg_composite": 49.3,
+    "esg_composite": 48.7,
     "esg_components": {
-      "environmental": 48,
-      "social": 50.0,
+      "environmental": 50,
+      "social": 45.8,
       "governance": 50.0
     },
-    "gap": -0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "DEVON ENERGY CORP/DE",
-    "ticker": "DVN",
-    "industry": "energy",
-    "hi_composite": 49,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 47,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": -0.3,
+    "gap": 0.3,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -12978,6 +12826,25 @@
     "composite": 49
   },
   {
+    "company": "MASTEC INC",
+    "ticker": "MTZ",
+    "industry": "construction",
+    "hi_composite": 49,
+    "esg_composite": 49.3,
+    "esg_components": {
+      "environmental": 50,
+      "social": 47.6,
+      "governance": 50.0
+    },
+    "gap": -0.3,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "MGM Resorts International",
     "ticker": "MGM",
     "industry": "hospitality",
@@ -12997,52 +12864,14 @@
     "composite": 49
   },
   {
-    "company": "NUCOR CORP",
-    "ticker": "NUE",
-    "industry": "materials",
-    "hi_composite": 49,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 47,
-      "social": 51.2,
-      "governance": 50.0
-    },
-    "gap": -0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "OLIN Corp",
-    "ticker": "OLN",
-    "industry": "chemicals",
+    "company": "MOLSON COORS BEVERAGE CO",
+    "ticker": "TAP",
+    "industry": "food",
     "hi_composite": 49,
     "esg_composite": 49.3,
     "esg_components": {
       "environmental": 48,
       "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": -0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Phillips 66",
-    "ticker": "PSX",
-    "industry": "energy",
-    "hi_composite": 49,
-    "esg_composite": 49.3,
-    "esg_components": {
-      "environmental": 47,
-      "social": 51.2,
       "governance": 50.0
     },
     "gap": -0.3,
@@ -13073,14 +12902,14 @@
     "composite": 49
   },
   {
-    "company": "WEC ENERGY GROUP, INC.",
-    "ticker": "WEC",
-    "industry": "energy",
+    "company": "RBC Bearings INC",
+    "ticker": "RBC",
+    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 49.3,
     "esg_components": {
-      "environmental": 48,
-      "social": 50.0,
+      "environmental": 50,
+      "social": 47.6,
       "governance": 50.0
     },
     "gap": -0.3,
@@ -13109,25 +12938,6 @@
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
     "composite": 49
-  },
-  {
-    "company": "AAON, INC.",
-    "ticker": "AAON",
-    "industry": "tech",
-    "hi_composite": 48,
-    "esg_composite": 47.7,
-    "esg_components": {
-      "environmental": 46,
-      "social": 47.0,
-      "governance": 50.0
-    },
-    "gap": 0.3,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 48
   },
   {
     "company": "Hydro Flask",
@@ -13415,6 +13225,25 @@
     "composite": 51
   },
   {
+    "company": "PACCAR INC",
+    "ticker": "PCAR",
+    "industry": "manufacturing",
+    "hi_composite": 51,
+    "esg_composite": 51.2,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 53.5
+    },
+    "gap": -0.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 51
+  },
+  {
     "company": "PROCTER & GAMBLE Co",
     "ticker": "PG",
     "industry": "healthcare",
@@ -13472,6 +13301,25 @@
     "composite": 50
   },
   {
+    "company": "ALASKA AIR GROUP, INC.",
+    "ticker": "ALK",
+    "industry": "transportation",
+    "hi_composite": 50,
+    "esg_composite": 50.2,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": -0.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Albertsons Companies, Inc.",
     "ticker": "ACI",
     "industry": "retail",
@@ -13491,17 +13339,17 @@
     "composite": 50
   },
   {
-    "company": "Allegion plc",
-    "ticker": "ALLE",
-    "industry": "tech",
+    "company": "BrightSpring Health Services, Inc.",
+    "ticker": "BTSG",
+    "industry": "healthcare",
     "hi_composite": 50,
-    "esg_composite": 50.2,
+    "esg_composite": 49.8,
     "esg_components": {
       "environmental": 50,
-      "social": 50.6,
+      "social": 49.4,
       "governance": 50.0
     },
-    "gap": -0.2,
+    "gap": 0.2,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -13510,15 +13358,15 @@
     "composite": 50
   },
   {
-    "company": "CHEGG, INC",
-    "ticker": "CHGG",
-    "industry": "services",
+    "company": "CABOT CORP",
+    "ticker": "CBT",
+    "industry": "chemicals",
     "hi_composite": 50,
     "esg_composite": 49.8,
     "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 49.5
+      "environmental": 49,
+      "social": 50.6,
+      "governance": 50.0
     },
     "gap": 0.2,
     "arbitrage_type": "double_risk",
@@ -13643,25 +13491,6 @@
     "composite": 50
   },
   {
-    "company": "JD.com, Inc.",
-    "ticker": "JD",
-    "industry": "retail",
-    "hi_composite": 50,
-    "esg_composite": 49.8,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 49.5
-    },
-    "gap": 0.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "KIMBERLY CLARK CORP",
     "ticker": "KMB",
     "industry": "materials",
@@ -13684,25 +13513,6 @@
     "company": "KROGER CO",
     "ticker": "KR",
     "industry": "retail",
-    "hi_composite": 50,
-    "esg_composite": 50.2,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.6,
-      "governance": 50.0
-    },
-    "gap": -0.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Legend Biotech Corp",
-    "ticker": "LEGN",
-    "industry": "healthcare",
     "hi_composite": 50,
     "esg_composite": 50.2,
     "esg_components": {
@@ -13780,13 +13590,13 @@
     "ticker": "MLI",
     "industry": "materials",
     "hi_composite": 50,
-    "esg_composite": 50.2,
+    "esg_composite": 49.8,
     "esg_components": {
-      "environmental": 50,
+      "environmental": 49,
       "social": 50.6,
       "governance": 50.0
     },
-    "gap": -0.2,
+    "gap": 0.2,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -13814,25 +13624,6 @@
     "composite": 50
   },
   {
-    "company": "NVIDIA",
-    "ticker": "NVDA",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 49.8,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 49.5
-    },
-    "gap": 0.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "PENN Entertainment, Inc.",
     "ticker": "PENN",
     "industry": "hospitality",
@@ -13844,6 +13635,25 @@
       "governance": 50.0
     },
     "gap": -0.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "PORTLAND GENERAL ELECTRIC CO /OR/",
+    "ticker": "POR",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 49.8,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": 0.2,
     "arbitrage_type": "double_risk",
     "arbitrage_label": "Double Risk",
     "gap_reasons": [
@@ -13947,25 +13757,6 @@
     "composite": 50
   },
   {
-    "company": "Southwest Gas Holdings, Inc.",
-    "ticker": "SWX",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.2,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.6,
-      "governance": 50.0
-    },
-    "gap": -0.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "STRYKER CORP",
     "ticker": "SYK",
     "industry": "tech",
@@ -13985,34 +13776,15 @@
     "composite": 50
   },
   {
-    "company": "SUN COMMUNITIES INC",
-    "ticker": "SUI",
-    "industry": "reit",
+    "company": "Synchrony Financial",
+    "ticker": "SYF",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.2,
     "esg_components": {
       "environmental": 50,
-      "social": 50.6,
-      "governance": 50.0
-    },
-    "gap": -0.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Talen Energy Corp",
-    "ticker": "TLN",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.2,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.6,
-      "governance": 50.0
+      "social": 49.4,
+      "governance": 51.0
     },
     "gap": -0.2,
     "arbitrage_type": "double_risk",
@@ -14137,14 +13909,33 @@
     "composite": 50
   },
   {
-    "company": "ATI INC",
-    "ticker": "ATI",
-    "industry": "materials",
-    "hi_composite": 49,
-    "esg_composite": 48.8,
+    "company": "Weatherford International plc",
+    "ticker": "WFRD",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.2,
     "esg_components": {
-      "environmental": 47,
-      "social": 49.4,
+      "environmental": 50,
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": -0.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "WHIRLPOOL CORP /DE/",
+    "ticker": "WHR",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 49.8,
+    "esg_components": {
+      "environmental": 49,
+      "social": 50.6,
       "governance": 50.0
     },
     "gap": 0.2,
@@ -14153,7 +13944,7 @@
     "gap_reasons": [
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
-    "composite": 49
+    "composite": 50
   },
   {
     "company": "Merck & Co., Inc.",
@@ -14165,25 +13956,6 @@
       "environmental": 46,
       "social": 50.6,
       "governance": 50.0
-    },
-    "gap": 0.2,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "Robinhood Markets, Inc.",
-    "ticker": "HOOD",
-    "industry": "finance",
-    "hi_composite": 49,
-    "esg_composite": 48.8,
-    "esg_components": {
-      "environmental": 50,
-      "social": 47.6,
-      "governance": 48.5
     },
     "gap": 0.2,
     "arbitrage_type": "double_risk",
@@ -14211,6 +13983,44 @@
       "Low on both HI and ESG \u2014 significant risk across all dimensions"
     ],
     "composite": 47
+  },
+  {
+    "company": "HF Sinclair Corp",
+    "ticker": "DINO",
+    "industry": "energy",
+    "hi_composite": 47,
+    "esg_composite": 47.2,
+    "esg_components": {
+      "environmental": 42,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": -0.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 47
+  },
+  {
+    "company": "CF Industries Holdings, Inc.",
+    "ticker": "CF",
+    "industry": "chemicals",
+    "hi_composite": 46,
+    "esg_composite": 45.8,
+    "esg_components": {
+      "environmental": 38,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.2,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 46
   },
   {
     "company": "Everlane",
@@ -14384,6 +14194,25 @@
     "composite": 49
   },
   {
+    "company": "STEEL DYNAMICS INC",
+    "ticker": "STLD",
+    "industry": "materials",
+    "hi_composite": 49,
+    "esg_composite": 49.1,
+    "esg_components": {
+      "environmental": 47,
+      "social": 50.6,
+      "governance": 50.0
+    },
+    "gap": -0.1,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
     "company": "SYSCO CORP",
     "ticker": "SYY",
     "industry": "retail",
@@ -14479,6 +14308,25 @@
     "composite": 50
   },
   {
+    "company": "AFLAC INC",
+    "ticker": "AFL",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Allbirds, Inc.",
     "ticker": "BIRD",
     "industry": "tech",
@@ -14545,25 +14393,6 @@
       "environmental": 50,
       "social": 50.6,
       "governance": 49.5
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "ALNYLAM PHARMACEUTICALS, INC.",
-    "ticker": "ALNY",
-    "industry": "healthcare",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
     },
     "gap": 0.0,
     "arbitrage_type": "double_risk",
@@ -14669,9 +14498,9 @@
     "composite": 50
   },
   {
-    "company": "ANTERO RESOURCES Corp",
-    "ticker": "AR",
-    "industry": "energy",
+    "company": "ANNALY CAPITAL MANAGEMENT INC",
+    "ticker": "NLY",
+    "industry": "reit",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -14764,9 +14593,9 @@
     "composite": 50
   },
   {
-    "company": "AppLovin Corp",
-    "ticker": "APP",
-    "industry": "tech",
+    "company": "APTARGROUP, INC.",
+    "ticker": "ATR",
+    "industry": "apparel",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -14840,6 +14669,25 @@
     "composite": 50
   },
   {
+    "company": "AstraZeneca plc",
+    "ticker": "AZN",
+    "industry": "healthcare",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "AT&T Inc.",
     "ticker": "T",
     "industry": "telecom",
@@ -14878,25 +14726,6 @@
     "composite": 50
   },
   {
-    "company": "AUTOZONE INC",
-    "ticker": "AZO",
-    "industry": "auto",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "AVALONBAY COMMUNITIES INC",
     "ticker": "AVB",
     "industry": "reit",
@@ -14919,6 +14748,25 @@
     "company": "Axalta Coating Systems Ltd.",
     "ticker": "AXTA",
     "industry": "chemicals",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "AXCELIS TECHNOLOGIES INC",
+    "ticker": "ACLS",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -14992,6 +14840,44 @@
     "composite": 50
   },
   {
+    "company": "BANK OF MONTREAL /CAN/",
+    "ticker": "BMO",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "BANK OF NOVA SCOTIA",
+    "ticker": "BNS",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Banzai International, Inc.",
     "ticker": "PARA",
     "industry": "tech",
@@ -15011,9 +14897,9 @@
     "composite": 50
   },
   {
-    "company": "Beam Therapeutics Inc.",
-    "ticker": "BEAM",
-    "industry": "healthcare",
+    "company": "Barclays PLC",
+    "ticker": "BCS",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15032,25 +14918,6 @@
   {
     "company": "BECTON DICKINSON & CO",
     "ticker": "BDX",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "BENTLEY SYSTEMS INC",
-    "ticker": "BSY",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -15220,6 +15087,25 @@
     "composite": 50
   },
   {
+    "company": "Blink Charging Co.",
+    "ticker": "BLNK",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Booz Allen Hamilton Holding Corp",
     "ticker": "BAH",
     "industry": "healthcare",
@@ -15247,25 +15133,6 @@
     "esg_components": {
       "environmental": 50,
       "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "BOSTON SCIENTIFIC CORP",
-    "ticker": "BSX",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 49,
-      "social": 51.2,
       "governance": 50.0
     },
     "gap": 0.0,
@@ -15429,6 +15296,25 @@
     "composite": 50
   },
   {
+    "company": "CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
+    "ticker": "CM",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "CANADIAN NATIONAL RAILWAY CO",
     "ticker": "CNI",
     "industry": "transportation",
@@ -15467,47 +15353,28 @@
     "composite": 50
   },
   {
+    "company": "CAPITAL ONE FINANCIAL CORP",
+    "ticker": "COF",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 48.8,
+      "governance": 51.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Capri Holdings Ltd",
     "ticker": "CPRI",
     "industry": "apparel",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "CareTrust REIT, Inc.",
-    "ticker": "CTRE",
-    "industry": "reit",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Carlyle Group Inc.",
-    "ticker": "CG",
-    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15543,9 +15410,9 @@
     "composite": 50
   },
   {
-    "company": "Celsius Holdings, Inc.",
-    "ticker": "CELH",
-    "industry": "food",
+    "company": "ChargePoint Holdings, Inc.",
+    "ticker": "CHPT",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15562,9 +15429,9 @@
     "composite": 50
   },
   {
-    "company": "ChargePoint Holdings, Inc.",
-    "ticker": "CHPT",
-    "industry": "tech",
+    "company": "Chord Energy Corp",
+    "ticker": "CHRD",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15600,9 +15467,9 @@
     "composite": 50
   },
   {
-    "company": "Churchill Downs Inc",
-    "ticker": "CHDN",
-    "industry": "hospitality",
+    "company": "Clean Energy Fuels Corp.",
+    "ticker": "CLNE",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15619,9 +15486,9 @@
     "composite": 50
   },
   {
-    "company": "Clean Energy Fuels Corp.",
-    "ticker": "CLNE",
-    "industry": "energy",
+    "company": "CLEANSPARK, INC.",
+    "ticker": "CLSK",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15659,6 +15526,25 @@
   {
     "company": "Cloudflare, Inc.",
     "ticker": "NET",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "CNH Industrial N.V.",
+    "ticker": "CNH",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -15771,9 +15657,9 @@
     "composite": 50
   },
   {
-    "company": "COLUMBIA BANKING SYSTEM, INC.",
-    "ticker": "COLB",
-    "industry": "finance",
+    "company": "COLUMBIA SPORTSWEAR CO",
+    "ticker": "COLM",
+    "industry": "apparel",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -15811,6 +15697,25 @@
   {
     "company": "CONSOLIDATED EDISON INC",
     "ticker": "ED",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Constellation Energy Corp",
+    "ticker": "CEG",
     "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -15869,6 +15774,25 @@
     "company": "Coursera, Inc.",
     "ticker": "COUR",
     "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Crane Co",
+    "ticker": "CR",
+    "industry": "manufacturing",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -16018,14 +15942,33 @@
     "composite": 50
   },
   {
-    "company": "DECKERS OUTDOOR CORP",
-    "ticker": "DECK",
-    "industry": "apparel",
+    "company": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+    "ticker": "DB",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
       "environmental": 50,
       "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "DEVON ENERGY CORP/DE",
+    "ticker": "DVN",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 49,
+      "social": 51.2,
       "governance": 50.0
     },
     "gap": 0.0,
@@ -16151,14 +16094,14 @@
     "composite": 50
   },
   {
-    "company": "Doximity, Inc.",
-    "ticker": "DOCS",
-    "industry": "tech",
+    "company": "DOMINION ENERGY, INC",
+    "ticker": "D",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
+      "environmental": 49,
+      "social": 51.2,
       "governance": 50.0
     },
     "gap": 0.0,
@@ -16230,25 +16173,6 @@
     "company": "Dynatrace, Inc.",
     "ticker": "DT",
     "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "e.l.f. Beauty, Inc.",
-    "ticker": "ELF",
-    "industry": "healthcare",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -16360,8 +16284,84 @@
     "composite": 50
   },
   {
+    "company": "Enphase Energy, Inc.",
+    "ticker": "ENPH",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "EOG RESOURCES INC",
+    "ticker": "EOG",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 49,
+      "social": 51.2,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "EQUINOR ASA",
     "ticker": "EQNR",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Equitable Holdings, Inc.",
+    "ticker": "EQH",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Essential Utilities, Inc.",
+    "ticker": "WTRG",
     "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -16439,25 +16439,6 @@
     "company": "Everpure, Inc.",
     "ticker": "P",
     "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "EVgo Inc.",
-    "ticker": "EVGO",
-    "industry": "transportation",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -16759,25 +16740,6 @@
     "composite": 50
   },
   {
-    "company": "GATX CORP",
-    "ticker": "GATX",
-    "industry": "transportation",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "GE HealthCare Technologies Inc.",
     "ticker": "GEHC",
     "industry": "tech",
@@ -16835,8 +16797,8 @@
     "composite": 50
   },
   {
-    "company": "GLOBAL PAYMENTS INC",
-    "ticker": "GPN",
+    "company": "Gitlab Inc.",
+    "ticker": "GTLB",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -16854,9 +16816,9 @@
     "composite": 50
   },
   {
-    "company": "Gold.com, Inc.",
-    "ticker": "GOLD",
-    "industry": "retail",
+    "company": "GLOBAL PAYMENTS INC",
+    "ticker": "GPN",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17006,6 +16968,25 @@
     "composite": 50
   },
   {
+    "company": "HARLEY-DAVIDSON, INC.",
+    "ticker": "HOG",
+    "industry": "manufacturing",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "HEALTHEQUITY, INC.",
     "ticker": "HQY",
     "industry": "tech",
@@ -17028,25 +17009,6 @@
     "company": "HEICO CORP",
     "ticker": "HEI",
     "industry": "manufacturing",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Hewlett Packard Enterprise Co",
-    "ticker": "HPE",
-    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17120,6 +17082,25 @@
     "composite": 50
   },
   {
+    "company": "HSBC Holdings plc",
+    "ticker": "HSBC",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "HUBSPOT INC",
     "ticker": "HUBS",
     "industry": "tech",
@@ -17158,8 +17139,8 @@
     "composite": 50
   },
   {
-    "company": "HUNTINGTON BANCSHARES INC /MD/",
-    "ticker": "HBAN",
+    "company": "Hut 8 Corp.",
+    "ticker": "HUT",
     "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -17177,9 +17158,28 @@
     "composite": 50
   },
   {
-    "company": "Hut 8 Corp.",
-    "ticker": "HUT",
-    "industry": "finance",
+    "company": "Hyatt Hotels Corp",
+    "ticker": "H",
+    "industry": "hospitality",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "IES Holdings, Inc.",
+    "ticker": "IESC",
+    "industry": "construction",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17253,9 +17253,47 @@
     "composite": 50
   },
   {
+    "company": "ING GROEP NV",
+    "ticker": "ING",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Ingersoll Rand Inc.",
     "ticker": "IR",
     "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "INSMED Inc",
+    "ticker": "INSM",
+    "industry": "healthcare",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17367,25 +17405,6 @@
     "composite": 50
   },
   {
-    "company": "IPG PHOTONICS CORP",
-    "ticker": "IPGP",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Itau Unibanco Holding S.A.",
     "ticker": "ITUB",
     "industry": "finance",
@@ -17443,25 +17462,6 @@
     "composite": 50
   },
   {
-    "company": "Jefferies Financial Group Inc.",
-    "ticker": "JEF",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Johnson Controls International plc",
     "ticker": "JCI",
     "industry": "tech",
@@ -17484,6 +17484,25 @@
     "company": "KIRBY CORP",
     "ticker": "KEX",
     "industry": "transportation",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Knife River Corp",
+    "ticker": "KNF",
+    "industry": "mining",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17538,25 +17557,6 @@
     "composite": 50
   },
   {
-    "company": "Krystal Biotech, Inc.",
-    "ticker": "KRYS",
-    "industry": "healthcare",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "LAMAR ADVERTISING CO/NEW",
     "ticker": "LAMR",
     "industry": "reit",
@@ -17576,8 +17576,8 @@
     "composite": 50
   },
   {
-    "company": "Leidos Holdings, Inc.",
-    "ticker": "LDOS",
+    "company": "LATTICE SEMICONDUCTOR CORP",
+    "ticker": "LSCC",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -17595,9 +17595,9 @@
     "composite": 50
   },
   {
-    "company": "Lemonade, Inc.",
-    "ticker": "LMND",
-    "industry": "finance",
+    "company": "Leidos Holdings, Inc.",
+    "ticker": "LDOS",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17709,6 +17709,25 @@
     "composite": 50
   },
   {
+    "company": "LINCOLN ELECTRIC HOLDINGS INC",
+    "ticker": "LECO",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "LivaNova PLC",
     "ticker": "LIVN",
     "industry": "tech",
@@ -17747,9 +17766,9 @@
     "composite": 50
   },
   {
-    "company": "LOWES COMPANIES INC",
-    "ticker": "LOW",
-    "industry": "retail",
+    "company": "Lloyds Banking Group plc",
+    "ticker": "LYG",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17766,9 +17785,28 @@
     "composite": 50
   },
   {
-    "company": "Lucid Group, Inc.",
-    "ticker": "LCID",
-    "industry": "manufacturing",
+    "company": "LOEWS CORP",
+    "ticker": "L",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 49,
+      "social": 47.0,
+      "governance": 53.5
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "LOWES COMPANIES INC",
+    "ticker": "LOW",
+    "industry": "retail",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -17880,6 +17918,25 @@
     "composite": 50
   },
   {
+    "company": "Matador Resources Co",
+    "ticker": "MTDR",
+    "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "Medpace Holdings, Inc.",
     "ticker": "MEDP",
     "industry": "healthcare",
@@ -17918,25 +17975,6 @@
     "composite": 50
   },
   {
-    "company": "MERCADOLIBRE INC",
-    "ticker": "MELI",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "MID AMERICA APARTMENT COMMUNITIES INC.",
     "ticker": "MAA",
     "industry": "reit",
@@ -17959,25 +17997,6 @@
     "company": "MIDDLEBY Corp",
     "ticker": "MIDD",
     "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "MIZUHO FINANCIAL GROUP INC",
-    "ticker": "MFG",
-    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -18051,8 +18070,46 @@
     "composite": 50
   },
   {
+    "company": "Mondelez International, Inc.",
+    "ticker": "MDLZ",
+    "industry": "food",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "MongoDB, Inc.",
     "ticker": "MDB",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "MONOLITHIC POWER SYSTEMS INC",
+    "ticker": "MPWR",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -18108,25 +18165,6 @@
     "composite": 50
   },
   {
-    "company": "MSC INDUSTRIAL DIRECT CO INC",
-    "ticker": "MSM",
-    "industry": "retail",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "MSCI Inc.",
     "ticker": "MSCI",
     "industry": "tech",
@@ -18168,6 +18206,25 @@
     "company": "NATIONAL FUEL GAS CO",
     "ticker": "NFG",
     "industry": "energy",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "NatWest Group plc",
+    "ticker": "NWG",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -18450,25 +18507,6 @@
     "composite": 50
   },
   {
-    "company": "OLD NATIONAL BANCORP /IN/",
-    "ticker": "ONB",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "OLD REPUBLIC INTERNATIONAL CORP",
     "ticker": "ORI",
     "industry": "finance",
@@ -18526,28 +18564,9 @@
     "composite": 50
   },
   {
-    "company": "ONEOK INC /NEW/",
-    "ticker": "OKE",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Option Care Health, Inc.",
-    "ticker": "OPCH",
-    "industry": "healthcare",
+    "company": "ONTO INNOVATION INC.",
+    "ticker": "ONTO",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -18602,85 +18621,9 @@
     "composite": 50
   },
   {
-    "company": "ORIX CORP",
-    "ticker": "IX",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "ORMAT TECHNOLOGIES, INC.",
-    "ticker": "ORA",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "OSHKOSH CORP",
-    "ticker": "OSK",
-    "industry": "manufacturing",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Ovintiv Inc.",
     "ticker": "OVV",
     "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Palantir",
-    "ticker": "PLTR",
-    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -18792,9 +18735,9 @@
     "composite": 50
   },
   {
-    "company": "Permian Resources Corp",
-    "ticker": "PR",
-    "industry": "energy",
+    "company": "Performance Food Group Co",
+    "ticker": "PFGC",
+    "industry": "retail",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -18833,25 +18776,6 @@
     "company": "Philip Morris International Inc.",
     "ticker": "PM",
     "industry": "food",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "PINTEREST, INC.",
-    "ticker": "PINS",
-    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -18982,6 +18906,25 @@
     "composite": 50
   },
   {
+    "company": "PROCORE TECHNOLOGIES, INC.",
+    "ticker": "PCOR",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "PROGRESSIVE CORP/OH/",
     "ticker": "PGR",
     "industry": "finance",
@@ -19042,25 +18985,6 @@
     "company": "PVH CORP. /DE/",
     "ticker": "PVH",
     "industry": "apparel",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "QUALYS, INC.",
-    "ticker": "QLYS",
-    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19153,9 +19077,47 @@
     "composite": 50
   },
   {
+    "company": "Rapid7, Inc.",
+    "ticker": "RPD",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "RAYMOND JAMES FINANCIAL INC",
     "ticker": "RJF",
     "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "RAYONIER INC",
+    "ticker": "RYN",
+    "industry": "reit",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19286,9 +19248,47 @@
     "composite": 50
   },
   {
-    "company": "RLI CORP",
-    "ticker": "RLI",
+    "company": "RHYTHM PHARMACEUTICALS, INC.",
+    "ticker": "RYTM",
+    "industry": "healthcare",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Riot Platforms, Inc.",
+    "ticker": "RIOT",
     "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Rivian Automotive, Inc. / DE",
+    "ticker": "RIVN",
+    "industry": "manufacturing",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19324,28 +19324,9 @@
     "composite": 50
   },
   {
-    "company": "Roblox Corp",
-    "ticker": "RBLX",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Rocket Lab Corp",
-    "ticker": "RKLB",
-    "industry": "manufacturing",
+    "company": "Roivant Sciences Ltd.",
+    "ticker": "ROIV",
+    "industry": "healthcare",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19381,9 +19362,28 @@
     "composite": 50
   },
   {
-    "company": "ROYAL GOLD INC",
-    "ticker": "RGLD",
-    "industry": "reit",
+    "company": "ROPER TECHNOLOGIES INC",
+    "ticker": "ROP",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Royal Bank of Canada",
+    "ticker": "RY",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19476,9 +19476,47 @@
     "composite": 50
   },
   {
-    "company": "Sandisk Corp",
-    "ticker": "SNDK",
+    "company": "Samsara Inc.",
+    "ticker": "IOT",
     "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "SANMINA CORP",
+    "ticker": "SANM",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Sanofi",
+    "ticker": "SNY",
+    "industry": "healthcare",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19552,25 +19590,6 @@
     "composite": 50
   },
   {
-    "company": "Sea Ltd",
-    "ticker": "SE",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "SEMPRA",
     "ticker": "SRE",
     "industry": "energy",
@@ -19592,6 +19611,25 @@
   {
     "company": "SEMTECH CORP",
     "ticker": "SMTC",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "SentinelOne, Inc.",
+    "ticker": "S",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -19650,25 +19688,6 @@
     "company": "Shell plc",
     "ticker": "SHEL",
     "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Shift4 Payments, Inc.",
-    "ticker": "FOUR",
-    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19761,25 +19780,6 @@
     "composite": 50
   },
   {
-    "company": "SITIME Corp",
-    "ticker": "SITM",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Snap-on Inc",
     "ticker": "SNA",
     "industry": "manufacturing",
@@ -19802,6 +19802,44 @@
     "company": "Snowflake Inc.",
     "ticker": "SNOW",
     "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "SOLAREDGE TECHNOLOGIES, INC.",
+    "ticker": "SEDG",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "Solo Brands, Inc.",
+    "ticker": "SBDS",
+    "industry": "manufacturing",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -19932,28 +19970,9 @@
     "composite": 50
   },
   {
-    "company": "SPIRE INC",
-    "ticker": "SR",
-    "industry": "energy",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "StandardAero, Inc.",
-    "ticker": "SARO",
-    "industry": "manufacturing",
+    "company": "SpaceX",
+    "ticker": "SPCX",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -20065,6 +20084,25 @@
     "composite": 50
   },
   {
+    "company": "SUMITOMO MITSUI FINANCIAL GROUP, INC.",
+    "ticker": "SMFG",
+    "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "SUN LIFE FINANCIAL INC",
     "ticker": "SLF",
     "industry": "finance",
@@ -20144,6 +20182,25 @@
     "company": "TAPESTRY, INC.",
     "ticker": "TPR",
     "industry": "apparel",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "TC ENERGY CORP",
+    "ticker": "TRP",
+    "industry": "energy",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -20312,46 +20369,8 @@
     "composite": 50
   },
   {
-    "company": "TG THERAPEUTICS, INC.",
-    "ticker": "TGTX",
-    "industry": "healthcare",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "THERMO FISHER SCIENTIFIC INC.",
     "ticker": "TMO",
-    "industry": "tech",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Toast, Inc.",
-    "ticker": "TOST",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -20407,28 +20426,9 @@
     "composite": 50
   },
   {
-    "company": "Toyota Motor Corporation",
-    "ticker": "TM",
-    "industry": "manufacturing",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "Trade Desk, Inc.",
-    "ticker": "TTD",
-    "industry": "tech",
+    "company": "Toronto-Dominion Bank",
+    "ticker": "TD",
+    "industry": "finance",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -20505,25 +20505,6 @@
     "company": "TRAVELERS COMPANIES, INC.",
     "ticker": "TRV",
     "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
-    "company": "TREX CO INC",
-    "ticker": "TREX",
-    "industry": "materials",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -20711,25 +20692,6 @@
     "composite": 50
   },
   {
-    "company": "UNITED BANKSHARES INC/WV",
-    "ticker": "UBSI",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "UNITED MICROELECTRONICS CORP",
     "ticker": "UMC",
     "industry": "tech",
@@ -20863,25 +20825,6 @@
     "composite": 50
   },
   {
-    "company": "VALLEY NATIONAL BANCORP",
-    "ticker": "VLY",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Vaxcyte, Inc.",
     "ticker": "PCVX",
     "industry": "healthcare",
@@ -20922,6 +20865,25 @@
   {
     "company": "Verisk Analytics, Inc.",
     "ticker": "VRSK",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "VIAVI SOLUTIONS INC.",
+    "ticker": "VIAV",
     "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
@@ -20996,25 +20958,6 @@
     "composite": 50
   },
   {
-    "company": "VORNADO REALTY TRUST",
-    "ticker": "VNO",
-    "industry": "reit",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Voya Financial, Inc.",
     "ticker": "VOYA",
     "industry": "finance",
@@ -21072,6 +21015,25 @@
     "composite": 50
   },
   {
+    "company": "Warner Music Group Corp.",
+    "ticker": "WMG",
+    "industry": "hospitality",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "WATSCO INC",
     "ticker": "WSO",
     "industry": "retail",
@@ -21110,9 +21072,47 @@
     "composite": 50
   },
   {
+    "company": "WEST PHARMACEUTICAL SERVICES INC",
+    "ticker": "WST",
+    "industry": "tech",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
     "company": "WESTERN ALLIANCE BANCORPORATION",
     "ticker": "WAL",
     "industry": "finance",
+    "hi_composite": 50,
+    "esg_composite": 50.0,
+    "esg_components": {
+      "environmental": 50,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 50
+  },
+  {
+    "company": "WESTERN DIGITAL CORP",
+    "ticker": "WDC",
+    "industry": "tech",
     "hi_composite": 50,
     "esg_composite": 50.0,
     "esg_components": {
@@ -21300,25 +21300,6 @@
     "composite": 50
   },
   {
-    "company": "ZIONS BANCORPORATION, NATIONAL ASSOCIATION /UT/",
-    "ticker": "ZION",
-    "industry": "finance",
-    "hi_composite": 50,
-    "esg_composite": 50.0,
-    "esg_components": {
-      "environmental": 50,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 50
-  },
-  {
     "company": "Zoom Communications, Inc.",
     "ticker": "ZM",
     "industry": "tech",
@@ -21376,15 +21357,34 @@
     "composite": 50
   },
   {
-    "company": "Archer-Daniels-Midland Co",
-    "ticker": "ADM",
-    "industry": "food",
+    "company": "AGCO CORP /DE",
+    "ticker": "AGCO",
+    "industry": "tech",
     "hi_composite": 49,
     "esg_composite": 49.0,
     "esg_components": {
-      "environmental": 44,
-      "social": 51.2,
-      "governance": 52.0
+      "environmental": 47,
+      "social": 50.0,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "AMERICAN ELECTRIC POWER CO INC",
+    "ticker": "AEP",
+    "industry": "energy",
+    "hi_composite": 49,
+    "esg_composite": 49.0,
+    "esg_components": {
+      "environmental": 47,
+      "social": 50.0,
+      "governance": 50.0
     },
     "gap": 0.0,
     "arbitrage_type": "double_risk",
@@ -21452,8 +21452,27 @@
     "composite": 49
   },
   {
-    "company": "Matador Resources Co",
-    "ticker": "MTDR",
+    "company": "NUCOR CORP",
+    "ticker": "NUE",
+    "industry": "materials",
+    "hi_composite": 49,
+    "esg_composite": 49.0,
+    "esg_components": {
+      "environmental": 46,
+      "social": 51.2,
+      "governance": 50.0
+    },
+    "gap": 0.0,
+    "arbitrage_type": "double_risk",
+    "arbitrage_label": "Double Risk",
+    "gap_reasons": [
+      "Low on both HI and ESG \u2014 significant risk across all dimensions"
+    ],
+    "composite": 49
+  },
+  {
+    "company": "OGE ENERGY CORP.",
+    "ticker": "OGE",
     "industry": "energy",
     "hi_composite": 49,
     "esg_composite": 49.0,
@@ -21471,28 +21490,9 @@
     "composite": 49
   },
   {
-    "company": "MOLSON COORS BEVERAGE CO",
-    "ticker": "TAP",
-    "industry": "food",
-    "hi_composite": 49,
-    "esg_composite": 49.0,
-    "esg_components": {
-      "environmental": 47,
-      "social": 50.0,
-      "governance": 50.0
-    },
-    "gap": 0.0,
-    "arbitrage_type": "double_risk",
-    "arbitrage_label": "Double Risk",
-    "gap_reasons": [
-      "Low on both HI and ESG \u2014 significant risk across all dimensions"
-    ],
-    "composite": 49
-  },
-  {
-    "company": "XCEL ENERGY INC",
-    "ticker": "XEL",
-    "industry": "energy",
+    "company": "THOR INDUSTRIES INC",
+    "ticker": "THO",
+    "industry": "manufacturing",
     "hi_composite": 49,
     "esg_composite": 49.0,
     "esg_components": {
