@@ -288,12 +288,17 @@ SEC_HEADERS = {"User-Agent": "HI Score Bot hi@thehibalance.org", "Accept": "appl
 # When True, fetch_finnhub short-circuits to (None, None) without network calls.
 _FINNHUB_EXHAUSTED = False
 
-# ── SEC revenue v2 BEGIN (2026-12-15) ─────────────────────────────────────────────────
-# companyfacts `fy` is the fiscal year of the FILING: a 10-K carries three years under one fy, and the old pick
-# (newest fy, first entry) returned the OLDEST of them. This takes the latest fiscal-year period instead.
+# ── SEC revenue v3 BEGIN (2026-12-16) ─────────────────────────────────────────────────
+# v2 (2026-12-15): companyfacts `fy` is the FILING's fiscal year, so the old pick returned the oldest year of the latest
+# 10-K; v2 takes the latest fiscal-year period. v3 keeps v2 as tier 1 and adds tiers used only when tier 1 has nothing
+# current: the filing's own currency, IFRS (not for financial companies), utility and REIT lease revenue concepts.
 _SEC_REV_CONCEPTS = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
                      "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
                      "RevenuesNetOfInterestExpense"]
+_SEC_REV_SECONDARY = ["RegulatedAndUnregulatedOperatingRevenue", "RegulatedOperatingRevenue",
+                      "RegulatedOperatingRevenueGas", "RegulatedOperatingRevenueElectric", "OperatingLeaseLeaseIncome"]
+_IFRS_REV_CONCEPTS = ["Revenue", "RevenueFromContractsWithCustomers", "RevenueFromSaleOfGoods",
+                      "RevenueFromRenderingOfServices"]
 _SEC_ANNUAL_FORMS = ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A")
 
 
@@ -313,31 +318,69 @@ def _sec_annual(rows):
     return {e: float(r["val"]) for e, r in best.items()}
 
 
-def sec_annual_revenue(us_gaap, sic=""):
-    """(revenue, period end, concept) from companyfacts us-gaap; (None, end, concept) if the latest period is stale."""
+def _sec_current(e):
     from datetime import date as _date
-    usd = lambda c: ((us_gaap.get(c) or {}).get("units") or {}).get("USD", [])
-    per = {c: _sec_annual(usd(c)) for c in _SEC_REV_CONCEPTS}
-    v = e = c = None
-    if str(sic or "")[:3] in ("602", "603"):
-        nii, nonii = _sec_annual(usd("InterestIncomeExpenseNet")), _sec_annual(usd("NoninterestIncome"))
-        ends = set(per["RevenuesNetOfInterestExpense"]) | (set(nii) & set(nonii))
-        if ends:
-            e = max(ends)
-            if e in per["RevenuesNetOfInterestExpense"]:
-                v, c = per["RevenuesNetOfInterestExpense"][e], "RevenuesNetOfInterestExpense"
-            else:
-                v, c = nii[e] + nonii[e], "NII+NoninterestIncome"
-    if v is None:
-        ends = {x for k in per for x in per[k]}
-        if not ends:
-            return None, None, None
-        e = max(ends)
-        c, v = max(((k, per[k][e]) for k in per if e in per[k]), key=lambda x: x[1])
-    if (_date.today() - _date.fromisoformat(e)).days > 730:
-        return None, e, c
-    return v, e, c
-# ── SEC revenue v2 END ────────────────────────────────────────────────────────────────
+    return bool(e) and (_date.today() - _date.fromisoformat(e)).days <= 730
+
+
+def _sec_tier(ns, concepts, mode, bank=False):
+    """(end, value, concept, currency) from one namespace: per currency unit the latest fiscal-year end, then the
+    largest concept at that end (mode "largest") or the first in the list (mode "first"); banks net interest income
+    + noninterest income. A current USD pick wins; otherwise the latest end in any currency."""
+    units = set()
+    for c in concepts + (["InterestIncomeExpenseNet", "NoninterestIncome"] if bank else []):
+        units |= set(((ns.get(c) or {}).get("units") or {}).keys())
+    picks = []
+    for u in sorted(units):
+        if not (len(u) == 3 and u.isalpha() and u.isupper()):
+            continue
+        col = lambda c: _sec_annual(((ns.get(c) or {}).get("units") or {}).get(u))
+        per = {c: col(c) for c in concepts}
+        p = None
+        if bank:
+            nii, nonii, rnie = col("InterestIncomeExpenseNet"), col("NoninterestIncome"), per.get("RevenuesNetOfInterestExpense", {})
+            ends = set(rnie) | (set(nii) & set(nonii))
+            if ends:
+                e = max(ends)
+                p = (e, rnie[e], "RevenuesNetOfInterestExpense", u) if e in rnie else (e, nii[e] + nonii[e], "NII+NoninterestIncome", u)
+        if p is None:
+            ends = {e for c in per for e in per[c]}
+            if ends:
+                e = max(ends)
+                at = [(c, per[c][e]) for c in concepts if e in per[c]]
+                c, v = at[0] if mode == "first" else max(at, key=lambda x: x[1])
+                p = (e, v, c, u)
+        if p:
+            picks.append(p)
+    if not picks:
+        return None
+    usd = [p for p in picks if p[3] == "USD" and _sec_current(p[0])]
+    return usd[0] if usd else max(picks, key=lambda p: p[0])
+
+
+def sec_revenue_v3(facts, sic=""):
+    """(revenue in USD, period end, concept, currency, USD per unit) from companyfacts["facts"]; revenue None when
+    no tier has a fiscal year ending in the last 24 months, or its currency has no rate."""
+    g, ifrs = facts.get("us-gaap") or {}, facts.get("ifrs-full") or {}
+    s = str(sic or "")
+    tiers = [("us-gaap", _sec_tier(g, _SEC_REV_CONCEPTS, "largest", bank=s[:3] in ("602", "603")))]
+    if s[:2] not in ("60", "61", "62", "63", "64"):
+        tiers.append(("ifrs-full", _sec_tier(ifrs, _IFRS_REV_CONCEPTS, "first")))
+    tiers.append(("us-gaap", _sec_tier(g, _SEC_REV_SECONDARY, "largest")))
+    last = None
+    for ns, p in tiers:
+        if not p:
+            continue
+        e, v, c, u = p
+        last = last or (e, c, u)
+        if not _sec_current(e):
+            continue
+        fx = 1.0 if u == "USD" else _usd_per_unit(u)
+        if not fx:
+            continue
+        return v * fx, e, (c if ns == "us-gaap" else f"ifrs-full:{c}"), u, fx
+    return (None, last[0], last[1], last[2], None) if last else (None, None, None, None, None)
+# ── SEC revenue v3 END ────────────────────────────────────────────────────────────────
 
 
 def fetch_sec(company_name, ticker):
@@ -373,11 +416,13 @@ def fetch_sec(company_name, ticker):
                 # SEC revenue v2 2026-12-15: the latest fiscal-year period, not the oldest year of the latest 10-K.
                 # The submissions file is fetched here for the SIC (banks) and reused for the filing count below.
                 _subm = safe_get(f"https://data.sec.gov/submissions/CIK{cik}.json", headers=SEC_HEADERS)
-                _rv, _rend, _rconcept = sec_annual_revenue(us_gaap, (_subm or {}).get("sic", ""))
+                _rv, _rend, _rconcept, _rccy, _rfx = sec_revenue_v3(facts.get("facts", {}), (_subm or {}).get("sic", ""))  # v3
                 if _rv:
                     result["revenue"] = _rv
                     result["revenue_period_end"] = _rend
                     result["revenue_concept"] = _rconcept
+                    result["revenue_currency"] = _rccy
+                    result["fx_to_usd"] = _rfx
                 
                 # Headcount (NumberOfEmployees)
                 emp_data = us_gaap.get("EntityNumberOfEmployees", us_gaap.get("NumberOfEmployees", {}))
@@ -449,6 +494,8 @@ def fetch_sec(company_name, ticker):
             "revenue_source": "SEC" if result.get("revenue") else None,  # SEC revenue v2
             "revenue_period_end": result.get("revenue_period_end"),
             "revenue_concept": result.get("revenue_concept"),
+            "revenue_currency": result.get("revenue_currency"),
+            "fx_to_usd": result.get("fx_to_usd"),
         },
         "n_signals": {
             "total_recent_filings": result.get("total_recent_filings", 0),
