@@ -288,6 +288,58 @@ SEC_HEADERS = {"User-Agent": "HI Score Bot hi@thehibalance.org", "Accept": "appl
 # When True, fetch_finnhub short-circuits to (None, None) without network calls.
 _FINNHUB_EXHAUSTED = False
 
+# ── SEC revenue v2 BEGIN (2026-12-15) ─────────────────────────────────────────────────
+# companyfacts `fy` is the fiscal year of the FILING: a 10-K carries three years under one fy, and the old pick
+# (newest fy, first entry) returned the OLDEST of them. This takes the latest fiscal-year period instead.
+_SEC_REV_CONCEPTS = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                     "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
+                     "RevenuesNetOfInterestExpense"]
+_SEC_ANNUAL_FORMS = ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A")
+
+
+def _sec_annual(rows):
+    """{period end: value} for fiscal-year periods (330-400 days), the latest-filed value per end."""
+    from datetime import datetime as _dt
+    best = {}
+    for r in rows or []:
+        try:
+            d = (_dt.fromisoformat(r["end"]) - _dt.fromisoformat(r["start"])).days
+        except (KeyError, ValueError, TypeError):
+            continue
+        if r.get("form") in _SEC_ANNUAL_FORMS and 330 <= d <= 400 and r.get("val") is not None:
+            e = r["end"]
+            if e not in best or (r.get("filed") or "") > (best[e].get("filed") or ""):
+                best[e] = r
+    return {e: float(r["val"]) for e, r in best.items()}
+
+
+def sec_annual_revenue(us_gaap, sic=""):
+    """(revenue, period end, concept) from companyfacts us-gaap; (None, end, concept) if the latest period is stale."""
+    from datetime import date as _date
+    usd = lambda c: ((us_gaap.get(c) or {}).get("units") or {}).get("USD", [])
+    per = {c: _sec_annual(usd(c)) for c in _SEC_REV_CONCEPTS}
+    v = e = c = None
+    if str(sic or "")[:3] in ("602", "603"):
+        nii, nonii = _sec_annual(usd("InterestIncomeExpenseNet")), _sec_annual(usd("NoninterestIncome"))
+        ends = set(per["RevenuesNetOfInterestExpense"]) | (set(nii) & set(nonii))
+        if ends:
+            e = max(ends)
+            if e in per["RevenuesNetOfInterestExpense"]:
+                v, c = per["RevenuesNetOfInterestExpense"][e], "RevenuesNetOfInterestExpense"
+            else:
+                v, c = nii[e] + nonii[e], "NII+NoninterestIncome"
+    if v is None:
+        ends = {x for k in per for x in per[k]}
+        if not ends:
+            return None, None, None
+        e = max(ends)
+        c, v = max(((k, per[k][e]) for k in per if e in per[k]), key=lambda x: x[1])
+    if (_date.today() - _date.fromisoformat(e)).days > 730:
+        return None, e, c
+    return v, e, c
+# ── SEC revenue v2 END ────────────────────────────────────────────────────────────────
+
+
 def fetch_sec(company_name, ticker):
     """Fetch SEC EDGAR data: 10-K headcount, revenue, R&D, filings."""
     if not ticker:
@@ -318,12 +370,14 @@ def fetch_sec(company_name, ticker):
                 us_gaap = facts.get("facts", {}).get("us-gaap", {})
                 
                 # Revenue
-                rev_data = us_gaap.get("Revenues", us_gaap.get("RevenueFromContractWithCustomerExcludingAssessedTax", {}))
-                rev_units = rev_data.get("units", {}).get("USD", [])
-                annual_revs = [r for r in rev_units if r.get("form") == "10-K" and r.get("fy", 0) >= 2022]
-                if annual_revs:
-                    latest_rev = sorted(annual_revs, key=lambda x: x.get("fy", 0), reverse=True)[0]
-                    result["revenue"] = latest_rev.get("val", 0)
+                # SEC revenue v2 2026-12-15: the latest fiscal-year period, not the oldest year of the latest 10-K.
+                # The submissions file is fetched here for the SIC (banks) and reused for the filing count below.
+                _subm = safe_get(f"https://data.sec.gov/submissions/CIK{cik}.json", headers=SEC_HEADERS)
+                _rv, _rend, _rconcept = sec_annual_revenue(us_gaap, (_subm or {}).get("sic", ""))
+                if _rv:
+                    result["revenue"] = _rv
+                    result["revenue_period_end"] = _rend
+                    result["revenue_concept"] = _rconcept
                 
                 # Headcount (NumberOfEmployees)
                 emp_data = us_gaap.get("EntityNumberOfEmployees", us_gaap.get("NumberOfEmployees", {}))
@@ -361,7 +415,7 @@ def fetch_sec(company_name, ticker):
                         result["displacement_signal"] = round((rd / rev * 100) - (hc / (rev / 200000)) * 5, 1)
                 
                 # Filing count
-                filings = safe_get(f"https://data.sec.gov/submissions/CIK{cik}.json", headers=SEC_HEADERS)
+                filings = _subm if _subm is not None else safe_get(f"https://data.sec.gov/submissions/CIK{cik}.json", headers=SEC_HEADERS)
                 if filings:
                     recent = filings.get("filings", {}).get("recent", {})
                     forms = recent.get("form", [])
@@ -392,6 +446,9 @@ def fetch_sec(company_name, ticker):
             "litigation": {"value": 0},
             "rd_expense": result.get("rd_expense", 0),
             "revenue": result.get("revenue", 0),  # Stored so downstream merge can compute RPE
+            "revenue_source": "SEC" if result.get("revenue") else None,  # SEC revenue v2
+            "revenue_period_end": result.get("revenue_period_end"),
+            "revenue_concept": result.get("revenue_concept"),
         },
         "n_signals": {
             "total_recent_filings": result.get("total_recent_filings", 0),
@@ -848,6 +905,7 @@ def collect_one(company, keys, core, subsignals, extended, data_dir, incremental
                         need_hc = False
                     if need_rev and yf_data.get("revenue"):
                         m_sigs["revenue"] = yf_data["revenue"]
+                        m_sigs["revenue_source"] = "Yahoo fallback"  # SEC revenue v2: not a confirmation
                         current_rev = yf_data["revenue"]
                         need_rev = False
             

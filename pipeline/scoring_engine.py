@@ -325,11 +325,35 @@ def _load_yahoo_rpe(path="data/yahoo/all_companies.json"):
     return _YAHOO_RPE
 
 
+_SEC_REVENUE_SOURCE = None
+
+
+def _load_sec_revenue_source(path="data/sec/all_companies.json"):
+    """ticker -> m_signals.revenue_source ("SEC" / "Yahoo fallback" / None), read once. H.1 input check v5."""
+    global _SEC_REVENUE_SOURCE
+    if _SEC_REVENUE_SOURCE is None:
+        _SEC_REVENUE_SOURCE = {}
+        try:
+            raw = json.load(open(path))
+        except (OSError, ValueError):
+            raw = []
+        rows = raw.get("companies", []) if isinstance(raw, dict) else raw
+        for r in rows if isinstance(rows, list) else []:
+            if isinstance(r, dict) and r.get("ticker"):
+                _SEC_REVENUE_SOURCE[str(r["ticker"]).upper()] = (r.get("m_signals") or {}).get("revenue_source")
+    return _SEC_REVENUE_SOURCE
+
+
+
 def _rpe_inputs_ok(ticker, rpe, headcount=None):
     """True when the ratio is a measurement: not pre-revenue, and SEC's headcount is not contradicted by
     Yahoo's by more than 3x (H.1 input check v2 (headcount); revenue is not compared because the two files differ in currency
     and period)."""
     if not rpe or rpe < H1_MIN_RPE:
+        return False
+    # H.1 input check v5 2026-12-15: the revenue must be one SEC filed. A Yahoo-filled revenue compared
+    # with Yahoo is Yahoo agreeing with itself, and an untagged revenue is not a confirmation either.
+    if _load_sec_revenue_source().get(str(ticker or "").upper()) != "SEC":
         return False
     y_hc, y_rpe = _load_yahoo_rpe().get(str(ticker or "").upper(), (None, None))
     # H.1 input check v4 2026-12-14: a missing Yahoo value is not a confirmation. Before, it skipped the comparison
