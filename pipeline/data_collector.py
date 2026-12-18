@@ -299,7 +299,8 @@ _SEC_REV_SECONDARY = ["RegulatedAndUnregulatedOperatingRevenue", "RegulatedOpera
                       "RegulatedOperatingRevenueGas", "RegulatedOperatingRevenueElectric", "OperatingLeaseLeaseIncome"]
 _IFRS_REV_CONCEPTS = ["Revenue", "RevenueFromContractsWithCustomers", "RevenueFromSaleOfGoods",
                       "RevenueFromRenderingOfServices"]
-_SEC_ANNUAL_FORMS = ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A")
+# v3.1 2026-12-16: 6-K too (CNI furnishes its XBRL statements on 6-K); only fiscal-year periods are read.
+_SEC_ANNUAL_FORMS = ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A", "6-K", "6-K/A")
 
 
 def _sec_annual(rows):
@@ -380,6 +381,31 @@ def sec_revenue_v3(facts, sic=""):
             continue
         return v * fx, e, (c if ns == "us-gaap" else f"ifrs-full:{c}"), u, fx
     return (None, last[0], last[1], last[2], None) if last else (None, None, None, None, None)
+_SEC_PREDECESSORS = None
+
+
+def _sec_predecessor_cik(ticker, cik):
+    """Reviewed predecessor CIK for a ticker whose current filer has no annual report yet, from
+    data/reference/sec_predecessor_ciks.csv; only when the current CIK is the one the entry was reviewed for. v3.1."""
+    global _SEC_PREDECESSORS
+    if _SEC_PREDECESSORS is None:
+        import csv as _csv
+        from pathlib import Path as _P
+        _SEC_PREDECESSORS = {}
+        _f = _P(__file__).resolve().parent / "data" / "reference" / "sec_predecessor_ciks.csv"
+        if _f.exists():
+            with open(_f, newline="") as _h:
+                for _r in _csv.DictReader(_h):
+                    try:
+                        _SEC_PREDECESSORS[_r["ticker"].strip().upper()] = (int(_r["current_cik"]), int(_r["predecessor_cik"]))
+                    except (KeyError, ValueError):
+                        continue
+    e = _SEC_PREDECESSORS.get(str(ticker or "").upper())
+    try:
+        return e[1] if e and int(cik) == e[0] else None
+    except (TypeError, ValueError):
+        return None
+
 # ── SEC revenue v3 END ────────────────────────────────────────────────────────────────
 
 
@@ -417,6 +443,14 @@ def fetch_sec(company_name, ticker):
                 # The submissions file is fetched here for the SIC (banks) and reused for the filing count below.
                 _subm = safe_get(f"https://data.sec.gov/submissions/CIK{cik}.json", headers=SEC_HEADERS)
                 _rv, _rend, _rconcept, _rccy, _rfx = sec_revenue_v3(facts.get("facts", {}), (_subm or {}).get("sic", ""))  # v3
+                if not _rv:   # v3.1: a reorganised filer's last annual report can sit under its predecessor's CIK (reviewed list)
+                    _pred = _sec_predecessor_cik(ticker, cik)
+                    if _pred:
+                        _pf = safe_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(_pred):010d}.json", headers=SEC_HEADERS)
+                        if _pf:
+                            _rv, _rend, _rconcept, _rccy, _rfx = sec_revenue_v3(_pf.get("facts", {}), (_subm or {}).get("sic", ""))
+                            if _rv:
+                                _rconcept = f"{_rconcept} (predecessor CIK {int(_pred)})"
                 if _rv:
                     result["revenue"] = _rv
                     result["revenue_period_end"] = _rend
