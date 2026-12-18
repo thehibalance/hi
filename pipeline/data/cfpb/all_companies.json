@@ -576,7 +576,7 @@
     "U.1_volume": 53,
     "M.1": 50,
     "benchmark": {
-      "delta": 1.3,
+      "delta": 1.8,
       "cells": [
         {
           "product": "Credit card",
@@ -621,9 +621,31 @@
               "delta": 35.1
             }
           ]
+        },
+        {
+          "product": "Checking or savings",
+          "n": 498,
+          "relief": 33.3,
+          "delta": 12.8,
+          "by_year": [
+            {
+              "year": 2023,
+              "n": 257,
+              "relief": 31.1,
+              "benchmark": 20,
+              "delta": 11.1
+            },
+            {
+              "year": 2024,
+              "n": 241,
+              "relief": 35.7,
+              "benchmark": 21,
+              "delta": 14.7
+            }
+          ]
         }
       ],
-      "benchmarked_n": 10111,
+      "benchmarked_n": 10609,
       "role_gated": [
         {
           "product": "Credit or consumer reporting",
@@ -641,16 +663,16 @@
         2023,
         2024
       ],
-      "computed": "2026-12-17T12:22:22.525537",
+      "computed": "2026-12-16T20:03:29.003355",
       "source": "CFPB Consumer Response Annual Report, Table 1"
     },
-    "U.1_benchmark": 51,
-    "U.1": 51,
+    "U.1_benchmark": 52,
+    "U.1": 52,
     "u1_source": "benchmark",
     "disclosure": {
-      "complaints_3yr": 31288,
-      "benchmarked_complaints": 10111,
-      "relief_vs_benchmark_pts": 1.3
+      "complaints_3yr": 31305,
+      "benchmarked_complaints": 10609,
+      "relief_vs_benchmark_pts": 1.8
     }
   },
   "ASB": {
@@ -3607,18 +3629,41 @@
     "U.1_volume": 84,
     "M.1": 84,
     "benchmark": {
-      "delta": null,
-      "cells": [],
-      "benchmarked_n": 0,
+      "delta": -8.2,
+      "cells": [
+        {
+          "product": "Vehicle loan or lease",
+          "n": 127,
+          "relief": 0.0,
+          "delta": -8.2,
+          "by_year": [
+            {
+              "year": 2023,
+              "n": 49,
+              "relief": 0.0,
+              "benchmark": 7,
+              "delta": -7.0
+            },
+            {
+              "year": 2024,
+              "n": 78,
+              "relief": 0.0,
+              "benchmark": 9,
+              "delta": -9.0
+            }
+          ]
+        }
+      ],
+      "benchmarked_n": 127,
       "role_gated": [
         {
           "product": "Credit or consumer reporting",
-          "n": 19,
+          "n": 35,
           "reason": "role"
         },
         {
           "product": "Debt collection",
-          "n": 6,
+          "n": 9,
           "reason": "role"
         }
       ],
@@ -3627,16 +3672,16 @@
         2023,
         2024
       ],
-      "computed": "2026-12-17T13:51:22.254205",
+      "computed": "2026-12-16T20:55:26.493933",
       "source": "CFPB Consumer Response Annual Report, Table 1"
     },
-    "U.1_benchmark": null,
-    "U.1": null,
+    "U.1_benchmark": 42,
+    "U.1": 42,
     "u1_source": "benchmark",
     "disclosure": {
       "complaints_3yr": 508,
-      "benchmarked_complaints": 0,
-      "relief_vs_benchmark_pts": null
+      "benchmarked_complaints": 127,
+      "relief_vs_benchmark_pts": -8.2
     }
   },
   "TCBI": {

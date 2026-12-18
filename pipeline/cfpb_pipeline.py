@@ -309,6 +309,10 @@ def _year_query(name, year, product=None):
     return get(API + "/", p)
 
 
+# benchmark keep-last-good 2026-12-18: failed API requests in the last benchmark_delta call. A partial benchmark
+# (a product-year request failed) must not replace a complete one: a vanished cell is a fetch failure.
+_BENCH_FAILED = [0]
+
 def benchmark_delta(names, is_bureau):
     """Volume-weighted relief-rate delta against CFPB's published per-product rates.
 
@@ -316,11 +320,13 @@ def benchmark_delta(names, is_bureau):
     complaint count in that year. CFPB publishes percentages per product but not volumes per
     product, so averaging the two tables together would have required a guess; this avoids it.
     """
+    _BENCH_FAILED[0] = 0
     vol = defaultdict(int)
     for y in BENCH_YEARS:
         for n in names[:8]:
             p = _year_query(n, y)
             if not p:
+                _BENCH_FAILED[0] += 1   # benchmark keep-last-good 2026-12-18: a failed request is counted
                 continue
             for b in _buckets(p, "product"):
                 vol[b["key"]] += b.get("doc_count", 0)
@@ -351,6 +357,7 @@ def benchmark_delta(names, is_bureau):
                 for n in names[:8]:
                     p = _year_query(n, y, api_product)
                     if not p:
+                        _BENCH_FAILED[0] += 1   # benchmark keep-last-good 2026-12-18: a failed request is counted
                         continue
                     cell_n += _total(p)
                     for b in _buckets(p, "company_response"):
@@ -520,12 +527,24 @@ def main():
             bench.get("computed", "2000-01-01"))).days >= BENCH_CACHE_DAYS
         if stale and row.get("cfpb_names"):
             is_bureau = sic.get(ticker, "").startswith(BUREAU_SIC_PREFIX)
+            _old_bench = bench   # benchmark keep-last-good 2026-12-18
             delta, cells, wn, gated = benchmark_delta(row["cfpb_names"], is_bureau)
             bench = {"delta": delta, "cells": cells, "benchmarked_n": wn,
                      "role_gated": gated, "is_bureau": is_bureau,
                      "years": list(BENCH_YEARS), "computed": datetime.now().isoformat(),
                      "source": "CFPB Consumer Response Annual Report, Table 1"}
             row["benchmark"] = bench
+            if _BENCH_FAILED[0]:   # a request failed: keep the last complete benchmark, or publish none; retried next run
+                _now = datetime.now().isoformat()
+                if _old_bench and _old_bench.get("cells"):
+                    bench = dict(_old_bench, refresh_failed=_now, failed_queries=_BENCH_FAILED[0])
+                else:
+                    bench = {"delta": None, "cells": [], "benchmarked_n": 0, "role_gated": gated, "is_bureau": is_bureau,
+                             "years": list(BENCH_YEARS), "refresh_failed": _now, "failed_queries": _BENCH_FAILED[0],
+                             "source": "CFPB Consumer Response Annual Report, Table 1"}
+                row["benchmark"] = bench
+                print(f"   {ticker}: {_BENCH_FAILED[0]} CFPB benchmark requests failed; "
+                      + ("kept the last complete benchmark" if bench.get("cells") else "no benchmark published") + " (retried next run)")
         row["U.1_benchmark"] = score_benchmark((bench or {}).get("delta"))
 
         if (row["total_complaints_3yr"] or 0) < MIN_COMPLAINTS:
