@@ -186,16 +186,35 @@ jobs:
           for attempt in 1 2 3; do
             echo "Push attempt $attempt"
             git fetch origin main
-            if git rebase origin/main; then
-              if git push origin main; then
-                echo "Push successful on attempt $attempt"
-                exit 0
+            if ! git rebase origin/main; then
+              # data conflict 2026-12-21: a PR that commits pipeline data and merges during a run made every rebase conflict, so
+              # the run never published (2026-12-18, #152). A conflict only under pipeline/data/ keeps this run's output, which
+              # the published scores were computed from; a conflict anywhere else still aborts, retries and fails.
+              conflicted=$(git diff --name-only --diff-filter=U)
+              other=$(printf '%s\n' "$conflicted" | grep -v '^pipeline/data/' || true)
+              if [ -n "$conflicted" ] && [ -z "$other" ]; then
+                echo "::warning::Rebase conflict only in pipeline data; keeping this run's output for: $(echo $conflicted)"
+                for f in $conflicted; do
+                  git checkout --theirs -- "$f" 2>/dev/null && git add -- "$f" || git rm -q -- "$f"
+                done
+                if ! GIT_EDITOR=true git rebase --continue; then
+                  echo "Rebase could not continue, aborting and retrying"
+                  git rebase --abort || true
+                  sleep 5
+                  continue
+                fi
               else
-                echo "Push rejected, retrying"
+                echo "Rebase conflict outside pipeline/data (${other:-none listed}), aborting and retrying"
+                git rebase --abort || true
+                sleep 5
+                continue
               fi
+            fi
+            if git push origin main; then
+              echo "Push successful on attempt $attempt"
+              exit 0
             else
-              echo "Rebase conflict, aborting and retrying"
-              git rebase --abort || true
+              echo "Push rejected, retrying"
             fi
             sleep 5
           done
