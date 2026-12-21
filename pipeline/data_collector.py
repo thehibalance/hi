@@ -359,6 +359,62 @@ def _sec_tier(ns, concepts, mode, bank=False):
     return usd[0] if usd else max(picks, key=lambda p: p[0])
 
 
+def _sec_ifrs_financial(ifrs, sic=""):
+    """v3.3 2026-12-21: (end, value, concept, currency) for a bank or insurer filing IFRS. RevenueAndOperatingIncome;
+    else Revenue, for a bank only when below the same year's gross interest revenue (else it includes interest gross);
+    insurers (SIC 63, 64) Revenue as filed. A current USD pick wins, as in _sec_tier."""
+    s = str(sic or "")
+    insurer = s[:2] in ("63", "64")
+    col = lambda c, u: _sec_annual(((ifrs.get(c) or {}).get("units") or {}).get(u))
+    units = set()
+    for c in ("RevenueAndOperatingIncome", "Revenue"):
+        units |= set(((ifrs.get(c) or {}).get("units") or {}).keys())
+    picks = []
+    for u in sorted(units):
+        if not (len(u) == 3 and u.isalpha() and u.isupper()):
+            continue
+        rao, rev = col("RevenueAndOperatingIncome", u), col("Revenue", u)
+        gross = {}
+        for c in ("RevenueFromInterest", "InterestRevenueCalculatedUsingEffectiveInterestMethod"):
+            for e, v in col(c, u).items():
+                gross[e] = max(gross.get(e, 0), v)
+        ends = set(rao) | set(rev)
+        if not ends:
+            continue
+        e = max(ends)
+        if e in rao:
+            picks.append((e, rao[e], "RevenueAndOperatingIncome", u))
+        elif insurer:
+            picks.append((e, rev[e], "Revenue", u))
+        elif gross.get(e) and 0 < rev[e] < gross[e]:
+            picks.append((e, rev[e], "Revenue", u))
+    if not picks:
+        return None
+    usd = [p for p in picks if p[3] == "USD" and _sec_current(p[0])]
+    return usd[0] if usd else max(picks, key=lambda p: p[0])
+
+
+def _sec_lender(g):
+    """v3.3 2026-12-21: (end, value, concept, currency) for a US consumer lender or mortgage REIT: net interest income
+    (positive) plus NoninterestIncome where filed. Used only after every other tier found nothing current."""
+    picks = []
+    for u in sorted(set(((g.get("InterestIncomeExpenseNet") or {}).get("units") or {}).keys())):
+        if not (len(u) == 3 and u.isalpha() and u.isupper()):
+            continue
+        nii = _sec_annual(((g.get("InterestIncomeExpenseNet") or {}).get("units") or {}).get(u))
+        non = _sec_annual(((g.get("NoninterestIncome") or {}).get("units") or {}).get(u))
+        if not nii:
+            continue
+        e = max(nii)
+        if nii[e] > 0:
+            picks.append((e, nii[e] + non.get(e, 0), "NII+NoninterestIncome" if e in non else "InterestIncomeExpenseNet", u))
+    if not picks:
+        return None
+    usd = [p for p in picks if p[3] == "USD" and _sec_current(p[0])]
+    return usd[0] if usd else max(picks, key=lambda p: p[0])
+
+
+
 def sec_revenue_v3(facts, sic=""):
     """(revenue in USD, period end, concept, currency, USD per unit) from companyfacts["facts"]; revenue None when
     no tier has a fiscal year ending in the last 24 months, or its currency has no rate."""
@@ -367,7 +423,11 @@ def sec_revenue_v3(facts, sic=""):
     tiers = [("us-gaap", _sec_tier(g, _SEC_REV_CONCEPTS, "largest", bank=s[:3] in ("602", "603")))]
     if s[:2] not in ("60", "61", "62", "63", "64"):
         tiers.append(("ifrs-full", _sec_tier(ifrs, _IFRS_REV_CONCEPTS, "first")))
+    else:   # v3.3 2026-12-21: banks and insurers filing IFRS, with the net-only guard
+        tiers.append(("ifrs-full", _sec_ifrs_financial(ifrs, s)))
     tiers.append(("us-gaap", _sec_tier(g, _SEC_REV_SECONDARY, "largest")))
+    if s[:2] == "61" or s == "6798":   # v3.3: US consumer lenders and mortgage REITs, last
+        tiers.append(("us-gaap", _sec_lender(g)))
     last = None
     for ns, p in tiers:
         if not p:
