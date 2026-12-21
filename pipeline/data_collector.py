@@ -406,6 +406,77 @@ def _sec_predecessor_cik(ticker, cik):
     except (TypeError, ValueError):
         return None
 
+
+
+def _sec_filing_revenue(cik, subm, sic="", after=None):
+    """v3.2 2026-12-20: (revenue in USD, end, concept, currency, USD per unit) from the latest annual report's own XBRL
+    instance when its report date is later than `after` (the companyfacts pick), else None. companyfacts holds no 2026
+    foreign annual report (FINDING-sec-companyfacts-holds-no-2026-annual-report-for-any-foreign-filer.md)."""
+    import json as _json
+    import urllib.request as _ur
+    import xml.etree.ElementTree as _ET
+    r = ((subm or {}).get("filings") or {}).get("recent") or {}
+    forms = r.get("form") or []
+    i = next((k for k, f in enumerate(forms) if f in ("10-K", "20-F", "40-F", "10-K/A", "20-F/A", "40-F/A")), None)
+    if i is None:
+        return None
+    rd = (r.get("reportDate") or [None] * len(forms))[i]
+    if not rd or (after and rd <= after):
+        return None
+    acc, filed, form = r["accessionNumber"][i], r["filingDate"][i], forms[i]
+    base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}"
+    hdr = globals().get("SEC_HEADERS") or {}
+    get = lambda u: _ur.urlopen(_ur.Request(u, headers=hdr), timeout=120).read()
+    try:
+        items = [x["name"] for x in _json.loads(get(base + "/index.json"))["directory"]["item"]]
+        inst = [n for n in items if n.endswith("_htm.xml")] or \
+               [n for n in items if n.endswith(".xml") and "FilingSummary" not in n
+                and not (n.startswith("R") and n[1:-4].isdigit()) and not n.endswith(("_cal.xml", "_def.xml", "_lab.xml", "_pre.xml"))]
+        if not inst:
+            return None
+        root = _ET.fromstring(get(f"{base}/{inst[0]}"))
+    except Exception:
+        return None
+    ctx, units = {}, {}
+    for el in root:
+        tag = el.tag.split("}")[-1]
+        if tag == "context":
+            st = en = None
+            dim = False
+            for x in el.iter():
+                t = x.tag.split("}")[-1]
+                if t == "startDate":
+                    st = (x.text or "").strip()
+                elif t == "endDate":
+                    en = (x.text or "").strip()
+                elif t in ("explicitMember", "typedMember"):
+                    dim = True
+            if st and en and not dim:
+                ctx[el.get("id")] = (st, en)
+        elif tag == "unit":
+            ms = [(x.text or "").strip() for x in el.iter() if x.tag.split("}")[-1] == "measure"]
+            if len(ms) == 1 and ms[0].lower().startswith("iso4217:"):
+                units[el.get("id")] = ms[0].split(":", 1)[1].upper()
+    facts = {}
+    for el in root:
+        if "}" not in el.tag:
+            continue
+        uri, name = el.tag[1:].split("}", 1)
+        ns = "ifrs-full" if "ifrs" in uri else "us-gaap" if "us-gaap" in uri else None
+        c, u = ctx.get(el.get("contextRef")), units.get(el.get("unitRef"))
+        if not ns or not c or not u:
+            continue
+        try:
+            v = float((el.text or "").strip())
+        except ValueError:
+            continue
+        facts.setdefault(ns, {}).setdefault(name, {"units": {}})["units"].setdefault(u, []).append(
+            {"val": v, "start": c[0], "end": c[1], "form": form, "filed": filed})
+    p = sec_revenue_v3(facts, sic)
+    if not p or not p[0] or (after and p[1] <= after):
+        return None
+    return p[0], p[1], f"{p[2]} ({form} filed {filed})", p[3], p[4]
+
 # ── SEC revenue v3 END ────────────────────────────────────────────────────────────────
 
 
@@ -451,6 +522,10 @@ def fetch_sec(company_name, ticker):
                             _rv, _rend, _rconcept, _rccy, _rfx = sec_revenue_v3(_pf.get("facts", {}), (_subm or {}).get("sic", ""))
                             if _rv:
                                 _rconcept = f"{_rconcept} (predecessor CIK {int(_pred)})"
+                # v3.2 2026-12-20: an annual report newer than companyfacts holds is read from the filing's own XBRL instance
+                _rf = _sec_filing_revenue(cik, _subm, (_subm or {}).get("sic", ""), after=_rend if _rv else None)
+                if _rf:
+                    _rv, _rend, _rconcept, _rccy, _rfx = _rf
                 if _rv:
                     result["revenue"] = _rv
                     result["revenue_period_end"] = _rend
