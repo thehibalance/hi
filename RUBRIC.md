@@ -26,7 +26,7 @@ are listed here so nobody mistakes them for an agency pull:
 | EEOC actions | 13 | `EEOC_DATA` |
 | Insider-sale flags | 4 | `INSIDER_FLAGS` |
 
-Spec version: **v1.15.0** · Active sub-signals: **20** · Not yet scored: **5**
+Spec version: **v1.17.0** · Active sub-signals: **20** · Not yet scored: **5**
 
 **Before N.5 returned in December 2026, nine of the 18 carried real measurement for 40 or more companies** (H.1+H.3 counted once, A.3, U.3, M.5, A.4, U.1, H.5, N.2, M.3). Four are industry lookup tables for 90–100% of companies (H.2, U.4, A.4, A.1). Five reach under 4% of companies. See `claude/AUDIT-the-honest-baseline.md`.
 
@@ -81,9 +81,11 @@ The dominant pattern is **PARTIAL**: authoritative data read through cutoffs we 
 
 ## Composite Floor Rule (v1.2.1)
 
-The composite score is the simple mean of the five HUMAN dimensions, with **one floor rule**:
+Since v1.17.0 (December 2026) the composite is **(sum of measured dimensions + 50) / (number of measured dimensions + 1)**. A dimension is the plain average of its sub-signals with real data; one without any is left out. The single neutral 50 holds back scores that rest on little data: one measured dimension counts half, two count two thirds. That it is one 50 and not two is our judgement. Before, every unmeasured sub-signal counted as 50, and 90% of graded companies scored 49 to 51.
 
-> **If any HUMAN dimension scores below 42, the composite is capped at 50.**
+There is **one floor rule**:
+
+> **If any measured HUMAN dimension scores below 42, the composite is capped at 50.**
 
 This protects against severe single-dimension failure being averaged away by strong scores in other dimensions. A company cannot earn a composite above 50 if even one HUMAN dimension is in critical failure (< 42), regardless of how the other four perform.
 
@@ -94,11 +96,7 @@ When the floor fires:
 
 This rule replaces a multi-tier floor system used in earlier specs (any dim < 10 → 40 / 1 dim < 42 → 49 / 2+ dims < 42 → 41), simplified to one clear, defensible threshold.
 
-**Examples** (live values, September 2026 — `curl https://api.thehibalance.org/api/v1/score/ticker/JNJ` for today's):
-- J&J: `D_M = 0` (Harm Documentation penalty) → composite capped at 50
-- Microsoft: `D_H = 29` (mass layoffs, AI-acceleration penalty) → composite capped at 50
-- Costco: lowest dimension `D_A = 46` → no cap, composite = mean (63)
-- Apple: no dimension below 42 → no cap, composite = mean (72)
+**Live example:** `curl https://api.thehibalance.org/api/v1/score/ticker/NFLX`. Netflix pays its median worker well above its industry (high `D_U`) and has few people per dollar of revenue (low `D_H`), so its composite is capped at 50.
 
 **Known limitation:** this is a hard threshold. A weakest dimension of 42.1 keeps the full composite; 41.9 caps it at 50, so a fraction of a point can move the published score by ten or more. Measuring a graduated penalty is on the research list.
 
@@ -241,7 +239,7 @@ uncertainty turned out to be the less wrong one.
 
 ### M.5 — Stakeholder Governance
 **Status:** PARTIAL  
-**Coverage (Oct 2026):** **111 of 1,045** companies measured — the best-covered sub-signal in M.  
+**FEC withheld (December 2026):** the committee lookup returned $0 for 16 companies, Walmart, Netflix and PepsiCo among them, and scored them as if they had spent nothing; the ladder is raw dollars, which tracks company size. M.5 measures no company until it is rebuilt on FEC's own committee files.  
 **Inputs:** stakeholder-centric legal structure (B Corp and similar signals); FEC political spending when available; Glassdoor CEO rating as a last fallback  
 **Ladder:** B Corp status is authoritative; the FEC spending tiers and the Glassdoor fallback are editorial. Since v1.4.0 FEC counts only when committees are actually found for that company — "none found" used to be scored as clean political conduct. Harm Documentation (settlements, attributed deaths, concealment) penalizes M.3 and M.4 directly; it is not an M.5 input.  
 **Path forward:** **No authority publishes corporate political-spending benchmarks relative to size** — not the FEC, not the IRS, not any trade or academic body. FEC bulk data is free and complete at committee and contribution level but publishes no tiers and no issuer rollup, so a "per $B of revenue" ladder remains entirely editorial with a denominator attached. The **CPA-Zicklin Index** does publish real tiers at real thresholds over the Russell 1000 — Trendsetters at 90% or above, a first tier at 80–100% — but it scores *disclosure and governance policy* for political spending, not amounts spent, so adopting it substitutes a different construct and must be renamed if used. **Urgent, Oct 2026:** the B Corp leg of this sub-signal rests on a scale being eliminated. B Lab's **V2 standards, launched 8 April 2025, remove the scoring system entirely** — no 80-point threshold, no numeric B Impact Score, pass/fail against seven mandatory impact topics verified by third parties. Large companies recertify under V2 from January 2026 and all recertifications from 2027, so `_score_from_bcorp` will stop having a score to read. This affects U.3 as well.
@@ -395,4 +393,4 @@ We respond to ladder-grounding issues within 5 business days.
 
 ---
 
-*Last updated: October 2026. Spec v1.15.0 (one spelling per company; fossil rows expire in every store the pipeline updates in place; 18 contributing sources, down from 21 — two hand-authored tables and one retired label stopped being credited to third parties; METHODOLOGY.md corrected to the engine; U.1 measured against CFPB's published per-product relief rates rather than per employee; M.3 and N.5 retired as defects; H.1 and H.3 are two functions of revenue per employee against the industry median, so they now share one ratio and one declared domain of a quarter to four times that median — outside it neither is scored, and the 26 companies H.1 previously published at 100 were all outside it). Maintained by Morf Innovations LLC. Apache 2.0 licensed.*
+*Last updated: October 2026. Spec v1.17.0 (one spelling per company; fossil rows expire in every store the pipeline updates in place; 18 contributing sources, down from 21 — two hand-authored tables and one retired label stopped being credited to third parties; METHODOLOGY.md corrected to the engine; U.1 measured against CFPB's published per-product relief rates rather than per employee; M.3 and N.5 retired as defects; H.1 and H.3 are two functions of revenue per employee against the industry median, so they now share one ratio and one declared domain of a quarter to four times that median — outside it neither is scored, and the 26 companies H.1 previously published at 100 were all outside it). Maintained by Morf Innovations LLC. Apache 2.0 licensed.*

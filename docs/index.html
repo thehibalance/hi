@@ -547,7 +547,7 @@ fetchBalancedBoardForSpotlight();
 <div class="leaderboard">
 <h1 class="section-title" style="font-size:36px">HUMAN 100</h1>
 <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:4px">The top 100 most human public companies.</p>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px">ETF-licensable. Rebalanced monthly. Methodology: HUMAN Grade Spec v<span data-live="spec">1.15.0</span>.</p>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px">ETF-licensable. Rebalanced monthly. Methodology: HUMAN Grade Spec v<span data-live="spec">1.17.0</span>.</p>
 <div id="h100Stats" style="display:flex;justify-content:center;gap:32px;margin-bottom:24px;flex-wrap:wrap"></div>
 <div id="h100DimAvg" style="display:flex;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap"></div>
 <div id="h100List" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
@@ -837,7 +837,7 @@ fetchBalancedBoardForSpotlight();
 <div id="page-methodology" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
 <h1>Methodology</h1>
-<p class="subpage-sub">The math behind being human kind. Spec v<span data-live="spec">1.15.0</span></p>
+<p class="subpage-sub">The math behind being human kind. Spec v<span data-live="spec">1.17.0</span></p>
 <div style="background:#F3F0E8;border:1px solid #C49B20;border-radius:12px;padding:20px 24px;margin:20px 0 32px;text-align:center">
   <div style="font-family:'DM Mono',monospace;font-size:11px;color:#92400E;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:8px">How HI Grade scores work</div>
   <p style="font-size:15px;color:var(--navy);line-height:1.6;margin:0;font-weight:500">Every company is scored from <strong>0 to 100</strong>. The score is the average of five HUMAN dimensions, each scored 0–100. Higher means more human. <strong>The Balanced Board</strong> highlights companies where <strong>all five dimensions</strong> score ≥ 60.</p>
@@ -903,7 +903,7 @@ fetchBalancedBoardForSpotlight();
 <tr style="border-bottom:1px solid #F3F4F6"><td style="padding:8px 4px;font-weight:700;color:#C49B20">M.2</td><td style="padding:8px 4px">Data Ethics</td><td style="padding:8px 4px;color:#444">Breach history and records exposed, blended with FTC privacy actions</td><td style="padding:8px 4px;color:var(--muted);font-size:12px">HIBP (exact domain), FTC</td><td style="padding:8px 4px;text-align:center;font-size:11px;font-weight:600;color:#0891B2">PARTIAL</td></tr>
 <tr style="border-bottom:1px solid #F3F4F6"><td style="padding:8px 4px;font-weight:700;color:#C49B20">M.3</td><td style="padding:8px 4px">Market Ethics</td><td style="padding:8px 4px;color:#444">Legal penalties blended with certifications; pay-ratio and insider-trading adjustments</td><td style="padding:8px 4px;color:var(--muted);font-size:12px">SEC, EPA, DEF 14A, Form 4</td><td style="padding:8px 4px;text-align:center;font-size:11px;font-weight:600;color:#0891B2">PARTIAL</td></tr>
 <tr style="border-bottom:1px solid #F3F4F6"><td style="padding:8px 4px;font-weight:700;color:#C49B20">M.4</td><td style="padding:8px 4px">Product Ethics</td><td style="padding:8px 4px;color:#444">Product recalls and injuries; management ratings as fallback while FDA is withdrawn</td><td style="padding:8px 4px;color:var(--muted);font-size:12px">Glassdoor; FDA withdrawn, CPSC not yet producing</td><td style="padding:8px 4px;text-align:center;font-size:11px;font-weight:600;color:#DC2626">UNGROUNDED</td></tr>
-<tr><td style="padding:8px 4px;font-weight:700;color:#C49B20">M.5</td><td style="padding:8px 4px">Stakeholder Governance</td><td style="padding:8px 4px;color:#444">Stakeholder-centric legal structure, then political spending, then CEO rating</td><td style="padding:8px 4px;color:var(--muted);font-size:12px">B Corp, FEC, Glassdoor</td><td style="padding:8px 4px;text-align:center;font-size:11px;font-weight:600;color:#0891B2">PARTIAL</td></tr>
+<tr><td style="padding:8px 4px;font-weight:700;color:#C49B20">M.5</td><td style="padding:8px 4px">Stakeholder Governance</td><td style="padding:8px 4px;color:#444">Withheld in December 2026: political-spending lookups that returned $0 scored as clean records</td><td style="padding:8px 4px;color:var(--muted);font-size:12px">B Corp, FEC, Glassdoor</td><td style="padding:8px 4px;text-align:center;font-size:11px;font-weight:600;color:#0891B2">PARTIAL</td></tr>
 </tbody>
 </table>
 </details>
@@ -971,10 +971,10 @@ fetchBalancedBoardForSpotlight();
 </ul>
 
 <h2 style="font-family:'DM Serif Display';font-size:26px;color:var(--navy);margin:36px 0 16px">Composite Floor Rule — v1.2.1</h2>
-<p style="color:#444;line-height:1.7;margin-bottom:16px">The composite score is the simple mean of the five HUMAN dimensions, with <strong>one floor rule</strong>:</p>
+<p style="color:#444;line-height:1.7;margin-bottom:16px">The composite is the average of the dimensions we could measure, plus one neutral 50. A dimension with no data is left out, and the extra 50 keeps a score that rests on little data close to the middle. There is <strong>one floor rule</strong>:</p>
 
 <div style="background:#FEF3F2;border-left:4px solid #DC2626;padding:16px 20px;margin:16px 0;border-radius:0 8px 8px 0">
-  <p style="margin:0;font-size:15px;color:#7F1D1D;font-weight:600;line-height:1.5">If any HUMAN dimension scores below 42, the composite is capped at 50.</p>
+  <p style="margin:0;font-size:15px;color:#7F1D1D;font-weight:600;line-height:1.5">If any measured HUMAN dimension scores below 42, the composite is capped at 50.</p>
 </div>
 
 <p style="color:#444;line-height:1.7;margin-bottom:16px">This protects against severe single-dimension failure being averaged away by strong scores in other dimensions. A company cannot earn a composite above 50 if even one HUMAN dimension is in critical failure (&lt; 42), regardless of how the other four perform.</p>
@@ -988,12 +988,9 @@ fetchBalancedBoardForSpotlight();
 
 <p style="color:#444;line-height:1.7;margin-bottom:16px">This rule replaces a multi-tier floor system used in earlier specs (any dim &lt; 10 → cap 40, one dim &lt; 42 → cap 49, two+ dims &lt; 42 → cap 41), simplified to one clear, defensible threshold.</p>
 
-<p style="color:#444;line-height:1.7;margin-bottom:8px"><strong>Examples</strong> (live values, September 2026):</p>
+<p style="color:#444;line-height:1.7;margin-bottom:8px"><strong>Example</strong> (December 2026):</p>
 <ul style="color:#444;line-height:1.8;margin-bottom:16px">
-  <li><strong>Johnson &amp; Johnson:</strong> D_M = 0 (Harm Documentation penalty) → composite capped at 50</li>
-  <li><strong>Microsoft:</strong> D_H = 29 (mass layoffs, AI-acceleration penalty) → composite capped at 50</li>
-  <li><strong>Costco:</strong> lowest dimension D_A = 46 → no cap, composite = mean (63)</li>
-  <li><strong>Apple:</strong> lowest dimension D_H = 43 → no cap, composite = mean (72)</li>
+  <li><strong>Netflix:</strong> pays its median worker well above its industry (high D_U), but has few people per dollar of revenue (D_H below 42) → composite capped at 50</li>
 </ul>
 
 <p style="color:#666;line-height:1.7;margin-bottom:16px;font-size:13px;font-style:italic">Note: sub-signal scores below 42 do not trigger the floor. Only dimension-level scores (D_H, D_U, D_M, D_A, D_N) count. Sub-signals are component inputs; the dimension is what matters for floor evaluation.</p>
@@ -1694,11 +1691,11 @@ function renderDet(c) {
     // v1.10.1: methodology sub-expandables
     h += '<details style="margin-bottom:8px;background:#F9FAFB;border-radius:8px;border:1px solid #E5E7EB"><summary style="padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--navy)">How was this score calculated?</summary>';
     h += '<div style="padding:0 14px 14px;font-size:12px;color:#374151;line-height:1.6">';
-    h += '<p style="margin:8px 0">The composite score is a weighted average of the five HUMAN dimensions:</p>';
-    h += '<div style="font-family:ui-monospace,monospace;background:#fff;padding:10px 12px;border-radius:6px;border:1px solid #E5E7EB;margin:8px 0;font-size:11px">composite = (H + U + M + A + N) / 5</div>';
+    h += '<p style="margin:8px 0">The composite is the average of the dimensions we could measure, plus one neutral 50. Dimensions without data are left out:</p>';
+    h += '<div style="font-family:ui-monospace,monospace;background:#fff;padding:10px 12px;border-radius:6px;border:1px solid #E5E7EB;margin:8px 0;font-size:11px">composite = (sum of measured dimensions + 50) / (how many + 1)</div>';
     h += '<p style="margin:8px 0"><strong>Floor rule</strong> protects against severe single-dimension failure:</p>';
     h += '<div style="font-family:ui-monospace,monospace;background:#fff;padding:10px 12px;border-radius:6px;border:1px solid #E5E7EB;margin:8px 0;font-size:11px">';
-    h += 'Any HUMAN dimension &lt; 42 &rarr; composite capped at 50';
+    h += 'Any measured HUMAN dimension &lt; 42 &rarr; composite capped at 50';
     h += '</div>';
     h += '<p style="margin:8px 0">This company\'s sub-signals: <strong>' + (c.signal_coverage || 'data coverage information unavailable') + '</strong></p>';
     h += '</div></details>';
@@ -1763,7 +1760,7 @@ function renderDet(c) {
     h += '<br><span style="color:#94A3B8">U.1 scores the resolution rate, not the volume. Both are shown because they can disagree.</span>';
     h += '</div>';
   }
-  h += '<div style="margin-top:18px;font-size:11px;color:#94A3B8;line-height:1.6">HI Grades are estimated from public data and are not financial, legal, or investment advice. Not affiliated with or endorsed by ' + (c.company || 'this company') + '. Methodology: HUMAN Grade Spec v' + (c.spec_version || '1.15.0') + ' (Apache 2.0). HI Grade\u2122 Morf Innovations LLC.</div>';
+  h += '<div style="margin-top:18px;font-size:11px;color:#94A3B8;line-height:1.6">HI Grades are estimated from public data and are not financial, legal, or investment advice. Not affiliated with or endorsed by ' + (c.company || 'this company') + '. Methodology: HUMAN Grade Spec v' + (c.spec_version || '1.17.0') + ' (Apache 2.0). HI Grade\u2122 Morf Innovations LLC.</div>';
   // v1.10.2: close navy footer band
   h += '</div></div>';
 

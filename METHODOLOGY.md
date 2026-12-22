@@ -1,6 +1,6 @@
 # HI Grade™ Methodology
 
-> **Note (September 2026):** this file has been corrected to the current engine, spec v1.15.0. What
+> **Note (September 2026):** this file has been corrected to the current engine, spec v1.17.0. What
 > changed since it was first written: industry baselines were recalibrated (v1.3); evidence gates
 > were added so a lookup that finds nothing can no longer be recorded as a favourable fact (v1.4);
 > CFPB matching was rebuilt against the regulator's own registered entity names and FDA was
@@ -14,7 +14,7 @@
 > those disagree, they are right and this one is a bug.
 ## The math behind being human kind.
 
-**Document version 1.15.0 · September 2026 · Apache 2.0 · [thehibalance.org](https://thehibalance.org)**
+**Document version 1.17.0 · September 2026 · Apache 2.0 · [thehibalance.org](https://thehibalance.org)**
 
 ---
 
@@ -119,9 +119,9 @@ A company can score well on all five while being deeply AI-enabled. That's the p
 
 ## 3. The 20 sub-signals
 
-Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.15.0) scores **20 sub-signals**. Five more (H.4, N.1, N.3, N.4, U.5) are defined in the spec and contribute nothing yet.
+Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.17.0) scores **20 sub-signals**. Five more (H.4, N.1, N.3, N.4, U.5) are defined in the spec and contribute nothing yet.
 
-For the median company, only **2 of those 20** has direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
+For the median company, only **2 of those 20** has direct evidence about that company. The rest are neutral 50s or industry priors, which no longer count toward the composite (since v1.17.0). Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
 
 ### H — Human Consciousness (4 sub-signals)
 
@@ -144,7 +144,7 @@ For the median company, only **2 of those 20** has direct evidence about that co
 - **M.2 Data Ethics** — Have I Been Pwned breach history, records exposed, breach frequency.
 - **M.3 Market Ethics** — SEC litigation disclosure, EPA penalty totals, Fair Trade certification, USDA Organic certification (federal third-party supply chain verification).
 - **M.4 Product Ethics** — Glassdoor management scores, and EPA/enforcement signals. **FDA was withdrawn in v1.5.1**: an audit found the collector recording failed lookups as clean records, so 1,399 of 1,422 rows were artifacts. CPSC and NHTSA are integrated but not yet producing data.
-- **M.5 Stakeholder Governance** — B Corp certification (stakeholder-centric legal structure), 1% for the Planet membership (revenue-bound environmental pledge), FEC political donation concentration, IRS 990 corporate foundation giving.
+- **M.5 Stakeholder Governance** — B Corp certification (stakeholder-centric legal structure), 1% for the Planet membership (revenue-bound environmental pledge), IRS 990 corporate foundation giving. **FEC political spending was withheld in December 2026:** lookups that returned $0 were scoring as if the company had spent nothing.
 
 ### A — Alive & Environmental (4 sub-signals)
 
@@ -205,8 +205,8 @@ At the highest level:
 
 1. **Collection** — Every night, pipelines pull data from 41 public sources
 2. **Sub-signal scoring** — Each sub-signal applies its published ladder (or documented heuristic) to produce a 0-100 score
-3. **Dimension aggregation** — Sub-signals within a dimension are weighted and summed
-4. **Composite calculation** — Dimensions are weighted and averaged for the composite score
+3. **Dimension aggregation** — A dimension is the plain average of its sub-signals with real data. With none, it is marked not measured
+4. **Composite calculation** — The composite is the average of the dimensions we could measure, plus one neutral 50: (sum of measured dimensions + 50) / (number of measured dimensions + 1). A dimension with no data is left out, and the extra 50 keeps a score that rests on little data close to the middle. If any measured dimension is below 42, the composite is capped at 50
 5. **Gate evaluation** — The three Gold gates check the dimensions, evidence, and momentum independently
 6. **Decay monitoring** — The Heartbeat system continuously watches for momentum changes
 
@@ -319,7 +319,7 @@ rest are wired up but not yet producing data for any company, and we count them 
 than implying every source feeds every grade. The contributing count is served live at
 [/api/v1/stats](https://api.thehibalance.org/api/v1/stats) and checked against the scores in CI.
 
-- **13 government & federal agencies** (SEC, EPA, CFPB, FEC, FTC, EEOC, OSHA — contributing, with BLS supplying OSHA's industry comparison; FDA, CPSC, DOL, NHTSA, USPTO — integrated, not yet producing) — collected nightly
+- **13 government & federal agencies** (SEC, EPA, CFPB, OSHA — contributing, with BLS supplying OSHA's industry comparison; FEC, FTC, EEOC, FDA, CPSC, DOL, NHTSA, USPTO — integrated, not yet producing) — collected nightly
 - **7 financial & corporate sources** (Yahoo Finance, Finnhub, FMP, FRED, OpenCorporates, NewsAPI, CEO monitoring) — live API
 - **17 public datasets** (Glassdoor, HRC CEI, Disability:IN DEI, CDP Climate/Water/Forests, GRI, SBTi, IRS 990, WARN Act, iFixit, BBB, HIBP, Alpha Vantage, layoff tracking, industry deforestation risk, industry RPE medians) — quarterly refresh
 - **5 certification partners** (B Corp, Fair Trade USA/International, USDA Organic, Climate Neutral, 1% for the Planet) — quarterly manual review
@@ -420,7 +420,7 @@ Found a bug in a score or methodology: [github.com/thehibalance/hi/issues](https
 
 ## Version and license
 
-**HI Grade Methodology v1.15.0**
+**HI Grade Methodology v1.17.0**
 
 Published: April 2026 · corrected to the current engine September 2026
 License: Apache 2.0
