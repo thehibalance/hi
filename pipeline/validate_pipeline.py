@@ -208,12 +208,14 @@ def validate_inputs(companies, report, subsignals_dir=None):
             # Verify composite matches dimensions
             dims = [c.get(d, 0) for d in DIMENSIONS]
             if all(d > 0 for d in dims):
-                expected_raw = sum(dims) / 5
-                # Account for floor rule
-                if min(dims) < 10:
-                    expected = min(expected_raw, 40)
+                # v1.17.0: measured dimensions and one neutral 50; hand-entered seed rows are still the mean of five.
+                ms = {str(k)[0] for k in c.get("measured_subsignals") or []}
+                if "measured_subsignals" in c:
+                    dims = [c[d] for d in DIMENSIONS if d[-1] in ms]
+                    expected_raw = (sum(dims) + 50) / (len(dims) + 1)
                 else:
-                    expected = expected_raw
+                    expected_raw = sum(dims) / 5
+                expected = min(expected_raw, 50) if dims and min(dims) < 42 else expected_raw
                 expected = round(expected)
                 if abs(composite - expected) > 2:  # Allow small rounding differences
                     report.add(1, "warning", name, "composite",

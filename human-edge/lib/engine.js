@@ -1,5 +1,5 @@
 /**
- * HI. Grade Filter Engine — v1.15.0
+ * HI. Grade Filter Engine — v1.17.0
  * 
  * Pure deterministic logic for:
  *   - Computing composite HUMAN scores (HI Grades)
@@ -7,7 +7,7 @@
  *   - Filtering companies against user's personal thresholds
  *   - Detecting humanwashing flags (rule-based)
  * 
- * SPECIFICATION REFERENCE: HUMAN Methodology Spec v1.15.0
+ * SPECIFICATION REFERENCE: HUMAN Methodology Spec v1.17.0
  *   Gate logic is unchanged since v1.1.0 and was re-verified against
  *   pipeline/scoring_engine.py check_hi_certified() in September 2026. This file is a
  *   second implementation of those gates and is now covered by
@@ -62,26 +62,33 @@ const HumanEngine = {
   // Sources that count as "seed only" — fail Evidence gate
   SEED_SOURCES: ['Defaults', 'Manual Scoring', 'Seed Estimate', 'Public Reporting'],
 
+  FLOOR_THRESHOLD: 42,
+
   // ═══ SCORING ═══
 
   /**
    * Compute composite HUMAN score from dimension scores.
-   * Formula (v1.2.0): composite = (H + U + M + A + N) / 5
-   * Floor rule (v1.2.0): if any HUMAN dimension < 30, composite is capped at 50.
+   * Formula (v1.17.0): (sum of measured dimensions + 50) / (how many + 1); all five count when the row does not say
+   * which were measured (hand-entered rows), and then it is their plain mean
+   * Floor rule: if any measured HUMAN dimension < 42, composite is capped at 50.
    *   - Mirrors backend pipeline/scoring_engine.py:compute_composite
-   *   - floorTriggered fires whenever min_dim < 30, regardless of cap effect
+   *   - floorTriggered fires whenever min_dim < 42, regardless of cap effect
    *   - floorDimension is the uppercase letter of the lowest dim ('H','U','M','A','N')
    */
   computeComposite(company) {
-    const scores = this.DIMENSIONS.map(d => company[d] || 0);
-    let composite = Math.round(scores.reduce((sum, s) => sum + s, 0) / 5);
+    const known = Array.isArray(company.measured_dimensions);
+    const used = known ? this.DIMENSIONS.filter(d => company.measured_dimensions.includes(d.toUpperCase())) : this.DIMENSIONS;
+    if (!used.length) return { composite: 50, floorTriggered: false, floorDimension: null };
+    const scores = used.map(d => company[d] || 0);
+    const total = scores.reduce((sum, s) => sum + s, 0);
+    let composite = Math.round(known ? (total + 50) / (used.length + 1) : total / 5);
     const minDim = Math.min(...scores);
     let floorTriggered = false;
     let floorDimension = null;
-    if (minDim < 30) {
+    if (minDim < 42) {
       composite = Math.min(composite, 50);
       floorTriggered = true;
-      floorDimension = this.DIMENSIONS[scores.indexOf(minDim)].toUpperCase();
+      floorDimension = used[scores.indexOf(minDim)].toUpperCase();
     }
     return { composite, floorTriggered, floorDimension };
   },
@@ -187,7 +194,7 @@ const HumanEngine = {
       grade: isGold ? 'Gold HI Grade' : 'Scored',
       scoreColor,
       tier: { color: scoreColor, satire: isGold ? 'Humans and tech, in harmony. Gold HI Grade earned.' : '' },
-      floorTriggered,                 // v1.2.0: any dim < 30 → cap composite at 50
+      floorTriggered,                 // v1.2.0: any measured dim < 42 → cap composite at 50
       floorDimension,
       humanwashingFlags: hwFlags,
       confidence: company.confidence || 'estimated',

@@ -7,7 +7,7 @@
 **Score every company. Five dimensions AI can't replace.**
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Spec](https://img.shields.io/badge/spec-v1.15.0-1B3A5C.svg)](https://thehibalance.org/#methodology)
+[![Spec](https://img.shields.io/badge/spec-v1.17.0-1B3A5C.svg)](https://thehibalance.org/#methodology)
 [![API](https://img.shields.io/badge/API-live-16A34A.svg)](https://api.thehibalance.org)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-C49B20.svg)](https://chromewebstore.google.com/detail/cpahbhdlmeinoaffjcpnnofgebcblkhg)
 [![iOS](https://img.shields.io/badge/iOS-App%20Store-000.svg)](https://apps.apple.com/app/hi/id6761270596)
@@ -110,7 +110,7 @@ source has to produce a real record to count at all.
 
 **Three broken matchers found and dealt with.** CFPB returned zero complaints for nearly every company (withdrawn
 until fixed). Have I Been Pwned matched name fragments, blaming companies for other sites' breaches (now matched by
-exact domain). FEC scored "no committees found" as clean political conduct (now only counts real filings).
+exact domain). FEC scored "no committees found" as clean political conduct, and later a $0 lookup the same way; it was withheld in December 2026.
 
 **What it cost us, on purpose:** average scores moved less than a point, but coverage fell from 7.8 to 7.3 signals
 per company, because evidence we couldn't stand behind was removed.
@@ -123,7 +123,9 @@ per company, because evidence we couldn't stand behind was removed.
 
 **Honest status labels.** The rubric and the sources page now show which sub-signals rest on authoritative data, and which sources are feeding scores today versus integrated but not yet producing data.
 
-**Composite Floor Rule.** If any HUMAN dimension scores below 42, the composite is capped at 50. See `RUBRIC.md` for live examples.
+**How the composite works.** The composite is the average of the dimensions we could measure, plus one neutral 50. A dimension with no data is left out. The extra 50 keeps a score that rests on little data close to the middle.
+
+**Composite Floor Rule.** If any measured HUMAN dimension scores below 42, the composite is capped at 50. See `RUBRIC.md` for live examples.
 
 ## The Balanced Board™
 
@@ -163,7 +165,7 @@ Free and public, apart from one paid financial feed (FMP). No purchased ratings.
 
 | | Sources |
 |---|---|
-| ✅ **In scores today** (examples) | SEC EDGAR, EPA ECHO, CFPB, OSHA (with BLS industry rates), FTC, FEC, EEOC, FMP, Yahoo Finance, Glassdoor, HRC CEI, Disability:IN, CDP, GRI, SBTi, BBB, iFixit, B Corp, USDA Organic |
+| ✅ **In scores today** (examples) | SEC EDGAR, EPA ECHO, CFPB, OSHA (with BLS industry rates), FTC, EEOC, FMP, Yahoo Finance, Glassdoor, HRC CEI, Disability:IN, CDP, GRI, SBTi, BBB, iFixit, B Corp, USDA Organic |
 | 🔧 **Withheld or rebuilding** (v1.5.1) | FDA (matching broken — withdrawn), HIBP (re-matching by domain, company by company) |
 | ⏳ **Integrated, not yet producing data** | DOL, USPTO, CPSC, NHTSA, BLS, IRS 990, WARN Act, Layoffs.fyi, FRED, OpenCorporates, NewsAPI, Alpha Vantage, Finnhub |
 
@@ -192,7 +194,7 @@ Decay levels: **Stable → Watch → Warning → Critical**. When a company anno
 
 We publish what we haven't solved yet — because a transparency framework that hides its own gaps is hypocritical. See [`RUBRIC.md`](RUBRIC.md) for every sub-signal's status: **GROUNDED**, **PARTIAL**, or **UNGROUNDED**.
 
-**Current state (v1.15.0):**
+**Current state (v1.17.0):**
 
 - **No sub-signal is fully grounded yet.** 11 are PARTIAL (authoritative data, tier cutoffs we chose) and 8 are UNGROUNDED. Grounding them is the research priority.
 - **Most scores rest on partial data.** The median company has real data behind **2 of 20**

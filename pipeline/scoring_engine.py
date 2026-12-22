@@ -1709,7 +1709,10 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
     op_m5 = _score_from_one_percent(op_record_m5)
     
     stakeholder_signals = [s for s in (bcorp_m5, op_m5) if s is not None]
-    fec_m5 = ss.get("fec", {}).get("M.5")
+    # FEC withheld 2026-12-22 (decided by Aaron). The committee lookup returned $0 for Walmart, Netflix, PepsiCo and 13
+    # others and each scored as if it had spent nothing, and the ladder is raw dollars, which tracks company size. The
+    # records are kept and not read until M.5 is rebuilt on FEC's own committee files.
+    fec_m5 = None
     
     if stakeholder_signals:
         # Average certification evidence for stakeholder governance
@@ -1725,6 +1728,7 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
             scores["M.5"] = gd_m["ceo_score"]
         else:
             scores["M.5"] = 50  # No data = neutral
+            ABSENCE_DERIVED.add("M.5")
 
     # v1.2v UNIFORM: All 5 active sub-signals weighted equally at 0.20.
     # Was 0.20/0.20/0.20/0.25/0.15. Adjustments (FTC, EEOC, FDA, pay ratio,
@@ -2097,8 +2101,12 @@ def _compute_confidence(real_count, total=20):
     return "None"
 
 
-def compute_composite(D_H, D_U, D_M, D_A, D_N):
-    """v1.2.1: composite is the mean of the five HUMAN dimensions, with one floor rule.
+def compute_composite(D_H, D_U, D_M, D_A, D_N, measured="HUMAN"):
+    """v1.17.0 (decided by Aaron 2026-12-22): the average of the measured dimensions and one neutral 50.
+
+    A dimension with no measured sub-signal is left out instead of counting as 50. The one neutral 50 holds back a score
+    that rests on little: one measured dimension counts half, two count two thirds, five count five sixths.
+    `measured` names the dimensions with data. MEASUREMENT-the-composite-from-measured-dimensions-and-one-neutral-50.md
 
     FLOOR RULE: if ANY dimension < 42, composite is capped at 50.
     Severe failure in any single HUMAN dimension means the company cannot earn a
@@ -2117,8 +2125,10 @@ def compute_composite(D_H, D_U, D_M, D_A, D_N):
     floor_triggered fires whenever min_dim < 42, even if the mean was already ≤ 50
     (signals "severe single-dim failure" to UI consumers regardless of cap effect).
     """
-    composite = (D_H + D_U + D_M + D_A + D_N) / 5
-    dims = {"H": D_H, "U": D_U, "M": D_M, "A": D_A, "N": D_N}
+    dims = {k: v for k, v in {"H": D_H, "U": D_U, "M": D_M, "A": D_A, "N": D_N}.items() if k in measured}
+    if not dims:
+        return 50, False, False, None
+    composite = (sum(dims.values()) + 50) / (len(dims) + 1)
     min_dim_value = min(dims.values())
 
     if min_dim_value < 42:
@@ -2509,10 +2519,19 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     # decay_index are recorded and published beside the grade as an alert.
     # MEASUREMENT-decay-penalises-143-companies-on-routine-8k-counts-and-news-keywords.md
 
+    # Dimensions from measured sub-signals only 2026-12-22 (v1.17.0): each dimension is the plain mean of its sub-signals
+    # with real data. A dimension without any stays 50, a placeholder that does not enter the composite. This replaces
+    # the diluted means above; every penalty applied to them is zero since 2026-12-01.
+    _all = {**h_detail, **u_detail, **m_detail, **a_detail, **n_detail}
+    _dim = {d: [v for k, v in _all.items() if k[0] == d and (v != 50 or k in MEASURED_BY_SOURCE)
+                and k not in INDUSTRY_DERIVED and k not in ABSENCE_DERIVED] for d in "HUMAN"}
+    D_H, D_U, D_M, D_A, D_N = (sum(_dim[d]) / len(_dim[d]) if _dim[d] else 50 for d in "HUMAN")
+    _measured_dims = "".join(d for d in "HUMAN" if _dim[d])
+
     # Round dimensions after all adjustments
     D_H, D_U, D_M, D_A, D_N = round_score(D_H), round_score(D_U), round_score(D_M), round_score(D_A), round_score(D_N)
 
-    composite, floor_triggered, balance_floor_triggered, triggering_dim = compute_composite(D_H, D_U, D_M, D_A, D_N)
+    composite, floor_triggered, balance_floor_triggered, triggering_dim = compute_composite(D_H, D_U, D_M, D_A, D_N, _measured_dims)
     grade, satire = get_hi_grade(composite)
     all_sources = sorted(set(h_src + u_src + m_src + a_src + n_src)) or ["Defaults"]
 
@@ -2567,7 +2586,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
         "D_H": D_H, "D_U": D_U, "D_M": D_M, "D_A": D_A, "D_N": D_N,
         "composite": composite, "hi_grade": grade, "satire": satire,
         "floor_triggered": floor_triggered, "balance_floor": balance_floor_triggered, "triggering_dimension": triggering_dim,
-        "confidence": _compute_confidence(real_count, len(all_details)), "spec_version": "1.15.0",
+        "confidence": _compute_confidence(real_count, len(all_details)), "spec_version": "1.17.0",
         # Industry label withheld 2026-12-08: every branch that adds "Industry" is a withheld table; the label is not a source.
         "data_sources": _pub_sources(all_sources),
         "industry_group_code": ff30_group(sic) if sic else None,   # industry_group 2026-12-09
