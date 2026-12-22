@@ -33,6 +33,7 @@ import html
 import json
 import re
 import sys
+import tempfile
 import time
 from datetime import date, timedelta
 from pathlib import Path
@@ -228,6 +229,7 @@ def main():
     target = out / "sec_filing_n5.json"
     cache = Path(args.cache).expanduser() if args.cache else None
     today = date.today()
+    shared = Path(tempfile.gettempdir()) / f"hi_sec_lists_{today}"
     start = window_start(today)
     hdr = ast.literal_eval(re.search(r"^SEC_HEADERS\s*=\s*(\{.*?\})", (HERE / "data_collector.py").read_text(), re.M | re.S).group(1))
 
@@ -252,7 +254,10 @@ def main():
     def filing_list(name):
         if cache and (cache / name).exists():
             return json.load(open(cache / name))
-        return json.loads(fetch(f"https://data.sec.gov/submissions/{name}"))
+        body = fetch(f"https://data.sec.gov/submissions/{name}")
+        shared.mkdir(parents=True, exist_ok=True)           # worker_pay_u6.py reads the same lists later in the run
+        (shared / name).write_bytes(body)
+        return json.loads(body)
 
     recs = json.load(open(HERE / "data" / "sec" / "all_companies.json"))
     recs = recs.get("companies", []) if isinstance(recs, dict) else recs

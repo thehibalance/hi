@@ -210,6 +210,10 @@ def main():
         # A company SEC does not answer for keeps its last dated record.
         run_if_exists("sec_filing_n5.py",
                       "Phase 2h: SEC late reports and restatements (N.5)")
+        # U.6 worker pay 2026-12-22: after 2h, whose filing lists it reuses. Downloads a proxy statement only when a
+        # company files a new one; the industry medians are recomputed every night.
+        run_if_exists("worker_pay_u6.py",
+                      "Phase 2i: Median worker pay from proxy statements (U.6)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")
