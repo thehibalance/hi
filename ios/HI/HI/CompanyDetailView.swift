@@ -61,7 +61,7 @@ struct CompanyDetailView: View {
         "H.1": "Workforce Valuation", "H.2": "Craft", "H.3": "Human Decision Depth",
         "H.4": "CEO Accountability (deferred)", "H.5": "Human Augmentation Index",
         "U.1": "Customer Empathy", "U.2": "Worker Empathy", "U.3": "Relational Integrity",
-        "U.4": "Simulated Empathy Detection", "U.5": "Moral Courage (deferred)",
+        "U.4": "Simulated Empathy Detection", "U.5": "Moral Courage (deferred)", "U.6": "Worker Pay",
         "M.1": "Pricing Ethics", "M.2": "Data Ethics", "M.3": "Market Ethics",
         "M.4": "Product Ethics", "M.5": "Stakeholder Governance",
         "A.1": "Energy & Emissions", "A.2": "Water", "A.3": "Land & Habitat",
@@ -247,7 +247,7 @@ struct CompanyDetailView: View {
 
     private static let dimSubKeys: [String: [String]] = [
         "H": ["H.1", "H.2", "H.3", "H.4", "H.5"],
-        "U": ["U.1", "U.2", "U.3", "U.4", "U.5"],
+        "U": ["U.1", "U.2", "U.3", "U.4", "U.5", "U.6"],
         "M": ["M.1", "M.2", "M.3", "M.4", "M.5"],
         "A": ["A.1", "A.2", "A.3", "A.4"],
         "N": ["N.1", "N.2", "N.3", "N.4", "N.5"],

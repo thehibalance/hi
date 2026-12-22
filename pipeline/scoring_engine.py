@@ -1305,6 +1305,36 @@ def _osha_ita_record(ticker, company_name):
     return _OSHA_ITA.get(_t) if _t else _OSHA_ITA.get((company_name or "").strip())
 
 
+# U.6 worker pay 2026-12-22 (decided by Aaron). worker_pay_u6.py writes data/gov/worker_pay.json: the median employee's pay
+# each company states in its proxy statement, checked against its own CEO pay ratio, and its score against the median of
+# its industry group. The CEO pay ratio is published beside it (record field "worker_pay") and is not scored.
+_WORKER_PAY = None
+
+
+def _worker_pay(ticker):
+    """The worker pay record of a company with a verified figure, else None."""
+    global _WORKER_PAY
+    if _WORKER_PAY is None:
+        _p = Path(__file__).resolve().parent / "data" / "gov" / "worker_pay.json"
+        if _p.exists():
+            with open(_p) as _f:
+                _WORKER_PAY = json.load(_f).get("companies") or {}
+        else:
+            _WORKER_PAY = {}
+    r = _WORKER_PAY.get(str(ticker or "").upper())
+    if not isinstance(r, dict) or not r.get("measured") or not isinstance(r.get("u6"), (int, float)) or not 0 < r["u6"] < 100:
+        return None
+    return r
+
+
+def _worker_pay_fact(ticker):
+    r = _worker_pay(ticker)
+    if r is None:
+        return None
+    return {"median_worker_pay": r["median_pay"], "industry_median_worker_pay": r["reference"], "compared_with": r["reference_group"],
+            "ceo_pay": r["ceo_pay"], "ceo_pay_ratio": r["ceo_pay_ratio"], "filed": r["filed"], "url": r["url"]}
+
+
 def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=None, company_name=None, osha=None, dol=None, bbb=None, eeoc=None):
     scores = {}
     sources_used = []
@@ -1460,7 +1490,18 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
     
     scores["U.4"] = round(clamp(u4), 1)
 
-    # v1.2v UNIFORM: All 4 active sub-signals weighted equally at 0.25.
+    # U.6 worker pay 2026-12-22: measured both ways. Exactly on the industry median is a measurement too (MEASURED_BY_SOURCE).
+    _wp = _worker_pay(ticker)
+    if _wp is not None:
+        scores["U.6"] = round(float(_wp["u6"]), 1)
+        MEASURED_BY_SOURCE.add("U.6")
+        if "SEC" not in sources_used:
+            sources_used.append("SEC")
+    else:
+        scores["U.6"] = 50
+        ABSENCE_DERIVED.add("U.6")
+
+    # v1.2v UNIFORM: all active sub-signals weighted equally; five at 0.20 since U.6 (four at 0.25 before).
     # Adjustments (EEOC, OSHA, DOL, BBB, AHI penalty) apply downstream.
     # U.5 = Moral Courage deferred (target v1.3) per canonical spec.
     # industry tables withheld 2026-12-01 (decided by Aaron, as #113 did for H.2). These values came from
@@ -1471,7 +1512,7 @@ def score_u_dimension(sec_u, glassdoor_data, industry, subsignals=None, ticker=N
             scores[_k] = 50
             INDUSTRY_DERIVED.discard(_k)
             ABSENCE_DERIVED.add(_k)
-    D_U = 0.25*scores["U.1"] + 0.25*scores["U.2"] + 0.25*scores["U.3"] + 0.25*scores["U.4"]
+    D_U = 0.2*scores["U.1"] + 0.2*scores["U.2"] + 0.2*scores["U.3"] + 0.2*scores["U.4"] + 0.2*scores["U.6"]
     return round_score(D_U), scores, sources_used
 
 
@@ -2015,7 +2056,7 @@ def _pub_sources(src):
     return sorted({str(x) for x in (src or []) if not str(x).startswith("Industry")})
 
 
-def _compute_confidence(real_count, total=19):
+def _compute_confidence(real_count, total=20):
     """v1.15.0: four plain labels, banded on the ABSOLUTE count of sub-signals with real
     data about this company.
 
@@ -2562,6 +2603,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
             "A": {"scores": a_detail, "sources": _pub_sources(a_src)},
             "N": {"scores": n_detail, "sources": _pub_sources(n_src)},
         },
+        "worker_pay": _worker_pay_fact(ticker),
         "key_signals": {
             "headcount": sec_h.get("headcount", {}).get("value") if isinstance(sec_h.get("headcount"), dict) else None,
             "headcount_change_pct": sec_h.get("headcount_change_pct"),

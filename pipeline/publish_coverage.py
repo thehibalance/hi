@@ -12,12 +12,12 @@ Adds, and never changes an existing field:
   measured_sources     {"H": ["SEC"], "U": ["OSHA"], "M": [], "A": [], "N": []}: each dimension's sources
                        other than "Industry" and "Manual Scoring". An empty list means "Not measured".
   measured_dimensions  the dimensions with at least one measured source
-  measured_count       the engine's own real count (leading number of signal_coverage, "4/19 sub-signals
+  measured_count       the engine's own real count (leading number of signal_coverage, "4/20 sub-signals
                        with real data"); for seed rows, the number of measured dimensions (OSHA only)
   grade_status         "graded" (engine row, measured_count >= 2), "not_enough_data" (engine row, fewer),
                        or "not_yet_graded" (every seed row: its genome is hand-typed)
   graded               grade_status == "graded"
-  coverage_label       "based on N of 19 signals"
+  coverage_label       "based on N of 20 signals"
 """
 import collections as C
 import json
@@ -47,7 +47,7 @@ def annotate_row(r, seed=None):
     r["measured_count"] = n
     r["grade_status"] = st
     r["graded"] = st == "graded"
-    r["coverage_label"] = f"based on {n} of 19 signals"
+    r["coverage_label"] = f"based on {n} of 20 signals"
     return r
 
 

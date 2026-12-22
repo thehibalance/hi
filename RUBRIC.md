@@ -26,7 +26,7 @@ are listed here so nobody mistakes them for an agency pull:
 | EEOC actions | 13 | `EEOC_DATA` |
 | Insider-sale flags | 4 | `INSIDER_FLAGS` |
 
-Spec version: **v1.15.0** · Active sub-signals: **19** · Not yet scored: **5**
+Spec version: **v1.15.0** · Active sub-signals: **20** · Not yet scored: **5**
 
 **Before N.5 returned in December 2026, nine of the 18 carried real measurement for 40 or more companies** (H.1+H.3 counted once, A.3, U.3, M.5, A.4, U.1, H.5, N.2, M.3). Four are industry lookup tables for 90–100% of companies (H.2, U.4, A.4, A.1). Five reach under 4% of companies. See `claude/AUDIT-the-honest-baseline.md`.
 
@@ -38,7 +38,7 @@ v1.4.0 to the engine's own internal defaults: H.2 craft baselines, and the A.1 a
 The effect was 1.78 sub-signals per company, which moved published median coverage from 7/19 to
 5/19. **v1.7.0 found one more:** U.4 reads like a Glassdoor blend, but only about 37 of 1,141
 companies have a Glassdoor record, so for the other 692 affected companies it was the industry
-table alone. Median coverage was a truthful 2/18 then, and is **1/19** since November 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
+table alone. Median coverage was a truthful 2/18 then, and is **2/20** since worker pay was added in December 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
 
 **One company, one score (v1.8.0).** The engine matched sources by a name normalizer that
 stripped a fixed suffix list once. SEC spellings (`BANK OF AMERICA CORP /DE/`) and
@@ -196,6 +196,15 @@ uncertainty turned out to be the less wrong one.
 **Inputs:** a 15-entry industry automation table (in-house), blended 40/30/30 with Glassdoor culture and overall ratings **where a Glassdoor record exists — it does for about 37 of 1,141 companies**. For everyone else U.4 is the industry constant alone.  
 **Ladder:** Editorial in both halves: the industry values (hospitality 72, food 70, healthcare 65 … telecom 32, insurance 30) and the 40/30/30 blend were chosen by us.  
 **Path forward:** **AI Incident Database** (Responsible AI Collaborative) — free weekly bulk exports in JSON, MongoDB and CSV, with entities modelled structurally by role (as Deployer, as Developer, Harmed By) — with severity tiers from the **MIT AI Risk Initiative tracker**, which applies **CSET's AI Harm Taxonomy**: ten harm types scored 1 "Negligible" to 5 "Catastrophic", CC BY 4.0. That is the only published severity ladder found in this field. **Correction, Oct 2026:** the previous note cited AlgorithmWatch harm tier classifications. **No such dataset exists** — AlgorithmWatch is an advocacy and journalism organisation — and the claim has been struck. Honest ceiling: AIID is editor-curated from media reports, so realistic coverage is **60–120 of 1,045 companies**, concentrated in large-cap technology. A company with no incident record is one no journalist wrote about, not one without algorithmic harm. Adopting it replaces a 96.4% lookup table with ~10% real coverage and ~90% declared no-evidence, which is the honest trade.
+
+### U.6 — Worker Pay
+**Status:** PARTIAL *(new, December 2026)*  
+**Inputs:** the median employee's annual total compensation, stated by the company in its proxy statement (SEC Regulation S-K, Item 402(u)). It is used only when CEO pay divided by it equals the ratio the company states.  
+**Ladder:** 50 + 15 × log2(median pay / industry median), between 20 and 80. The industry is the Fama-French 30 group when 8 or more companies have a figure, otherwise all companies.  
+**What is grounded:** the pay figure, its definition (federal rule) and the industry medians, which are measured.  
+**What is ours:** 15 points per doubling, the slope H.1 uses, and the limits of 20 and 80.  
+**Known limits:** part-time pay is not annualized, so retailers and restaurants with many part-time staff read low; a mostly overseas workforce reads low; companies choose their own method for finding the median employee, and SEC says the ratio was not designed for comparing companies. The industry comparison absorbs part of this, not all. Smaller reporting, emerging growth and foreign companies are exempt and are not measured.  
+**Shown, not scored:** the CEO pay ratio.
 
 ---
 

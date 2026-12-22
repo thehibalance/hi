@@ -26,7 +26,7 @@
 
 1. [Why HI Grade exists](#1-why-hi-grade-exists)
 2. [The HUMAN framework](#2-the-human-framework)
-3. [The 19 sub-signals](#3-the-19-sub-signals)
+3. [The 20 sub-signals](#3-the-20-sub-signals)
 4. [Gold HI Grade — the v1.1.0 gate](#4-gold-hi-grade--the-v110-gate)
 5. [The AI-HI Balance principle](#5-the-ai-hi-balance-principle)
 6. [Humanwashing™, AHI™, and PHI](#6-humanwashing-ahi-and-phi)
@@ -117,11 +117,11 @@ A company can score well on all five while being deeply AI-enabled. That's the p
 
 ---
 
-## 3. The 19 sub-signals
+## 3. The 20 sub-signals
 
-Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.15.0) scores **19 sub-signals**. Five more (H.4, N.1, N.3, N.4, U.5) are defined in the spec and contribute nothing yet.
+Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.15.0) scores **20 sub-signals**. Five more (H.4, N.1, N.3, N.4, U.5) are defined in the spec and contribute nothing yet.
 
-For the median company, only **1 of those 19** has direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
+For the median company, only **2 of those 20** has direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
 
 ### H — Human Consciousness (4 sub-signals)
 
@@ -130,12 +130,13 @@ For the median company, only **1 of those 19** has direct evidence about that co
 - **H.3 Human Decision Depth** — withheld (Nov 2026): recorded as no measurement for every company until an independent source is wired. See RUBRIC.md.
 - **H.5 Human Augmentation Index** — AI displacement signals from SEC filings, news monitoring, and headcount changes. *The AI-balance signal.*
 
-### U — Understanding & Empathy (4 sub-signals)
+### U — Understanding & Empathy (5 sub-signals)
 
 - **U.1 Customer Empathy** — how a company resolves complaints, measured against CFPB's own published relief rate for each product it sells (Consumer Response Annual Report, Table 1), matched to the regulator's registered entity names, with a 100-complaint floor per company-product below which no score is given either way. Complaint *volume* is disclosed beside the score and never folded into it (v1.10.0). BBB ratings where available.
 - **U.2 Worker Empathy** — worker safety: the lost-time injury rate from OSHA's Injury Tracking Application (Form 300A), measured against BLS's rate for each establishment's industry at its size. Where OSHA has no record for a company, including the industries OSHA exempts from recordkeeping, U.2 is recorded as no measurement, never as safe.
 - **U.3 Relational Integrity** — HRC Corporate Equality Index, Disability:IN DEI Index, EEOC discrimination charges, B Corp certification for stakeholder treatment.
 - **U.4 Simulated Empathy Detection** — a 15-entry industry automation table blended 40/30/30 with Glassdoor culture and overall ratings **where a Glassdoor record exists**, which is about 37 of ~1,140 companies. For everyone else it is the industry constant alone, which is why v1.7.0 stopped counting it as evidence.
+- **U.6 Worker Pay** — what the company's median employee earns, compared with the median company in the same industry. The company states the figure in its yearly proxy statement (SEC Regulation S-K, Item 402(u)), and we use it only when it agrees with the CEO pay ratio the company states beside it. Typical for the industry scores 50; every doubling is worth 15 points, between 20 and 80. The CEO pay ratio is shown and not scored, because one stock grant can move it tenfold. Pay is not annualized for part-time staff, and a mostly overseas workforce lowers the figure. Smaller, newly public and foreign companies are exempt from stating it, and are not measured.
 
 ### M — Morals & Ethics (5 sub-signals)
 
