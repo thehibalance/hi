@@ -63,10 +63,10 @@ for i, (ss, s, e) in enumerate(heads):
 
 assigned = set(re.findall(r'scores\["([A-Z]\.\d)"\]\s*=', eng))
 documented = set(status)
-# N.5 is named explicitly because it is no longer documented, so `documented - assigned`
-# cannot find it. M.3 is NOT retired — v1.11.0 made it absence-derived where litigation
+# N.5 was named here while it was withdrawn (v1.11.0). It is scored again since 2026-12-22, as filing
+# discipline rather than filing volume. M.3 is NOT retired — v1.11.0 made it absence-derived where litigation
 # is zero, which is a different thing and a distinction three earlier scripts got wrong.
-RETIRED = sorted({"N.5"} | (documented - assigned))
+RETIRED = sorted(documented - assigned)
 
 # Sub-signals whose coverage line says the constant carries them.
 mostly_const = sorted(k for k, c in coverage.items()

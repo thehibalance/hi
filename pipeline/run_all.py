@@ -206,6 +206,10 @@ def main():
         # Downloads only when EPA publishes a newer reporting year; otherwise it only recomputes the references.
         run_if_exists("tri_a3.py",
                       "Phase 2g: EPA TRI toxic releases (A.3)")
+        # N.5 filing discipline 2026-12-22: every company's SEC filing list, about five minutes, before scoring.
+        # A company SEC does not answer for keeps its last dated record.
+        run_if_exists("sec_filing_n5.py",
+                      "Phase 2h: SEC late reports and restatements (N.5)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")
