@@ -26,7 +26,7 @@
 
 1. [Why HI Grade exists](#1-why-hi-grade-exists)
 2. [The HUMAN framework](#2-the-human-framework)
-3. [The 18 sub-signals](#3-the-18-sub-signals)
+3. [The 19 sub-signals](#3-the-19-sub-signals)
 4. [Gold HI Grade — the v1.1.0 gate](#4-gold-hi-grade--the-v110-gate)
 5. [The AI-HI Balance principle](#5-the-ai-hi-balance-principle)
 6. [Humanwashing™, AHI™, and PHI](#6-humanwashing-ahi-and-phi)
@@ -117,11 +117,11 @@ A company can score well on all five while being deeply AI-enabled. That's the p
 
 ---
 
-## 3. The 18 sub-signals
+## 3. The 19 sub-signals
 
-Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.15.0) scores **18 sub-signals**. Six more (H.4, N.1, N.3, N.4, N.5, U.5) are defined in the spec and contribute nothing yet.
+Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.15.0) scores **19 sub-signals**. Five more (H.4, N.1, N.3, N.4, U.5) are defined in the spec and contribute nothing yet.
 
-For the median company, only **1 of those 18** has direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
+For the median company, only **1 of those 19** has direct evidence about that company. The rest are neutral 50s or industry priors, which pulls scores toward the middle. Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
 
 ### H — Human Consciousness (4 sub-signals)
 
@@ -155,7 +155,7 @@ For the median company, only **1 of those 18** has direct evidence about that co
 ### N — Natural Transparency (2 sub-signals)
 
 - **N.2 Reporting Quality** — GRI Sustainability Standards compliance, SEC filing transparency score, restatement history.
-- **N.5 Filing Volume** — Total SEC filings, OpenCorporates registry depth, disclosure completeness.
+- **N.5 Filing Discipline** — From SEC's own filing lists, over three years: annual and quarterly reports filed after their SEC deadline, extension included (10 points each), and restatements, where a company says its earlier financial statements should no longer be relied on (8-K Item 4.02, 20 points each). It starts at 50, stops at 10 and only lowers a score. A company with neither is not measured. The deadlines are SEC's; the 10 and the 20 are our judgement. It replaced Filing Volume, which was withdrawn in v1.11.0.
 
 For the full scoring ladder per sub-signal — exact thresholds, data sources, and weighting — see the [technical rubric on GitHub](https://github.com/thehibalance/hi/blob/main/RUBRIC.md). Every ladder is either **grounded** (derived from an authoritative source like a government threshold or certification standard) or **editorial** (chosen by HI Grade, with documented reasoning). We label each honestly.
 

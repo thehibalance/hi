@@ -26,9 +26,9 @@ are listed here so nobody mistakes them for an agency pull:
 | EEOC actions | 13 | `EEOC_DATA` |
 | Insider-sale flags | 4 | `INSIDER_FLAGS` |
 
-Spec version: **v1.15.0** · Active sub-signals: **18** · Not yet scored: **5** · Retired: **1** (N.5, v1.11.0)
+Spec version: **v1.15.0** · Active sub-signals: **19** · Not yet scored: **5**
 
-**Of those 18, nine carry real measurement for 40 or more companies** (H.1+H.3 counted once, A.3, U.3, M.5, A.4, U.1, H.5, N.2, M.3). Four are industry lookup tables for 90–100% of companies (H.2, U.4, A.4, A.1). Five reach under 4% of companies. See `claude/AUDIT-the-honest-baseline.md`.
+**Before N.5 returned in December 2026, nine of the 18 carried real measurement for 40 or more companies** (H.1+H.3 counted once, A.3, U.3, M.5, A.4, U.1, H.5, N.2, M.3). Four are industry lookup tables for 90–100% of companies (H.2, U.4, A.4, A.1). Five reach under 4% of companies. See `claude/AUDIT-the-honest-baseline.md`.
 
 **Industry constants are not evidence (v1.6.0).** Where a sub-signal's value comes from an
 industry lookup table rather than from anything about the company, it no longer counts toward that
@@ -38,7 +38,7 @@ v1.4.0 to the engine's own internal defaults: H.2 craft baselines, and the A.1 a
 The effect was 1.78 sub-signals per company, which moved published median coverage from 7/19 to
 5/19. **v1.7.0 found one more:** U.4 reads like a Glassdoor blend, but only about 37 of 1,141
 companies have a Glassdoor record, so for the other 692 affected companies it was the industry
-table alone. Median coverage was a truthful 2/18 then, and is **1/18** since November 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
+table alone. Median coverage was a truthful 2/18 then, and is **1/19** since November 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
 
 **One company, one score (v1.8.0).** The engine matched sources by a name normalizer that
 stripped a fixed suffix list once. SEC spellings (`BANK OF AMERICA CORP /DE/`) and
@@ -281,6 +281,14 @@ uncertainty turned out to be the less wrong one.
 **Ladder:** The mapping from reporting level to score (90 / 70 / 45 / 25) is editorial.  
 **Path forward:** **Two routes, and the free one is better aligned with the construct.** CDP's own published score bands would fix the saturation this sub-signal shows — D- 1–49%, D 50–80%, C- 1–44%, C 45–80%, B- 1–44%, B 45–75%, A- 1–69%, **A 70–100%**, a 30-point A band against the current single-value pile-up — but **CDP's licence blocks it**. **Correction, Oct 2026:** the previous note cited GRI's own reporting-quality scoring framework. GRI states that it "does not verify, check or pass judgment on the quality of the disclosures within a report," its Sustainability Disclosure Database **has been decommissioned**, registrations are not public, and Report Services are paid and private. The claim has been struck. SASB/ISSB publish jurisdictional profiles, not a per-company register, and the US is not an adopting jurisdiction. The better free route is to stop scoring self-reported quality and score **authority-found reporting failure** instead: SEC staff comment letters (UPLOAD/CORRESP), **Item 4.02 non-reliance restatements**, and ICFR material weaknesses — free, bulk, every US filer, and not saturated.
 
+
+### N.5 — Filing Discipline
+**Status:** PARTIAL *(returned December 2026; replaces Filing Volume, withdrawn in v1.11.0)*  
+**Inputs:** SEC EDGAR filing lists over the last three years: 10-K, 10-Q and 20-F filing dates, Form 12b-25 late notices, and 8-K Item 4.02 (earlier financial statements should no longer be relied on)  
+**Ladder:** 50, minus 10 for each late report, minus 20 for each restatement, never below 10. It only lowers a score. A company with neither is not measured, because a clean record is the norm and tells nobody apart.  
+**What is grounded:** the events. A report is late only when it misses SEC's own deadline, weekends, holidays and the Rule 12b-25 extension included. Item 4.02 is the company's own statement. 8-Ks within 180 days of the first are one restatement.  
+**What is ours:** the 10 and the 20. A wrong number is judged worse than a late one; no authority publishes that scale.  
+**Known limits:** a report that looks late but has no late notice is reviewed by hand before it can count. A company that was larger in the past can have a late report missed. Form 40-F deadlines are not checked.
 
 ---
 

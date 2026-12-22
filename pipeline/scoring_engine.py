@@ -1930,7 +1930,29 @@ def score_a_dimension(sec_a, epa_data, cdp_data, industry, subsignals=None, tick
     return round_score(D_A), scores, list(set(sources_used))
 
 
-def score_n_dimension(sec_n, cdp_data, epa_data, industry, gri=None):
+# N.5 filing discipline 2026-12-22. sec_filing_n5.py writes data/gov/sec_filing_n5.json: every late report and restatement
+# of the last three years with its accession number, and N.5 = max(10, 50 - 10 x late reports - 20 x restatements).
+_SEC_FILING_N5 = None
+
+
+def _sec_filing_n5(ticker):
+    """(N.5, source label) for a company with a late report or a restatement in the last three years, else None."""
+    global _SEC_FILING_N5
+    if _SEC_FILING_N5 is None:
+        _p = Path(__file__).resolve().parent / "data" / "gov" / "sec_filing_n5.json"
+        if _p.exists():
+            with open(_p) as _f:
+                _SEC_FILING_N5 = json.load(_f).get("companies") or {}
+        else:
+            _SEC_FILING_N5 = {}
+    r = _SEC_FILING_N5.get(str(ticker or "").upper())
+    if not isinstance(r, dict) or r.get("status") != "measured" or not isinstance(r.get("n5"), (int, float)) \
+            or not 0 < r["n5"] < 50:
+        return None
+    return round(float(r["n5"]), 1), "SEC"
+
+
+def score_n_dimension(sec_n, cdp_data, epa_data, industry, gri=None, ticker=None):
     scores = {}
     sources_used = []
     # v1.0.2 removed N.1 (Narrative Integrity), N.3 (Stakeholder Engagement), N.4 (Narrative Courage).
@@ -1962,32 +1984,22 @@ def score_n_dimension(sec_n, cdp_data, epa_data, industry, gri=None):
             scores["N.2"] = clamp(scores["N.2"] + n2_adj)
             if "GRI" not in sources_used: sources_used.append("GRI")
 
-    # v1.11.0: N.5 "Filing Volume" withdrawn. It scored 90 whenever a company had filed
-    # eight documents recently, which every active SEC registrant does — 10-Qs, 8-Ks,
-    # Form 4s. It held the value 90 for 1,041 of 1,139 companies and distinguished
-    # nothing: filing mandatory reports is not a transparency choice, it is the entry
-    # condition for being in this dataset. The RUBRIC also claimed it read timeliness.
-    # It never did.
-    #
-    # Same decision as U.4 in v1.7.0 and H.2's BLS branch in v1.9.0: a sub-signal that
-    # does not measure the construct it claims is withdrawn, not reweighted. N.5 joins
-    # N.1, N.3 and N.4 as defined-but-not-scored. Grounding it needs a real construct —
-    # 12b-25 late filings, restatements, or SEC's own timeliness rules.
+    # v1.11.0 withdrew the old N.5 "Filing Volume": it scored 90 for 1,041 of 1,139 companies, because filing mandatory
+    # reports is the entry condition for this dataset, not a transparency choice.
+    # N.5 filing discipline 2026-12-22 (decided by Aaron): late reports and restatements from SEC's own filing lists.
+    # It only lowers. A company with neither is a clean 50, ABSENCE_DERIVED: a clean record is the norm (about 97%).
+    _n5 = _sec_filing_n5(ticker)
+    if _n5 is not None:
+        scores["N.5"] = _n5[0]
+        if _n5[1] not in sources_used:
+            sources_used.append(_n5[1])
+    else:
+        scores["N.5"] = 50
+        ABSENCE_DERIVED.add("N.5")
 
-    # v1.2v UNIFORM: 2 active sub-signals weighted equally at 0.50.
-    # Was 0.571/0.429. GRI bonus, AHI penalty apply downstream.
-    # NOTE: N dimension rests on ONE sub-signal (N.2) as of v1.11.0.
-    # Four sub-signals deferred per canonical spec:
-    #   N.1 = AI Disclosure
-    #   N.3 = Labor Auditability
-    #   N.4 = Humanwashing Detection
-    # Future pass should add DSA transparency, 12b-25 late filings per
-    # API_SHOPPING_LIST T1.1, T1.3.
-    # One sub-signal. That is a weakness stated plainly rather than a second number
-    # invented to keep it company: D_N now rests entirely on CDP reporting quality,
-    # which is neutral 50 for 88% of companies. Rebuilding this dimension is the next
-    # question, and it is a real one.
-    D_N = scores["N.2"]
+    # Two sub-signals at equal weight, as before v1.11.0. N.2 is a neutral 50 for every company until a maintained source
+    # replaces CDP, so N.5 can take D_N down to 30 and never up. N.1, N.3 and N.4 are defined and not scored.
+    D_N = 0.5*scores["N.2"] + 0.5*scores["N.5"]
     return round_score(D_N), scores, sources_used
 
 
@@ -2003,7 +2015,7 @@ def _pub_sources(src):
     return sorted({str(x) for x in (src or []) if not str(x).startswith("Industry")})
 
 
-def _compute_confidence(real_count, total=18):
+def _compute_confidence(real_count, total=19):
     """v1.15.0: four plain labels, banded on the ABSOLUTE count of sub-signals with real
     data about this company.
 
@@ -2415,7 +2427,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
         sbti=ext.get("sbti"))
     D_N, n_detail, n_src = score_n_dimension(
         sec_n, cdp_data, epa_data, industry,
-        gri=ext.get("gri"))
+        gri=ext.get("gri"), ticker=ticker)
 
     # v1.2x Layered: weak-blend adjustment block removed — folded into sub-signals.
     # Charity adjustment removed in v1.0.2 — U.5 removed, charity uses editorial
