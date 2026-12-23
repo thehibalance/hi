@@ -372,6 +372,21 @@ def _rpe_inputs_ok(ticker, rpe, headcount=None):
     return True
 
 
+# H.1 research share 2026-12-22: a company that spends half its revenue or more on research barely sells yet, so revenue
+# per employee does not describe its staffing. Both figures are SEC's, for the same fiscal year; otherwise the rule is not
+# applied. The half is HI Grade's judgement.
+H1_MAX_RESEARCH_SHARE = 0.5
+
+
+def _research_share(sec_m):
+    """R&D expense / revenue for one fiscal year, else None."""
+    m = sec_m or {}
+    rd, rev, end = m.get("rd_expense"), m.get("revenue"), m.get("rd_period_end")
+    if not (isinstance(rd, (int, float)) and isinstance(rev, (int, float)) and rd > 0 and rev > 0):
+        return None
+    return rd / rev if end and end == m.get("revenue_period_end") else None
+
+
 def _ff30_median_for(sic, path="data/sec/all_companies.json"):
     """(group, median revenue per employee of the group's companies whose inputs pass), computed once per run."""
     global _FF30_MEDIANS
@@ -1055,7 +1070,7 @@ def _score_from_inclusion_tier(tier_score):
 
 # ── Dimension Scoring ─────────────────────────────────────────────────
 
-def score_h_dimension(sec_h, job_data, industry, patents=None, sic=None, ticker=None):
+def score_h_dimension(sec_h, job_data, industry, patents=None, sic=None, ticker=None, sec_m=None):
     scores = {}
     sources_used = []
 
@@ -1091,7 +1106,7 @@ def score_h_dimension(sec_h, job_data, industry, patents=None, sic=None, ticker=
     RPE_RATIO_LO, RPE_RATIO_HI = 0.25, 4.0
     rpe_ratio = (industry_median / max(rpe, 1)) if (rpe and _med_ok) else None
     # H.1 peers 2026-12-04: an extreme ratio is a measurement (scored, clipped in _rpe_score); only bad inputs are withheld.
-    _ratio_ok = rpe_ratio is not None and _inputs_ok
+    _ratio_ok = rpe_ratio is not None and _inputs_ok and (_research_share(sec_m) or 0) < H1_MAX_RESEARCH_SHARE
     if _ratio_ok:   # measured by source 2026-12-16: on the group median it scores 50 and is measured
         MEASURED_BY_SOURCE.add("H.1")
 
@@ -2455,7 +2470,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
 
     D_H, h_detail, h_src = score_h_dimension(
         sec_h, job_data, industry,
-        patents=ext.get("patents"), sic=sic, ticker=ticker)
+        patents=ext.get("patents"), sic=sic, ticker=ticker, sec_m=sec_m)
     D_U, u_detail, u_src = score_u_dimension(
         sec_u, glassdoor_data, industry, ss,
         ticker=ticker, company_name=company_name,

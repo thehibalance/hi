@@ -537,6 +537,24 @@ def _sec_filing_revenue(cik, subm, sic="", after=None):
         return None
     return p[0], p[1], f"{p[2]} ({form} filed {filed})", p[3], p[4]
 
+
+_SEC_RD_CONCEPTS = ("ResearchAndDevelopmentExpense", "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost")
+
+
+def sec_research_expense(facts, end=None, currency="USD", fx=1.0):
+    """(R&D in USD, period end): the fiscal year ending `end` (the revenue's) when filed, else the latest one. 2026-12-22.
+    Before, it was the oldest year of the latest 10-K, the same `fy` mistake SEC revenue v2 fixed."""
+    g = (facts or {}).get("us-gaap") or {}
+    latest = None
+    for c in _SEC_RD_CONCEPTS:
+        by_end = _sec_annual(((g.get(c) or {}).get("units") or {}).get(currency or "USD"))
+        if end and by_end.get(end):
+            return by_end[end] * (fx or 1.0), end
+        if by_end and (latest is None or max(by_end) > latest[1]):
+            latest = (by_end[max(by_end)] * (fx or 1.0), max(by_end))
+    return latest or (None, None)
+
+
 # ── SEC revenue v3 END ────────────────────────────────────────────────────────────────
 
 
@@ -610,11 +628,11 @@ def fetch_sec(company_name, ticker):
                             result["headcount_change_pct"] = round((curr - prev) / prev * 100, 1)
                 
                 # R&D
-                rd_data = us_gaap.get("ResearchAndDevelopmentExpense", {})
-                rd_units = rd_data.get("units", {}).get("USD", [])
-                annual_rd = [r for r in rd_units if r.get("form") == "10-K" and r.get("fy", 0) >= 2022]
-                if annual_rd:
-                    result["rd_expense"] = sorted(annual_rd, key=lambda x: x.get("fy", 0), reverse=True)[0].get("val", 0)
+                _rdv, _rdend = sec_research_expense(facts.get("facts", {}), result.get("revenue_period_end"),
+                                                    result.get("revenue_currency"), result.get("fx_to_usd"))
+                if _rdv and _sec_current(_rdend):
+                    result["rd_expense"] = _rdv
+                    result["rd_period_end"] = _rdend
                 
                 # Compute derived signals
                 rev = float(result.get("revenue", 0) or 0)
@@ -659,6 +677,7 @@ def fetch_sec(company_name, ticker):
         "m_signals": {
             "litigation": {"value": 0},
             "rd_expense": result.get("rd_expense", 0),
+            "rd_period_end": result.get("rd_period_end"),
             "revenue": result.get("revenue", 0),  # Stored so downstream merge can compute RPE
             "revenue_source": "SEC" if result.get("revenue") else None,  # SEC revenue v2
             "revenue_period_end": result.get("revenue_period_end"),
