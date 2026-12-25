@@ -16,8 +16,8 @@ What the number does not say: SEC does not let companies annualize part-time pay
 the median. The industry comparison absorbs part of that, not all. Smaller reporting, emerging growth and foreign
 companies are exempt; a company with no verified figure is not measured, never scored low.
 
-Kept on the last record and printed as REVIEW: a new proxy that moves the median more than 2.5x. After reading one by
-hand, add its accession number to REVIEWED with the median and the CEO pay it states.
+Kept on the last verified record and printed as REVIEW every night: a new proxy that cannot be verified, or one that moves
+the median more than 2.5x. It is not downloaded again until the reader changes. After reading one by hand, add its accession number to REVIEWED with the median and the CEO pay it states.
 A proxy older than 550 days expires.
 """
 import argparse
@@ -107,7 +107,7 @@ def main():
 
     recs = json.load(open(HERE / "data" / "sec" / "all_companies.json"))
     recs = recs.get("companies", []) if isinstance(recs, dict) else recs
-    rows, failed, read_now, review, streak = {}, [], 0, [], 0
+    rows, failed, read_now, streak = {}, [], 0, 0
     for r in sorted((r for r in recs if isinstance(r, dict) and r.get("ticker")), key=lambda r: str(r["ticker"])):
         t = str(r["ticker"]).upper()
         cik = sec_index.get_cik(t)
@@ -125,7 +125,9 @@ def main():
                 streak = 0
                 continue
             acc, filed, doc = b["accessionNumber"][i], b["filingDate"][i], b["primaryDocument"][i]
-            if prev and prev.get("accession") == acc and prev.get("reader") == READER and acc not in REVIEWED:
+            held = (prev or {}).get("held") or {}
+            if prev and acc not in REVIEWED and READER in (prev.get("reader") if prev.get("accession") == acc else None,
+                                                           held.get("reader") if held.get("accession") == acc else None):
                 rows[t] = prev
                 streak = 0
                 continue
@@ -143,10 +145,16 @@ def main():
                "url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc}"}
         if got and got[0] in ("verified", "reviewed"):
             row.update(median_pay=round(got[2]), ceo_pay=round(got[3]), ceo_pay_ratio=round(got[3] / got[2], 2))
-            before = prev and prev.get("median_pay")
-            if before and got[0] == "verified" and prev.get("accession") != acc and not 1 / JUMP <= got[2] / before <= JUMP:
-                review.append(f"{t} {before:,} -> {round(got[2]):,}, proxy {acc} filed {filed}")
-                row = prev
+        # Keep-last-good 2026-12-25: SMCI's new proxy could not be read and replaced a verified record with nothing.
+        before = prev and prev.get("accession") != acc and prev.get("median_pay")
+        why = None
+        if before and prev["filed"] >= oldest and acc not in REVIEWED:
+            if not row.get("median_pay"):
+                why = f"new proxy {row['status']}"
+            elif not 1 / JUMP <= got[2] / before <= JUMP:
+                why = f"median {before:,} -> {round(got[2]):,}"
+        if why:
+            row = {**prev, "held": {"accession": acc, "filed": filed, "url": row["url"], "why": why, "reader": READER}}
         rows[t] = row
 
     sic = {str(r["ticker"]).upper(): (r.get("n_signals") or {}).get("sic") for r in recs if isinstance(r, dict) and r.get("ticker")}
@@ -158,6 +166,8 @@ def main():
             seen.add(r["cik"])
             by[r["industry_group"]].append(r["median_pay"])
             every.append(r["median_pay"])
+    review = [f"{t}: {r['held']['why']}, filed {r['held']['filed']}; using {r['median_pay']:,} from {r['filed']}  {r['held']['url']}"
+              for t, r in sorted(use.items()) if r.get("held")]
     if len(every) < 100:
         print(f"   only {len(every)} companies with a verified figure: nothing written")
         return 1

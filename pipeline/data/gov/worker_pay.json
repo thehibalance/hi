@@ -2,7 +2,7 @@
  "source": "SEC proxy statements (DEF 14A), Reg S-K Item 402(u)",
  "meta": {
   "built": "2026-12-25",
-  "measured": 894,
+  "measured": 895,
   "failed": [],
   "all_median": 85536,
   "rule": "max(20, min(80, 50 + 15 x log2(median pay / industry median)))",
@@ -12508,12 +12508,19 @@
   },
   "SMCI": {
    "cik": 1375365,
-   "status": "not found",
+   "status": "verified",
    "reader": "proxy_pay_reader v1",
-   "filed": "2026-12-23",
-   "accession": "0001375365-26-000029",
-   "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000029/smci-20261223.htm",
-   "measured": false
+   "filed": "2026-03-03",
+   "accession": "0001375365-26-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000008/smci-20260303.htm",
+   "median_pay": 86832,
+   "ceo_pay": 13518,
+   "ceo_pay_ratio": 0.16,
+   "industry_group": "BusEq",
+   "measured": true,
+   "reference": 85814,
+   "reference_group": "BusEq",
+   "u6": 50.3
   },
   "SMFG": {
    "cik": 1022837,
