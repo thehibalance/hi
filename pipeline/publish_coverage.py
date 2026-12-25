@@ -28,7 +28,7 @@ from pathlib import Path
 THRESHOLD = 2
 NOT_EVIDENCE = {"Industry", "Manual Scoring"}
 ADDED = ("measured_sources", "measured_dimensions", "measured_count", "grade_status", "graded", "coverage_label",
-         "peer_median", "peer_n", "graded_median", "graded_n")
+         "peer_median", "peer_n", "graded_median", "graded_n", "reasons", "score_math")
 PEER_MIN = 8   # peer medians 2026-12-09: a group median needs this many graded companies
 
 
@@ -81,6 +81,19 @@ def main():
             r["peer_n"] = len(by.get(r.get("industry_group"), []))
             r["graded_median"] = allm
             r["graded_n"] = len(g)
+    # Why this score 2026-12-25: the facts behind each measured signal, and the composite written out (reasons.py).
+    # A failure here never blocks the scores; the rows then carry no reasons.
+    try:
+        import reasons as _reasons
+        n_, missing_ = _reasons.add_reasons(rows)
+        print(f"  reasons on {n_} rows; measured signals without a sentence: "
+              + (", ".join(f"{k} {len(v)} ({', '.join(str(x) for x in v[:5])})" for k, v in sorted(missing_.items())) or "none"))
+    except Exception as e:
+        print(f"  !! reasons not added: {type(e).__name__}: {e}")
+        for r in rows:
+            if isinstance(r, dict):
+                r.pop("reasons", None)
+                r.pop("score_math", None)
     print(f"  graded median {allm} (n={len(g)}); group medians where {PEER_MIN}+ graded: "
           + ", ".join(f"{k} {v} (n={len(by[k])})" for k, v in sorted(med.items(), key=lambda x: -len(by[x[0]]))))
     small = sorted((k, len(v)) for k, v in by.items() if len(v) < PEER_MIN)
