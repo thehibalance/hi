@@ -372,8 +372,8 @@ def _rpe_inputs_ok(ticker, rpe, headcount=None):
     return True
 
 
-# H.1 research share 2026-12-22: a company that spends half its revenue or more on research barely sells yet, so revenue
-# per employee does not describe its staffing. Both figures are SEC's, for the same fiscal year; otherwise the rule is not
+# H.1 research share 2026-12-22: a company that spends half its revenue or more on research is staffed for research, not
+# for its sales, so revenue per employee does not describe it. Both figures are SEC's, for the same fiscal year; otherwise the rule is not
 # applied. The half is HI Grade's judgement.
 H1_MAX_RESEARCH_SHARE = 0.5
 
