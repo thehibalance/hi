@@ -1470,6 +1470,32 @@ function renderDet(c) {
   // v1.10.2: close navy band wrapping the hero
   h += '</div></div>';
 
+  // WHY THIS SCORE 2026-12-25: the facts behind each measured signal and the arithmetic, written nightly by
+  // pipeline/reasons.py from the same numbers the engine scored. Fixed sentences, shown as published.
+  if (Array.isArray(c.reasons) && c.reasons.length) {
+    var RC = { 'raises': ['#16A34A', '\u25B2'], 'lowers': ['#DC2626', '\u25BC'], 'near 50': ['#6B7280', '\u25CF'], 'not scored': ['#9CA3AF', '\u25CB'] };
+    var RX = function(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    h += '<div style="margin:24px 0 28px">';
+    h += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">Why this score</div>';
+    h += '<div style="border:1px solid #E5E7EB;border-radius:12px;background:white;overflow:hidden">';
+    c.reasons.forEach(function(r, i) {
+      var k = RC[r.effect] || RC['near 50'];
+      h += '<div style="display:flex;gap:12px;padding:14px 16px;' + (i ? 'border-top:1px solid #F3F4F6' : '') + '">';
+      h += '<span style="color:' + k[0] + ';font-size:12px;line-height:1.7;flex-shrink:0" title="' + RX(r.effect) + '">' + k[1] + '</span>';
+      h += '<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:3px">';
+      h += '<span style="font-size:13px;font-weight:700;color:var(--navy)">' + RX(r.name) + '</span>';
+      h += '<span style="font-size:13px;font-weight:700;color:' + k[0] + ';white-space:nowrap">' + (r.score == null ? 'Not scored' : Math.round(r.score * 10) / 10) + '</span></div>';
+      h += '<div style="font-size:13px;color:#374151;line-height:1.6">' + RX(r.text) + '</div>';
+      if (/^https:\/\//.test(r.url || '')) h += '<a href="' + RX(r.url) + '" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:underline">' + RX(r.source) + '</a>';
+      h += '</div></div>';
+    });
+    if (isGraded && c.score_math) {
+      h += '<div style="padding:14px 16px;background:#F9FAFB;border-top:1px solid #E5E7EB;font-size:12px;color:#374151;line-height:1.7"><strong>The math:</strong> ' + RX(c.score_math);
+      h += '<div style="color:var(--muted)">Each letter is the average of its signals. The 50 keeps a score that rests on little data near the middle.</div></div>';
+    }
+    h += '</div></div>';
+  }
+
   // SECTION 2: THE STORY
   if (hbActive || hasAHI || hasHW) {
     var bgColor = hbActive ? hb.bg : '#FEE2E2';
