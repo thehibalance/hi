@@ -367,6 +367,55 @@ def seed_to_record(s):
     return record
 
 
+# ═══ PUBLIC RECORDS (decided by Aaron 2026-12-25) ═══
+# 1. A hand-typed score is not published. Those companies stay searchable as "not yet graded", with no number anywhere.
+# 2. Algorithmic Harm and Harm Documentation are typed claims without a dated record each. They have been out of the score
+#    since 2026-12-01 and are now out of the API until each claim has its own public record. The fields keep their shape.
+_TYPED = ("composite", "spec_version", "D_H", "D_U", "D_M", "D_A", "D_N", "genome", "satire", "notes", "triggering_dimension", "hi_balanced_gates")
+
+
+def _public(c):
+    if not isinstance(c, dict):
+        return c
+    if "grade_status" not in c:
+        _annotate_row(c)
+    c["algo_harm"] = {"has_harm": False, "algo_harm_score": 0, "flags": [], "penalties": {}}
+    c["harm_documentation"] = {"has_harm": False, "flags": [], "sources": []}
+    c.pop("algorithmic_harm_score", None)
+    c["humanwashing_flags"] = [f for f in c.get("humanwashing_flags") or [] if not str(f).startswith(("AH:", "HD:"))]
+    if c.get("grade_status") == "not_yet_graded":
+        for k in _TYPED:
+            c.pop(k, None)
+        c.update(graded=False, hi_grade="not_yet_graded", floor_triggered=False, balance_floor=False, data_sources=[], confidence="None",
+                 measured_dimensions=[], measured_count=0, measured_sources={}, coverage_label="not yet graded", signal_coverage="")
+    return c
+
+
+def _graded():
+    """Graded companies, highest score first. Every ranking and average uses only these."""
+    return [c for c in ALL_COMPANIES if c.get("graded") and c.get("composite") is not None]
+
+
+def _old_app():
+    """The iPhone app up to 1.2.2 shows a missing score as 0, so it is not sent companies without one. A later version
+    that can show "not yet graded" says so with the X-HI-Client header."""
+    return "CFNetwork" in (request.headers.get("User-Agent") or "") and not request.headers.get("X-HI-Client")
+
+
+HUMAN_PAGES = {}
+
+
+def _load_human_pages():
+    """Decline, Heartbeat and Wave, written nightly by human_pages.py."""
+    HUMAN_PAGES.clear()
+    for name in ("decline", "heartbeat", "wave"):
+        try:
+            with open(DATA_DIR.parent / "human_pages" / f"{name}.json") as f:
+                HUMAN_PAGES[name] = json.load(f)
+        except Exception as e:
+            print(f"  HUMAN {name}: not loaded ({e})")
+
+
 def normalize_name(name):
     """Aggressively normalize company name for dedup matching."""
     if not name:
@@ -646,7 +695,11 @@ def build_index():
             print(f"  Seed data: {seed_added} added, {seed_skipped} skipped (already scored)")
             break
 
-    ALL_COMPANIES.sort(key=lambda x: x.get("composite", 0), reverse=True)
+    # Public records 2026-12-25: applied to every record once, before anything is ranked or counted.
+    for _c in ALL_COMPANIES:
+        _public(_c)
+    ALL_COMPANIES.sort(key=lambda x: x.get("composite") or 0, reverse=True)
+    _load_human_pages()
     
     # Compute HI Balanced threshold
     # Daily: use saved threshold. Quarterly: recalculate.
@@ -704,12 +757,12 @@ def build_index():
         h100_avg = round(sum(h100_composites) / len(h100_composites))
         dim_avgs = {}
         for dim in ["D_H", "D_U", "D_M", "D_A", "D_N"]:
-            vals = [c.get(dim, 0) for c in HUMAN100 if c.get(dim, 0) > 0]
+            vals = [c[dim] for c in HUMAN100 if c.get(dim) is not None and dim[-1] in (c.get("measured_dimensions") or [])]
             dim_avgs[dim] = round(sum(vals) / len(vals)) if vals else 0
         HUMAN100_META = {
             "average_composite": h100_avg,
             "dimension_averages": dim_avgs,
-            "rebalance_date": "Quarterly",
+            "rebalance_date": "Nightly",
             "hi_balanced_count": sum(1 for c in HUMAN100 if c.get("hi_balanced")),
         }
     print(f"  HUMAN 100: {len(HUMAN100)} constituents")
@@ -928,7 +981,10 @@ def search():
     seen_norms = set()
     scored_results = []  # list of (relevance, composite, record)
 
+    old_app = _old_app()
     for c in ALL_COMPANIES:
+        if old_app and c.get("composite") is None:
+            continue
         try:
             name = (c.get("company") or "").lower()
             name_norm = normalize_name(c.get("company") or "")
@@ -988,11 +1044,11 @@ def list_grades():
     per_page = max(1, min(int(request.args.get("per_page", 50) or 50), 200))
     grade_filter = sanitize_input(request.args.get("grade", ""), 10).upper()
 
-    filtered = ALL_COMPANIES
+    filtered = _graded()
     if grade_filter:
         gmap = {"A": "A", "B": "B", "C": "C", "D": "D", "F": "F"}
         target = gmap.get(grade_filter, grade_filter)
-        filtered = [c for c in ALL_COMPANIES if c.get("hi_grade") == target]
+        filtered = [c for c in filtered if c.get("hi_grade") == target]
 
     total = len(filtered)
     start = (page - 1) * per_page
@@ -1012,7 +1068,7 @@ def list_grades():
 def top_grades():
     limit = min(int(request.args.get("limit", 10)), 1000)
     results = []
-    for i, c in enumerate(ALL_COMPANIES[:limit]):
+    for i, c in enumerate(_graded()[:limit]):
         rec = dict(c)
         rec["rank"] = i + 1
         results.append(rec)
@@ -1022,7 +1078,7 @@ def top_grades():
 @app.route("/api/v1/grades/bottom")
 def bottom_grades():
     limit = min(int(request.args.get("limit", 10)), 1000)
-    bottom = list(reversed(ALL_COMPANIES[-limit:]))
+    bottom = list(reversed(_graded()[-limit:]))
     results = []
     for i, c in enumerate(bottom):
         rec = dict(c)
@@ -1035,16 +1091,18 @@ def bottom_grades():
 def stats():
     grades = {}
     for c in ALL_COMPANIES:
-        g = c.get("hi_grade", "?")
+        g = c.get("grade_status", "?")
         grades[g] = grades.get(g, 0) + 1
 
-    composites = [c["composite"] for c in ALL_COMPANIES if c.get("composite")]
+    graded = _graded()
+    composites = [c["composite"] for c in graded]
     avg = round(sum(composites) / len(composites)) if composites else 0
     threshold = load_saved_threshold() or compute_hi_balanced_threshold(ALL_COMPANIES)
     certified_count = sum(1 for c in ALL_COMPANIES if c.get("hi_balanced"))
 
     return jsonify({
         "total_companies": len(ALL_COMPANIES),
+        "graded_companies": len(graded),
         "domains_indexed": len(COMPANIES),
         "tickers_indexed": len(TICKERS),
         "grade_distribution": grades,
@@ -1052,7 +1110,7 @@ def stats():
         "hi_balanced_threshold": threshold,
         "hi_balanced_count": certified_count,
         "humanwashing_flagged": sum(1 for c in ALL_COMPANIES if c.get("humanwashing_flags")),
-        "floor_rule_triggered": sum(1 for c in ALL_COMPANIES if c.get("floor_triggered")),
+        "floor_rule_triggered": sum(1 for c in graded if c.get("floor_triggered")),
         "balance_floor_triggered": sum(1 for c in ALL_COMPANIES if c.get("balance_floor")),
         "data_sources": len(get_contributing_sources()),
         "data_sources_list": get_contributing_sources(),
@@ -1096,6 +1154,18 @@ def heartbeat_company(ticker):
     if ticker in HEARTBEAT:
         return jsonify(HEARTBEAT[ticker])
     return jsonify({"error": "not_found", "ticker": ticker}), 404
+
+
+# ═══ HUMAN DECLINE, HEARTBEAT, WAVE — rebuilt on measured facts 2026-12-25 (human_pages.py) ═══
+
+@app.route("/api/v1/pages/<name>")
+def human_page(name):
+    """decline: companies with warning signs on record. heartbeat: dated events and score moves. wave: facts by industry."""
+    if name not in ("decline", "heartbeat", "wave"):
+        return jsonify({"error": "not_found"}), 404
+    if name not in HUMAN_PAGES:
+        return jsonify({"error": "not_ready", "message": "Written by the next nightly run."}), 503
+    return jsonify(HUMAN_PAGES[name])
 
 
 # ═══ HUMAN 100 INDEX — Patent Feature ═══

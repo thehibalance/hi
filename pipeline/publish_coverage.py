@@ -108,6 +108,13 @@ def main():
     with open(P, "w") as f:
         json.dump(raw, f, indent=2)
     print(f"  wrote {P}")
+    # HUMAN Decline, Heartbeat and Wave 2026-12-25: built from the rows just written. A failure keeps last night's pages.
+    try:
+        import human_pages as _pages
+        d = _pages.build(rows, P.resolve().parent.parent / "human_pages")
+        print(f"  human pages: {d['decline']['with_signs']} companies with a warning sign, {d['heartbeat']['count']} events, {len(d['wave']['industries'])} industries")
+    except Exception as e:
+        print(f"  !! human pages not rebuilt: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":
