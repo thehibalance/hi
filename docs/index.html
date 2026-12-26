@@ -77,7 +77,7 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 @media(max-width:768px){.feature-grid,.price-grid,.app-features{grid-template-columns:1fr}.nav-links{gap:8px;flex-wrap:wrap}}
 </style></head><body>
 <nav><div class="nav-inner"><div style="display:flex;align-items:center;gap:24px"><div class="nav-dropdown" style="padding:0"><span class="nav-brand" onclick="showPage('home')" style="position:relative;display:flex;align-items:center;gap:8px"><img src="/logo-512.png" alt="hi." style="height:32px;width:32px;border-radius:50%;object-fit:cover;background:white;padding:2px"></span><div class="nav-dd-menu" style="left:0;transform:none"><span class="nav-dd-item" onclick="showPage('app')">📱 App</span><span class="nav-dd-item" onclick="showPage('extension')">🌐 Extension</span><span class="nav-dd-item" onclick="showPage('api')">⚡ API</span></div></div><div class="nav-links">
-<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span></div></div>
+<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ Public Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span></div></div>
 <span class="nav-link" id="nav-methodology" onclick="showPage('methodology')">Methodology</span>
 <span class="nav-link" id="nav-sources" onclick="showPage('sources')">Sources</span>
 
@@ -480,6 +480,7 @@ fetchBalancedBoardForSpotlight();
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/grades/top?limit=10</span><span class="ep-desc">Highest graded companies</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/stats</span><span class="ep-desc">Database statistics</span></div>
 <div style="margin:24px 0 12px"><div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px">HUMAN PAGES</div><div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:2px">Rebuilt every night from measured facts</div></div>
+<div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/contracts</span><span class="ep-desc">Big federal contractors and their low marks</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/decline</span><span class="ep-desc">Companies with warning signs on record</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/heartbeat</span><span class="ep-desc">Dated events and score moves</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/wave</span><span class="ep-desc">Pay, injuries and filings by industry</span></div>
@@ -685,6 +686,17 @@ fetchBalancedBoardForSpotlight();
 </style>
 <div id="declineList" style="margin-top:16px"><div style="text-align:center;color:var(--muted);padding:40px">Loading...</div></div>
 <div style="text-align:center;margin-top:32px;font-size:11px;color:var(--muted)">HUMAN Decline™ · Morf Innovations LLC</div>
+</div>
+</div>
+<div id="page-contracts" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
+<div class="subpage">
+<h1 class="section-title" style="font-size:36px">🏛️ Public Money</h1>
+<p class="subpage-sub">Big federal contractors, next to their low marks.</p>
+<div class="about-card" style="border-left:4px solid #C49B20;padding:20px;margin-bottom:24px">
+<p style="color:#444;line-height:1.7;margin:0">These companies were awarded $100 million or more in federal contracts in the last 12 months, and score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid, and they are not scored. A low mark covers the whole company, not the work done under a contract. We match companies to the government's records by hand, so a company missing here may still have contracts.</p>
+</div>
+<div id="contractsStats" style="display:flex;gap:16px;margin:20px 0;flex-wrap:wrap;justify-content:center"></div>
+<div id="contractsList" style="margin-top:24px"><div style="text-align:center;color:var(--muted);padding:40px">Loading...</div></div>
 </div>
 </div>
 <div id="page-genome" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
@@ -1732,7 +1744,7 @@ fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'
 function submitInvestorWaitlist(){var e=document.getElementById('investorEmail').value.trim();if(!e)return;fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,type:'investor_feed_waitlist',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('investorSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}document.getElementById('investorEmail').value=''}).catch(function(){})}
 function submitReportRequest(company,ticker){fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:company,ticker:ticker,type:'report_request',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('reportSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}}).catch(function(){})}
 function startCheckout(tier){fetch(API+'/stripe/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tier:tier})}).then(function(r){return r.json()}).then(function(d){if(d.url){window.location.href=d.url}else{window.location.href=String.fromCharCode(109,97,105,108,116,111,58,104,105,64,116,104,101,104,105,98,97,108,97,110,99,101,46,111,114,103)+'?subject=HI%20API%20'+tier+'%20Access'}}).catch(function(){window.location.href=String.fromCharCode(109,97,105,108,116,111,58,104,105,64,116,104,101,104,105,98,97,108,97,110,99,101,46,111,114,103)+'?subject=HI%20API%20'+tier+'%20Access'})}
-function submitCompanyContact(){var c=document.getElementById('companyContactName').value.trim();var e=document.getElementById('companyContactEmail').value.trim();if(!c||!e)return;fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:c,email:e,type:'company_improve',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}document.getElementById('companyContactName').value='';document.getElementById('companyContactEmail').value=''}).catch(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}})}var pageHistory=['home'];var _goingBack=false;function showPage(p){if(!_goingBack&&p!=='detail'&&pageHistory[pageHistory.length-1]!==p)pageHistory.push(p);['home','detail','about','contact','extension','app','api','heartbeat','human100','arbitrage','moat','compare','contagion','watermark','consciousness','wave','decline','genome','methodology','sources','limitations'].forEach(function(pg){var el=document.getElementById('page-'+pg);if(el)el.className=pg===p?'page':'page hidden';var n=document.getElementById('nav-'+pg);if(n)n.className=pg===p?'nav-link active':'nav-link'});window.scrollTo(0,0)}
+function submitCompanyContact(){var c=document.getElementById('companyContactName').value.trim();var e=document.getElementById('companyContactEmail').value.trim();if(!c||!e)return;fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:c,email:e,type:'company_improve',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}document.getElementById('companyContactName').value='';document.getElementById('companyContactEmail').value=''}).catch(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}})}var pageHistory=['home'];var _goingBack=false;function showPage(p){if(!_goingBack&&p!=='detail'&&pageHistory[pageHistory.length-1]!==p)pageHistory.push(p);['home','detail','about','contact','extension','app','api','heartbeat','human100','arbitrage','moat','compare','contagion','watermark','consciousness','wave','decline','contracts','genome','methodology','sources','limitations'].forEach(function(pg){var el=document.getElementById('page-'+pg);if(el)el.className=pg===p?'page':'page hidden';var n=document.getElementById('nav-'+pg);if(n)n.className=pg===p?'nav-link active':'nav-link'});window.scrollTo(0,0)}
 function goBack(){pageHistory.pop();var prev=pageHistory.length?pageHistory[pageHistory.length-1]:'home';_goingBack=true;showPage(prev);_goingBack=false}
 document.addEventListener('click',function(e){if(!e.target.closest('.search-input')&&!e.target.closest('.search-results')){var r1=document.getElementById('searchResults');if(r1)r1.className='search-results';var r2=document.getElementById('cmpResults2');if(r2)r2.className='search-results';var r3=document.getElementById('cmpResults1');if(r3)r3.className='search-results'}});
 async function loadHuman100(){try{var r=await fetch(API+'/api/v1/human100');var d=await r.json();var meta=d.metadata||{};var list=d.constituents||[];var seen={};list=list.filter(function(c){if(!c.ticker||c.ticker.length<1||c.ticker.length>5)return false;if(seen[c.ticker])return false;seen[c.ticker]=true;return true}).map(function(c){if(c.company)c.company=c.company.replace(/\\([A-Z]{2,3})\\/g,'').replace(/\s+/g,' ').trim();return c;});var se=document.getElementById('h100Stats');if(se)se.innerHTML=[['🏆',list.length,'Constituents'],['📊',Math.round(meta.average_composite||0),'Avg Score'],['📅','Nightly','Ranked']].map(function(x){return'<div style="text-align:center"><div style="font-size:20px">'+x[0]+'</div><div style="font-size:22px;font-weight:800;color:var(--navy)">'+x[1]+'</div><div style="font-size:11px;color:var(--muted)">'+x[2]+'</div></div>'}).join('');var da=meta.dimension_averages||{};var de=document.getElementById('h100DimAvg');if(de)de.innerHTML=['H','U','M','A','N'].map(function(dm){var v=da['D_'+dm];if(!v)return'';return'<div style="text-align:center;padding:6px 12px;background:'+sc(v)+'15;border:1px solid '+sc(v)+'30;border-radius:8px"><div style="font-size:16px;font-weight:800;color:'+sc(v)+'">'+v+'</div><div style="font-size:10px;color:var(--muted)">'+dm+'</div></div>'}).join('');var le=document.getElementById('h100List');if(le){
@@ -1942,7 +1954,7 @@ init();
 function _hashRoute(){
   var h = (location.hash||'').replace('#','').trim();
   if (!h) return;
-  var validPages = ['home','detail','about','contact','extension','app','api','heartbeat','human100','compare','consciousness','wave','decline','genome','methodology','sources','limitations'];
+  var validPages = ['home','detail','about','contact','extension','app','api','heartbeat','human100','compare','consciousness','wave','decline','contracts','genome','methodology','sources','limitations'];
   if (validPages.indexOf(h) >= 0) {
     showPage(h);
   }
@@ -2048,7 +2060,22 @@ window.addEventListener('hashchange', _hashRoute);
     el('genomeGrid').innerHTML = out.join('') || note('No genome data available right now.');
   }
 
-  decline(); heartbeat(); wave(); genome();
+  // PUBLIC MONEY 2026-12-26: big federal contractors beside their low marks. Contracts are shown, never scored.
+  async function contracts() {
+    try {
+      var P = await get('contracts'), B = function (v) { return v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + Math.round(v / 1e6) + 'M'; };
+      el('contractsStats').innerHTML = stat(P.companies.length, 'With a low mark') + stat(P.checked, 'Big contractors checked') + stat(B(P.checked_total), 'Their federal contracts, 12 months');
+      el('contractsList').innerHTML = P.companies.map(function (c) {
+        return '<div class="dc"><div ' + open(c).replace('hp-co', 'hp-co dc-head') + '><div style="flex:1;min-width:0"><div class="dc-name">' + X(c.company) + '</div>' +
+          '<div class="dc-sub">' + (c.industry_group ? X(c.industry_group) + ' · ' : '') + '<strong style="color:var(--navy)">' + B(c.contracts) + ' in federal contracts</strong></div></div>' +
+          '<div class="dc-score" style="color:' + sc(c.composite) + '">' + c.composite + '<span>HI GRADE</span></div></div>' +
+          '<div class="dc-row"><div class="dc-sig">Federal contracts</div><div class="dc-fact">' + X(c.contract_text) + ' <span style="font-size:11px;white-space:nowrap">' + link(c.url, 'USAspending.gov') + '</span></div></div>' +
+          c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig"><span class="dc-num">' + Math.round(f.score) + '</span>' + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</div>';
+      }).join('') || note('No company matches right now.');
+    } catch (e) { el('contractsList').innerHTML = note('This list is written by the nightly update and is not available right now.'); }
+  }
+
+  decline(); heartbeat(); wave(); contracts(); genome();
 })();
 </script>
 

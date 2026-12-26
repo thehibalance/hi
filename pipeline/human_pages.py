@@ -13,6 +13,9 @@ It replaces the versions withheld on 2026-12-09, which counted news keywords, 8-
   heartbeat.json  what happened, newest first: late SEC reports and restatements filed in the last 365 days, and every score
                   that moved by 3 points or more since the night before, with the signals that moved it. Moves are
                   recorded from the first night this runs and kept for 90 days; a change of scoring rules is not a move.
+  contracts.json  companies awarded $100 million or more in federal contracts in the last 12 months that also have a low mark
+                  (under 47.5) on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Largest contracts first.
+                  The contracts are shown, not scored.
   wave.json       facts by industry (8+ graded companies): median worker pay, CEO pay ratio and sales per worker, the
                   injury rate against the expected one, and how many companies filed late or restated.
 """
@@ -22,6 +25,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+CONTRACT_MIN = 100_000_000
 WARN, GROUP_MIN, FACT_MIN, MOVE = 35, 8, 5, 3
 # Change this date with any scoring rule that the spec version does not show: that night's moves are ours, not the companies'.
 RULES = "2026-12-26c"     # 12-26: worker pay compared from 5 companies up. 12-26b: N.3 worker disclosure added. c: M.3 taxes paid
@@ -53,6 +57,21 @@ def decline(rows):
     return {"rule": f"A measured signal at {WARN} or lower, or a late SEC report or restatement in the last three years. How much a company says about its workers (N.3) is not one.",
             "graded": len(rows), "with_signs": len(out), "by_signs": {str(n): sum(x["signs"] == n for x in out) for n in sorted({x["signs"] for x in out}, reverse=True)},
             "companies": out}
+
+
+def contracts(rows, gov):
+    by, of = gov.get("companies") or {}, {"U.2", "U.6", "A.1", "A.3", "M.3"}
+    checked = [r for r in rows if (by.get(r.get("ticker")) or {}).get("contracts", 0) >= CONTRACT_MIN]
+    out = []
+    for r in checked:
+        g = next((x for x in r.get("reasons") or [] if x["signal"] == "GOV"), None)
+        low = [x for x in r.get("reasons") or [] if x["signal"] in of and x["score"] < 47.5]
+        if g and low:
+            out.append({"company": r["company"], "ticker": r["ticker"], "composite": r["composite"], "industry_group": r.get("industry_group"), "contracts": by[r["ticker"]]["contracts"],
+                        "contract_text": g["text"].split(" Contracts are payment")[0], "url": g["url"], "facts": [{k: x[k] for k in ("signal", "name", "score", "text", "source", "url")} for x in low]})
+    out.sort(key=lambda x: -x["contracts"])
+    return {"rule": f"Graded companies awarded ${CONTRACT_MIN // 10**6} million or more in federal contracts in 12 months, with a measured signal under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid.",
+            "read": (gov.get("meta") or {}).get("read"), "checked": len(checked), "checked_total": sum(by[r["ticker"]]["contracts"] for r in checked), "companies": out}
 
 
 def heartbeat(rows, n5, state, today):
@@ -133,7 +152,8 @@ def build(rows, folder, today=None):
     folder.mkdir(parents=True, exist_ok=True)
     gov = HERE / "data" / "gov"
     hb, state = heartbeat(graded, _load(gov / "sec_filing_n5.json"), _load(folder / "state.json"), today)
-    pages = {"decline": decline(graded), "heartbeat": hb, "wave": wave(graded, _load(gov / "osha_ita_u2_2024.json").get("companies") or {}), "state": state}
+    pages = {"decline": decline(graded), "heartbeat": hb, "wave": wave(graded, _load(gov / "osha_ita_u2_2024.json").get("companies") or {}),
+             "contracts": contracts(graded, _load(gov / "public_money.json")), "state": state}
     for name, d in pages.items():
         if name != "state":
             d["updated"] = str(today)
