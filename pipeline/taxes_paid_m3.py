@@ -43,6 +43,9 @@ PRE = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNon
        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
        "IncomeLossFromContinuingOperationsBeforeIncomeTaxes"]
 NET, OWN, TAX = "ProfitLoss", "NetIncomeLoss", "IncomeTaxExpenseBenefit"
+# Profit that belongs to outside owners, as the company states it. Not worked out as ProfitLoss minus NetIncomeLoss: SEC's
+# file holds a stray NetIncomeLoss for some companies (FedEx 0), which made outside owners look like all of it.
+OUTSIDE = "NetIncomeLossAttributableToNoncontrollingInterest"
 
 
 def score(rate, yardstick):
@@ -50,7 +53,7 @@ def score(rate, yardstick):
 
 
 def status(r):
-    """Why a company is or is not measured. r: by {year: [tax paid, profit]}, net, own, sic, company."""
+    """Why a company is or is not measured. r: by {year: [tax paid, profit]}, outside (share of profit), sic, company."""
     p = [b for _, b in r["by"].values()]
     if not p:
         return "no figures"
@@ -64,7 +67,7 @@ def status(r):
         return "no profit over the period"
     if -sum(min(0, b) for b in p) > LOSS_MAX * sum(max(0, b) for b in p):
         return "losses over a tenth of profits"
-    if r.get("net") and r["net"] > 0 and r.get("own") is not None and 1 - r["own"] / r["net"] > OUTSIDE_MAX:
+    if (r.get("outside") or 0) > OUTSIDE_MAX:
         return "outside owners hold over a quarter"
     return "measured"
 
@@ -162,7 +165,7 @@ def collect(today, cache, kept):
                 time.sleep(4 * (i + 1))
         raise RuntimeError(f"SEC did not answer for {tag} {y}")
 
-    val = {t: {y: frame(t, y) for y in span} for t in PAID + PRE + [NET, OWN, TAX]}
+    val = {t: {y: frame(t, y) for y in span} for t in PAID + PRE + [NET, OWN, TAX, OUTSIDE]}
     if max(len(val[PAID[0]][y]) for y in span) < 1000 or max(len(val[TAX][y]) for y in span) < 1000:
         raise RuntimeError("SEC's files are nearly empty")
     first = lambda tags, cik, y: next((val[t][y][cik] for t in tags if cik in val[t][y]), None)
@@ -174,7 +177,7 @@ def collect(today, cache, kept):
         cik = sec_index.get_cik(t)
         if not cik:
             continue
-        cik, by, net, own = int(cik), {}, 0, 0
+        cik, by, net, out = int(cik), {}, 0, 0
         sic = (r.get("n_signals") or {}).get("sic")
         for y in span:
             paid, pre = first(PAID, cik, y), first(PRE, cik, y)
@@ -187,13 +190,17 @@ def collect(today, cache, kept):
         if by and int(max(by)) < today.year - 2:            # stopped reporting
             by = {}
         for y in map(int, by):
-            if cik in val[NET][y] and cik in val[OWN][y]:
-                net, own = net + val[NET][y][cik], own + val[OWN][y][cik]
+            if cik in val[OUTSIDE][y] and cik in val[NET][y]:
+                net, out = net + val[NET][y][cik], out + val[OUTSIDE][y][cik]
         if not by and (kept.get(t) or {}).get("cik") == cik and kept[t].get("by") and int(max(kept[t]["by"])) >= today.year - 2:
             rows[t] = kept[t]
             continue
+        share = out / net if net > 0 and 0 < out <= net else None
+        if share is None:                                   # not stated (Blackstone splits it): use the difference only if believable every year
+            v = [1 - val[OWN][y][cik] / val[NET][y][cik] for y in map(int, by) if val[NET][y].get(cik) and cik in val[OWN][y]]
+            share = st.median(v) if len(v) >= YEARS_MIN and all(0.1 < x < 0.9 for x in v) else None
         rows[t] = {"company": r.get("name") or r.get("company") or t, "cik": cik, "sic": sic, "group": se.ff30_group(sic) if sic else None,
-                   "by": by, "net": net or None, "own": own if net else None}
+                   "by": by, "outside": round(share, 3) if share is not None else None}
     return rows
 
 
