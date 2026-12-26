@@ -22,6 +22,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 NAMES = {"H.1": "Workers for its sales", "U.1": "Complaint relief", "U.2": "Worker injuries", "U.6": "Worker pay", "M.1": "Complaint volume",
          "M.2": "Data breaches", "M.3": "Taxes paid", "A.1": "Greenhouse gases", "A.3": "Toxic releases", "N.3": "Worker facts shared", "N.5": "SEC filing record"}
+# Read by hand: filings where the reported figure alone would mislead. Key: the filing's number in its address.
+CEO_READ = {
+    # Tesla, proxy of 2026-10-19 (and 10-K/A): stock awards only; 26,060,160,000 forfeited April 2026; realized pay table: 0
+    "000110465926116700": "Its CEO received $0 in 2025, by the company's own count. The SEC figure is $158.4 billion, all of it stock counted as if every goal is met. "
+                          "$26.1 billion of that was given up in April 2026, and none of the rest had been earned when the company filed. Not scored.",
+}
 DIMS = {"H": "Human Consciousness", "U": "Understanding & Empathy", "M": "Moral & Ethical Conduct", "A": "Alive & Environmental", "N": "Natural Transparency"}
 
 
@@ -279,7 +285,8 @@ def reasons(row, f):
     if w.get("ceo_pay_ratio") and any(r["signal"] == "U.6" for r in out):
         x = w["ceo_pay_ratio"]
         out.append({"signal": "CEO", "name": "CEO pay", "score": None, "effect": "not scored", "source": "SEC proxy statement", "url": w.get("url"),
-                    "text": f"Its CEO was paid {_money(w['ceo_pay'])}, {_n(x) if x < 100 else f'{x:,.0f}'} times its median worker. One stock grant can move this a lot, so it is not scored."})
+                    "text": CEO_READ.get(str(w.get("url")).split("/")[-2] if "/" in str(w.get("url")) else "") or
+                            f"Its CEO's pay was reported as {_money(w['ceo_pay'])}, {_n(x) if x < 100 else f'{x:,.0f}'} times its median worker's. That SEC figure counts stock at its value on the day it was granted, even if it is never earned, so it is shown and not scored."})
     d = (f.facts.get(t) or {}).get("facts", {}).get("women or minorities")
     d = (d or "").strip(" \u2022")
     if len(d) > 50 and d.endswith(".") and d[0].isupper() and re.search(r"employees|workforce|associates|team members|colleagues|teammates|people", d, re.I) and any(r["signal"] == "N.3" for r in out):
