@@ -1583,6 +1583,31 @@ def _hibp_m2(hibp, ticker):
     return round(max(HIBP_FLOOR, 50 - pen), 1)
 
 
+# M.3 taxes paid 2026-12-26 (decided by Aaron). taxes_paid_m3.py writes data/gov/taxes_paid.json: income tax paid per $100 of
+# profit over five years, from each company's own SEC filings, against its industry's median or the federal $21, the lower.
+_TAXES_PAID = None
+
+
+def _taxes_paid(ticker):
+    """The taxes record of a measured company, else None."""
+    global _TAXES_PAID
+    if _TAXES_PAID is None:
+        try:
+            with open(Path(__file__).resolve().parent / "data" / "gov" / "taxes_paid.json") as _f:
+                _TAXES_PAID = json.load(_f).get("companies") or {}
+        except (OSError, ValueError):
+            _TAXES_PAID = {}
+    r = _TAXES_PAID.get(str(ticker or "").upper())
+    if not isinstance(r, dict) or not r.get("measured") or not isinstance(r.get("m3"), (int, float)) or not 0 < r["m3"] < 100:
+        return None
+    return r
+
+
+# Not yet scored since 2026-12-26 (decided by Aaron): no public source covers these for most companies, and none was measured
+# for any company. Their code still runs above for the record; the values are not published and not counted.
+NOT_YET_SCORED = {"H.2", "H.3", "H.5", "U.3", "U.4"}
+
+
 def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None, ticker=None, company_name=None, ftc=None, eeoc=None, fda=None, pay_ratio=None, insider=None):
     scores = {}
     sources_used = []
@@ -1758,6 +1783,18 @@ def score_m_dimension(sec_m, epa_data, glassdoor_data, industry, subsignals=None
     # v1.2v UNIFORM: All 5 active sub-signals weighted equally at 0.20.
     # Was 0.20/0.20/0.20/0.25/0.15. Adjustments (FTC, EEOC, FDA, pay ratio,
     # insider, AHI penalty, HD penalty) apply downstream.
+    # M.3 taxes paid 2026-12-26: replaces Market Ethics, whose inputs were all withheld. Measured both ways.
+    _tx = _taxes_paid(ticker)
+    if _tx is not None:
+        scores["M.3"] = round(float(_tx["m3"]), 1)
+        MEASURED_BY_SOURCE.add("M.3")
+        ABSENCE_DERIVED.discard("M.3")
+        if "SEC" not in sources_used:
+            sources_used.append("SEC")
+    else:
+        scores["M.3"] = 50
+        ABSENCE_DERIVED.add("M.3")
+
     D_M = 0.20*scores["M.1"] + 0.20*scores["M.2"] + 0.20*scores["M.3"] + 0.20*scores["M.4"] + 0.20*scores["M.5"]
     return round_score(D_M), scores, list(set(sources_used))
 
@@ -2579,6 +2616,11 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
     # Dimensions from measured sub-signals only 2026-12-22 (v1.17.0): each dimension is the plain mean of its sub-signals
     # with real data. A dimension without any stays 50, a placeholder that does not enter the composite. This replaces
     # the diluted means above; every penalty applied to them is zero since 2026-12-01.
+    for _detail in (h_detail, u_detail):
+        for _k in NOT_YET_SCORED:
+            _detail.pop(_k, None)
+    INDUSTRY_DERIVED.difference_update(NOT_YET_SCORED)
+    ABSENCE_DERIVED.difference_update(NOT_YET_SCORED)
     _all = {**h_detail, **u_detail, **m_detail, **a_detail, **n_detail}
     _dim = {d: [v for k, v in _all.items() if k[0] == d and (v != 50 or k in MEASURED_BY_SOURCE)
                 and k not in INDUSTRY_DERIVED and k not in ABSENCE_DERIVED] for d in "HUMAN"}

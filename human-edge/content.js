@@ -420,9 +420,9 @@ function buildBadgeHTML(profile, filterResult, prefs, isSoftFiltered) {
 // _dei / _hrc keys removed — those signals are blended into U.3 in v1.2.0,
 // not surfaced as standalone genome bars.
 const GENOME_LABELS = {
-  'H.1':'Workforce','H.2':'Craft','H.3':'Decision','H.5':'Augmentation',
+  'H.1':'Workforce','H.2':'Craft (deferred)','H.3':'Decision','H.5':'Augmentation',
   'U.1':'Cust. Empathy','U.2':'Worker Empathy','U.3':'Relational','U.4':'Sim. Empathy','U.6':'Worker Pay',
-  'M.1':'Pricing','M.2':'Data','M.3':'Market','M.4':'Product','M.5':'Stakeholder',
+  'M.1':'Pricing','M.2':'Data','M.3':'Taxes','M.4':'Product','M.5':'Stakeholder',
   'A.1':'Energy','A.2':'Water','A.3':'Land','A.4':'Lifecycle',
   'N.2':'Reporting','N.3':'Worker Facts','N.5':'Filings'
 };
@@ -591,12 +591,12 @@ function openFullPanel(profile, filterResult, prefs) {
     : `<span style="font-size:12px;color:#16A34A;margin-left:8px">♥</span>`;
 
   // Sub-signal labels matching website/app
-  // v1.2.0 canonical: 21 active sub-signals; 4 deferred (target v1.3).
+  // v1.2.0 canonical: 16 active sub-signals; 9 deferred (target v1.3).
   // No A.5 — A is a 4-signal dimension in v1.2.0.
   const SUB_LABELS = {
-    'H.1':'Workforce Valuation','H.2':'Craft','H.3':'Human Decision Depth','H.4':'CEO Accountability (deferred)','H.5':'Human Augmentation Index',
-    'U.1':'Customer Empathy','U.2':'Worker Empathy','U.3':'Relational Integrity','U.4':'Simulated Empathy Detection','U.5':'Moral Courage (deferred)','U.6':'Worker Pay',
-    'M.1':'Pricing Ethics','M.2':'Data Ethics','M.3':'Market Ethics','M.4':'Product Ethics','M.5':'Stakeholder Governance',
+    'H.1':'Workforce Valuation','H.2':'Craft (deferred)','H.3':'Human Decision Depth (deferred)','H.4':'CEO Accountability (deferred)','H.5':'Human Augmentation Index (deferred)',
+    'U.1':'Customer Empathy','U.2':'Worker Empathy','U.3':'Relational Integrity (deferred)','U.4':'Simulated Empathy Detection (deferred)','U.5':'Moral Courage (deferred)','U.6':'Worker Pay',
+    'M.1':'Pricing Ethics','M.2':'Data Ethics','M.3':'Taxes Paid','M.4':'Product Ethics','M.5':'Stakeholder Governance',
     'A.1':'Energy & Emissions','A.2':'Water','A.3':'Land & Habitat','A.4':'Product Lifecycle',
     'N.1':'AI Disclosure (deferred)','N.2':'Reporting Quality','N.3':'Worker Disclosure','N.4':'Humanwashing Detection (deferred)','N.5':'Filing Discipline'
   };
@@ -842,7 +842,7 @@ function openFullPanel(profile, filterResult, prefs) {
         <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#16A34A"></span>
         <span id="hiPipelineCountdown" style="font-size:9px;font-family:'DM Mono',monospace;color:#5A7A9A;letter-spacing:0.3px">Connected · API live</span>
       </div>
-      <div style="font-size:8px;color:#5A7A9A;line-height:1.4;text-align:center">Spec v1.17.0 · 21 active sub-signals · 6 data sources · Estimated from public data. Not financial or legal advice.</div>
+      <div style="font-size:8px;color:#5A7A9A;line-height:1.4;text-align:center">Spec v1.17.0 · 16 active sub-signals · 6 data sources · Estimated from public data. Not financial or legal advice.</div>
     </div>
   `;
 
@@ -969,7 +969,7 @@ function openDetailPanel(profile, dim) {
     <div style="background:#1B3A5C;padding:14px 16px;border-radius:0 0 14px 14px">
       <div style="font-size:13px;font-weight:700;color:#E8E2D0;letter-spacing:0.5px;text-align:center">Think human intelligence.</div>
       <div style="font-size:11px;color:white;margin-top:4px;opacity:0.8;text-align:center">thehibalance.org · The HI Balance</div>
-      <div style="font-size:8px;color:#5A7A9A;margin-top:8px;line-height:1.4;text-align:center">HI Grade Spec v1.17.0 · 21 active sub-signals · 6 data sources · Estimated from public data. Not financial or legal advice.</div>
+      <div style="font-size:8px;color:#5A7A9A;margin-top:8px;line-height:1.4;text-align:center">HI Grade Spec v1.17.0 · 16 active sub-signals · 6 data sources · Estimated from public data. Not financial or legal advice.</div>
     </div>
   `;
 

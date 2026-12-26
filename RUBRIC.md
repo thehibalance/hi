@@ -26,7 +26,7 @@ are listed here so nobody mistakes them for an agency pull:
 | EEOC actions | 13 | `EEOC_DATA` |
 | Insider-sale flags | 4 | `INSIDER_FLAGS` |
 
-Spec version: **v1.17.0** · Active sub-signals: **21** · Not yet scored: **4**
+Spec version: **v1.17.0** · Active sub-signals: **16** · Not yet scored: **9**
 
 **Before N.5 returned in December 2026, nine of the 18 carried real measurement for 40 or more companies** (H.1+H.3 counted once, A.3, U.3, M.5, A.4, U.1, H.5, N.2, M.3). Four are industry lookup tables for 90–100% of companies (H.2, U.4, A.4, A.1). Five reach under 4% of companies. See `claude/AUDIT-the-honest-baseline.md`.
 
@@ -38,7 +38,7 @@ v1.4.0 to the engine's own internal defaults: H.2 craft baselines, and the A.1 a
 The effect was 1.78 sub-signals per company, which moved published median coverage from 7/19 to
 5/19. **v1.7.0 found one more:** U.4 reads like a Glassdoor blend, but only about 37 of 1,141
 companies have a Glassdoor record, so for the other 692 affected companies it was the industry
-table alone. Median coverage was a truthful 2/18 then, and is **3/21** since worker pay and worker disclosure were added in December 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
+table alone. Median coverage was a truthful 2/18 then, and is **4/16** since worker pay, worker disclosure and taxes paid were added and five unmeasured sub-signals left the count in December 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
 
 **One company, one score (v1.8.0).** The engine matched sources by a name normalizer that
 stripped a fixed suffix list once. SEC spellings (`BANK OF AMERICA CORP /DE/`) and
@@ -140,6 +140,7 @@ uncertainty turned out to be the less wrong one.
 **Path forward:** **Census Economic Census** `RCPTOT` (total receipts) + `EMP` at 6-digit NAICS — free API and bulk files — gives a real receipts-per-employee denominator. **Correction, Oct 2026:** the previous note here said "BLS QCEW × Compustat." QCEW is built from state unemployment-insurance tax reports and contains establishment counts, employment and wages **only — no revenue, receipts, sales or output field of any kind**, so that path cannot produce this denominator and has been struck. Two caveats on the Census route: its denominator is all firms in the industry, overwhelmingly small ones, so public-company RPE sits far above the industry mean; and low revenue per employee is also what capital-light industries look like, so the construct measures capital intensity alongside workforce valuation. No authority publishes revenue-per-employee tiers, so the cutoffs remain editorial under every option.
 
 ### H.2 — Craft
+**NOT YET SCORED since December 2026:** industry pay does not measure craft, and no public source gives the make-up of each company's work. No company had a measured value, so no score changed. What follows is the record of how it was built.  
 **Status:** UNGROUNDED *(was PARTIAL; changed September 2026)*  
 **Coverage (Oct 2026):** **0 of 1,045** companies measured. This sub-signal is the `craft_defaults` lookup table for **every company in the file** — the BLS adjustment has never fired for anyone. It is a constant, not a partially grounded measure.  
 **Inputs:** a 12-entry `craft_defaults` industry table (in-house). Nothing else. **Always excluded from coverage and confidence.**  
@@ -148,6 +149,7 @@ uncertainty turned out to be the less wrong one.
 **Path forward:** **O*NET Job Zones** weighted by **BLS OEWS** national industry-specific (SOC × NAICS) employment. Both are free bulk downloads, and O*NET publishes the tiers with numeric cutoffs: five named zones by Specific Vocational Preparation — Zone 1 "Little or No Preparation" (SVP < 4.0), Zone 2 "Some Preparation" (4.0–<6.0), Zone 3 "Medium" (6.0–<7.0), Zone 4 "Considerable" (7.0–<8.0), Zone 5 "Extensive" (8.0+). An employment-weighted mean Job Zone per industry replaces the entire hand-written table with a measured quantity on DOL's cutoffs. **This is the single highest-value grounding available in the index**, because H.2 currently has zero measured input. Cross-check with BLS Employment Projections education/training assignments, which classify every occupation independently. **Registered apprenticeship is not viable** — a few hundred thousand apprentices nationally, concentrated in construction and utilities, and RAPIDS records are programme sponsors rather than matchable employers.
 
 ### H.3 — Human Decision Depth
+**NOT YET SCORED since December 2026:** no public source measures how far decisions stay with people, company by company. No company had a measured value, so no score changed. What follows is the record of how it was built.  
 **Status:** WITHHELD (Nov 2026)  
 **Withheld (Nov 2026):** set to 50 and recorded as no measurement (`ABSENCE_DERIVED`) for every company. Inside its domain it was the revenue-per-employee ratio again, the headcount tier, the industry bias dict and the displacement signal H.5 already scores, so none of it was independent evidence. Measured with the engine before and after: only H.3 changed; 576 composites moved, mean +0.01; floor-capped companies fell from 251 to 167 (87 released, 3 newly capped); 868 companies lost one counted signal. It returns when O*NET Work Context, below, is wired. The history that follows is kept as written.  
 **Coverage (Oct 2026):** **556 of 1,045** measured; **489** recorded as no-measurement (no credible industry RPE median). Of the measured arm, **1.6% sit at exactly 100** — v1.13.0 replaced the linear form with a log2 ratio and the saturation went with it; the 16% recorded here through v1.12.0 was the old form's ceiling. Correlates with H.1 at **0.944** over the 553 measured on both: both are functions of revenue per employee against the industry median, so D_H counts one datum twice.  
@@ -156,6 +158,7 @@ uncertainty turned out to be the less wrong one.
 **Path forward:** **O*NET Work Context** publishes exactly this construct on verbally anchored 5-point scales: *Frequency of Decision Making* (Never → Every day), *Freedom to Make Decisions* (No freedom → A lot of freedom), *Impact of Decisions on Co-workers or Company Results*, and *Responsibility for Outcomes and Results*. Free bulk download, 291,201 rows, aggregated to industry by the same OEWS crosswalk H.2 uses. **This is the fix for the 0.944 correlation with H.1**, because it is wholly independent of revenue per employee. A second free measure of organisational depth is computable from OEWS alone: management and first-line-supervisor employment share per industry is the inverse of span of control. **Already shipped, not pending — v1.13.0:** the linear `40 + ratio·30` form was replaced with `50 + 25·log2(ratio)` (`H3_K = 25`, `scoring_engine.py:1005`), the same correction H.1 took in v1.3.0. It is not the `65 + 15·log2(ratio)` modelled when this paragraph was written, and the difference is the point: with a declared domain of [0.25, 4] the log2 span is exactly ±2, so a scale reaches 100 without clamping only when `neutral + 2k = 100`. 50 + 2·25 satisfies it; 65 + 2·17.5 tops out at 100 and bottoms at 30. Neutral point and slope are therefore one decision, not two. Companies at exactly 100 fell from the 105 measured then to **1.6% of the 556-company measured arm**. Per-employer alternatives were assessed and rejected: H-1B/PERM covers only sponsors and scores non-sponsors null rather than low; WARN has no federal database; NLRB measures unionisation, a different construct.
 
 ### H.5 — Human Augmentation Index
+**NOT YET SCORED since December 2026:** job boards and R&D growth do not show whether AI helps or replaces workers. No company had a measured value, so no score changed. What follows is the record of how it was built.  
 **Status:** PARTIAL  
 **Coverage (Oct 2026):** **50 of 1,045** companies measured. Correlates with H.1 at **0.844** (44 companies).  
 **Inputs:** SEC `displacement_signal` (R&D-spend growth vs headcount change), job-board `ai_hiring_trend` (surging/growing/stable), USPTO patent AI ratio  
@@ -183,6 +186,7 @@ uncertainty turned out to be the less wrong one.
 **The plan, shipped as above (kept for the record):** **OSHA Injury Tracking Application Form 300A establishment data** — free annual CSV, 2016 onward, carrying `company_name`, `ein_number`, `naics_code`, `annual_average_employees`, `total_hours_worked` and case counts — benchmarked against **BLS SOII Table 1** detailed-NAICS incidence rates. BLS also publishes its own **Incidence Rate Calculator and Comparison Tool**, whose stated purpose is this exact establishment-versus-industry comparison, so the rate formula, the industry comparand and the comparison method are all federal publications and nothing is hand-set. Two obligations come with it. The ITA file has **no parent identifier**, so the join is name plus EIN clustering. And finance, insurance, software publishing, data processing and professional services are **partially exempt from OSHA recordkeeping** under 29 CFR 1904 Subpart B Appendix A — so a large, identifiable part of this universe must return *no evidence*, never *safe*. Realistic reach is 350–500 companies. OSHA's own Site-Specific Targeting DART cutoffs are not public, so use BLS percentile position rather than an OSHA tier. Second free federal source: **DOL WHD compliance actions**, ~367,890 investigations with employer name, back wages, employees affected and penalties.
 
 ### U.3 — Relational Integrity
+**NOT YET SCORED since December 2026:** the HRC, Disability:IN and B Corp tables were typed by hand and have no maintained, licensed source here. No company had a measured value, so no score changed. What follows is the record of how it was built.  
 **Status:** PARTIAL *(was UNGROUNDED; changed September 2026)*  
 **Coverage (Oct 2026):** **116 of 1,045** companies measured, of which **82% score in the top fifth** — but see the path forward: HRC rates 1,449 companies including non-participants and publishes zeros, so this is substantially a collection gap, not only a selection effect.  
 **Inputs:** HRC Corporate Equality Index, Disability:IN DEI Index, B Corp status, blended with the Glassdoor culture score  
@@ -190,6 +194,7 @@ uncertainty turned out to be the less wrong one.
 **Path forward:** **Scrape the full HRC Corporate Equality Index.** The important finding: **HRC rates non-participants and publishes zeros.** CEI 2025 covers **1,449 companies** and states it reflects "verified data submitted to the HRC Foundation as well as independent research on non-responding businesses… irrespective of their participation." So the top-heavy distribution here is substantially a **collection gap** — 116 companies used against an index that rates 1,449 including low scorers — rather than purely a selection effect. HRC publishes its 100-point structure (Workforce Protections 30, Inclusive Benefits 30, Inclusive Culture & CSR 40, and a **−25 Responsible Citizenship deduction**). **Disability:IN** publishes its methodology and an 80+ threshold but **discloses only honorees**, so it is one-tailed and cannot carry a ladder — demote it to a bonus flag. On covering non-participants from a non-voluntary source the answer is no: **EEO-1 Component 1 cannot be used**, because Title VII § 709(e) prohibits release of individually identifiable data, and OFCCP publishes audit *selection* lists, which are a selection artifact rather than a finding.
 
 ### U.4 — Simulated Empathy Detection
+**NOT YET SCORED since December 2026:** its input was an industry table, not the company. No company had a measured value, so no score changed. What follows is the record of how it was built.  
 **Status:** UNGROUNDED *(was listed as PARTIAL; corrected in v1.7.0 — this entry described the AHI, which is a downstream penalty, not U.4's input)*  
 **Coverage (Oct 2026):** **39 of 1,045** companies measured; **1,006** receive the `u4_industry` constant. PARTIAL describes the 39; the remaining 96.3% are an industry lookup table.  
 **Inputs:** a 15-entry industry automation table (in-house), blended 40/30/30 with Glassdoor culture and overall ratings **where a Glassdoor record exists — it does for about 37 of 1,141 companies**. For everyone else U.4 is the industry constant alone.  
@@ -223,13 +228,14 @@ uncertainty turned out to be the less wrong one.
 **Ladder:** Editorial. <100K records = 80 pts; <1M = 60; <10M = 40; >10M = 20.  
 **Path forward:** **HHS OCR breach portal** — free CSV, Excel and XML export, per covered entity, carrying the only authority-published record threshold in US privacy law: breaches **affecting 500 or more individuals**, under HITECH § 13402(e)(4). Healthcare only, so roughly 60–100 companies. For severity, the **HIPAA civil money penalty structure at 45 CFR 160.404** tiers by culpability in four levels (no knowledge; reasonable cause; willful neglect corrected; willful neglect uncorrected). **Correction, Oct 2026:** the previous note said CCPA and GDPR define material breach thresholds. Neither defines a **record-count** threshold — CCPA § 1798.150 sets $100–$750 per consumer per incident with discretionary factors, and GDPR Article 83 tiers by **revenue percentage** (2% / 4%), not records. The claim has been struck. The California AG breach list is free CSV but **publishes no affected-individual count**, so it supports incident counts only.
 
-### M.3 — Market Ethics
-**Status:** PARTIAL  
-**Coverage (Oct 2026):** **19 of 1,045** companies measured; **1,026** are recorded as no-measurement (a litigation value of zero is an absence, not a clean record — v1.11.0). **21 of those 1,026 still carry a non-neutral score**, so counting non-50 values gives 40 rather than 19: the absence is marked on the row but the value it marks is not 50. M.3 is the only sub-signal where those two disagree, and it is why coverage must be read from `absence_derived` rather than from `!= 50`. Corrected from 40 on 2026-10-29.  
-**Inputs:** SEC litigation and EPA penalties (legal score), blended with certification signals when present (60% certifications, 40% legal); pay-ratio (DEF 14A) and insider-trading (Form 4) adjustments (EEOC no longer adjusts M.3 since Nov 2026; it is counted once, on U.3)  
-**Ladder:** Editorial. The legal-penalty dollar tiers ($1B / $100M / $10M / $1M) and the certification blend weights are in-house.  
-**v1.11.0 correction:** the legal component scored **85 when no penalty record was found**, and no record has ever been found — zero of 1,048 SEC records carry a litigation value and the EPA records carry empty `m_signals`. M.3 therefore read 85 for 1,013 of 1,139 companies while claiming to measure legal conduct. It is now a neutral 50 marked not-evidence unless a certification or a real penalty record exists, which is true for 128 companies.  
-**Path forward:** **EPA ECHO** publishes per-facility, per-statute compliance classifications that can replace the invented dollar ladder outright: **High Priority Violation** (Clean Air Act), **Significant or Category I Noncompliance** (Clean Water Act), **Significant Noncomplier** (RCRA), **Enforcement Priority** (SDWA), sitting above "Violation Identified" and "No Violation Identified" — plus **`Quarters with Noncompliance (of 12)`**, an ordinal severity measure requiring no invention. Free weekly bulk download, no key. **The blocker is attribution, and it is specific:** ECHO's Detailed Facility Report carries no owner, parent or DUNS field, and the FRS download is facility-level with no organisational structure. **TRI Basic Data Files are the only EPA dataset with a parent-company field** — `PARENT CO NAME`, `PARENT CO DB NUM`, and a maintained `STANDARDIZED PARENT COMPANY NAME` reflecting the current ultimate US parent. Any plan assuming EPA facility data can be rolled up to public companies is assuming a field that exists in exactly one programme. The antitrust half has no equivalent: DOJ and FTC publish aggregate fiscal-year counts classified by procedural type, with no severity field and no per-company records.
+### M.3 — Taxes Paid
+**Status:** PARTIAL *(new, December 2026; replaces Market Ethics, whose inputs were all withheld)*  
+**Inputs:** cash paid for income taxes and income before income taxes, from each company's own SEC filings (XBRL), added up over the latest five years with both; at least three are needed.  
+**Ladder:** 50 plus or minus 1 point for each $1 of tax per $100 of profit above or below the yardstick, between 30 and 60. The yardstick is the lower of the industry's median (Fama-French 30, 5 or more companies, otherwise all) and the federal rate of 21%.  
+**What is grounded:** both figures, the federal rate (26 U.S.C. 11) and the industry medians, which are measured.  
+**What is ours:** the 1 point per $1, the limits of 30 and 60, and the exclusions below.  
+**Not measured:** real estate trusts and partnerships; no profit over the period; losses above a tenth of profits, because past losses lawfully cut tax; outside owners holding more than a quarter of the profit, because they pay part of the tax themselves; no figures in both tags, which is most foreign filers.  
+**Known limits:** a low rate is usually lawful, and can come from credits, foreign income or stock pay as well as from planning. A large one-time payment or write-down moves it. Credit stops at 60 because high rates mostly come from write-downs.
 
 ### M.4 — Product Ethics
 **Status:** UNGROUNDED *(was PARTIAL; changed in v1.5.1 when FDA was withdrawn)*  
@@ -311,12 +317,13 @@ uncertainty turned out to be the less wrong one.
 
 ## Not yet scored
 
-These 4 sub-signals are defined in the spec but not yet scored. They contribute nothing to any score.
+These 9 sub-signals are defined in the spec but not yet scored. They contribute nothing to any score.
 
 | ID | Name | Why not yet |
 |---|---|---|
 | H.4 | CEO Accountability | Removed in v1.0.2; the pay-ratio adjustment moved to M.3. Re-introduction awaits a cited "human contribution to value" framework. |
 | U.5 | Moral Courage | Removed in v1.0.2; charity-pipeline data was unreliable. Re-introduction awaits multi-year customer and community engagement data. |
+| H.2, H.3, H.5, U.3, U.4 | Craft, Human Decision Depth, Human Augmentation, Relational Integrity, Simulated Empathy | Left the count in December 2026: no public source covers them for most companies. See each entry above. |
 | N.1 | AI Disclosure | Defined in the spec; data source and scoring ladder not yet built. |
 | N.4 | Humanwashing Detection | Humanwashing is detected and flagged today; making it a scored sub-signal awaits a rubric. |
 ---

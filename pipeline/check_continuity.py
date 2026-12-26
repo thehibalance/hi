@@ -26,7 +26,7 @@ SURFACES = [
     ("RUBRIC.md", r"Spec version: \*\*v([0-9.]+)\*\*", "RUBRIC header"),
     ("RUBRIC.md", r"Last updated:[^.]*\. Spec v([0-9.]+)", "RUBRIC footer"),
     ("docs/index.html", r"c\.spec_version \|\| '([0-9.]+)'", "site spec fallback"),
-    ("human-edge/content.js", r"Spec v([0-9.]+) &middot; 21 active", "extension badge"),
+    ("human-edge/content.js", r"Spec v([0-9.]+) &middot; 16 active", "extension badge"),
     ("ios/HI/HI/AboutView.swift", r"Heartbeat\)\. Spec v([0-9.]+)\.", "iOS about screen"),
     ("METHODOLOGY.md", r"\*\*Document version ([0-9.]+) ", "METHODOLOGY version line"),
     ("METHODOLOGY.md", r"\*\*HI Grade Methodology v([0-9.]+)\*\*", "METHODOLOGY footer"),
@@ -121,10 +121,10 @@ def median_coverage():
 # Each claim is anchored on the word "median" so the correction trail — "used to say 7 of 19"
 # — is not mistaken for a live claim.
 COVERAGE_CLAIMS = [
-    ("README.md", r"median company has real data behind \*\*(\d+) of 21\*\*"),
-    ("RUBRIC.md", r"[Mm]edian coverage is now a truthful \*\*(\d+)/21\*\*"),
-    ("docs/index.html", r"median company has real data behind <strong>(\d+) of its 21</strong>"),
-    ("METHODOLOGY.md", r"median company, only \*\*(\d+) of those 21\*\*"),
+    ("README.md", r"median company has real data behind \*\*(\d+) of 16\*\*"),
+    ("RUBRIC.md", r"[Mm]edian coverage is now a truthful \*\*(\d+)/16\*\*"),
+    ("docs/index.html", r"median company has real data behind <strong>(\d+) of its 16</strong>"),
+    ("METHODOLOGY.md", r"median company, only \*\*(\d+) of those 16\*\*"),
 ]
 
 

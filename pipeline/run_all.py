@@ -217,6 +217,9 @@ def main():
         # N.3 worker disclosure 2026-12-26: after 2h, whose filing lists it reuses. Downloads a 10-K only when it is new.
         run_if_exists("worker_facts_n3.py",
                       "Phase 2j: Worker facts in annual reports (N.3)")
+        # M.3 taxes paid 2026-12-26: SEC's files once a week, medians every night. No dependency on the phases above.
+        run_if_exists("taxes_paid_m3.py",
+                      "Phase 2k: Income tax paid on profit (M.3)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")

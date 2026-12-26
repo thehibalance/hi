@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"H.1": "Workers for its sales", "U.1": "Complaint relief", "U.2": "Worker injuries", "U.6": "Worker pay", "M.1": "Complaint volume",
-         "M.2": "Data breaches", "A.1": "Greenhouse gases", "A.3": "Toxic releases", "N.3": "Worker facts shared", "N.5": "SEC filing record"}
+         "M.2": "Data breaches", "M.3": "Taxes paid", "A.1": "Greenhouse gases", "A.3": "Toxic releases", "N.3": "Worker facts shared", "N.5": "SEC filing record"}
 DIMS = {"H": "Human Consciousness", "U": "Understanding & Empathy", "M": "Moral & Ethical Conduct", "A": "Alive & Environmental", "N": "Natural Transparency"}
 
 
@@ -69,6 +69,7 @@ class Facts:
         self.n5 = _load("gov/sec_filing_n5.json").get("companies") or {}
         d = _load("gov/worker_facts.json")
         self.facts, self.fact_names, self.typical = d.get("companies") or {}, (d.get("meta") or {}).get("facts") or [], (d.get("meta") or {}).get("typical")
+        self.tax = _load("gov/taxes_paid.json").get("companies") or {}
         self.a1 = _load("gov/ghgrp_a1.json")
         self.a3 = _load("gov/tri_a3.json")
         ss = _load("subsignals/all_subsignals.json")
@@ -194,6 +195,28 @@ def _n5(t, row, f, score):
     return f"In the last three years, {s}.", "SEC filings", url
 
 
+def _big(x):
+    x = abs(x)
+    return f"${x / 1e9:,.1f} billion" if x >= 1e9 else f"${x / 1e6:,.0f} million" if x >= 1e6 else f"${x:,.0f}"
+
+
+def _m3(t, row, f, score):
+    r = f.tax.get(t) or {}
+    if not r.get("measured") or r.get("m3") != score:
+        return None
+    ys, d = sorted(r["by"]), lambda x: f"-${abs(round(100 * x))}" if round(100 * x) < 0 else f"${round(100 * x)}"
+    span = f"From {ys[0]} to {ys[-1]}" + ("" if len(ys) == int(ys[-1]) - int(ys[0]) + 1 else f", in the {len(ys)} years with both figures,")
+    if r["paid"] < 0:
+        text = f"{span} it got {_big(r['paid'])} more back in income tax than it paid, on {_big(r['profit'])} of profit. "
+    else:
+        text = f"{span} it paid {_big(r['paid'])} in income tax on {_big(r['profit'])} of profit: {d(r['rate'])} of every $100. "
+    who = f"company in its industry ({row.get('industry_group')})" if r["compared_with"] == "industry" else "company we measure"
+    text += f"The typical {who} pays {d(r['industry_median'])}, and the federal rate is $21; it is compared with the lower of the two."
+    if score >= 60:
+        text += " High rates score 60 at most, because they mostly come from accounting write-downs."
+    return text, "SEC annual reports", f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={r['cik']}&type=10-K"
+
+
 def _join(v):
     return v[0] if len(v) == 1 else ", ".join(v[:-1]) + " and " + v[-1]
 
@@ -218,7 +241,7 @@ def _signal(k, t, row, f, score):
     if k == "A.3":
         return _epa(f.a3, t, row, score, "a3", "of listed toxic chemicals released on site", "pounds", "onsite_lb", "lb_per_musd",
                     "https://www.epa.gov/toxics-release-inventory-tri-program", "EPA Toxics Release Inventory")
-    g = {"H.1": _h1, "U.1": _u1, "U.2": _u2, "U.6": _u6, "M.1": _m1, "M.2": _m2, "N.3": _n3, "N.5": _n5}.get(k)
+    g = {"H.1": _h1, "U.1": _u1, "U.2": _u2, "U.6": _u6, "M.1": _m1, "M.2": _m2, "M.3": _m3, "N.3": _n3, "N.5": _n5}.get(k)
     return g(t, row, f, score) if g else None
 
 
