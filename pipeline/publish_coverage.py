@@ -17,7 +17,7 @@ Adds, and never changes an existing field:
   grade_status         "graded" (engine row, measured_count >= 2), "not_enough_data" (engine row, fewer),
                        or "not_yet_graded" (every seed row: its genome is hand-typed)
   graded               grade_status == "graded"
-  coverage_label       "based on N of 21 signals"
+  coverage_label       "based on N of 16 signals"
 """
 import collections as C
 import json
@@ -47,7 +47,7 @@ def annotate_row(r, seed=None):
     r["measured_count"] = n
     r["grade_status"] = st
     r["graded"] = st == "graded"
-    r["coverage_label"] = f"based on {n} of 21 signals"
+    r["coverage_label"] = f"based on {n} of 16 signals"
     return r
 
 

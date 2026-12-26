@@ -26,7 +26,7 @@
 
 1. [Why HI Grade exists](#1-why-hi-grade-exists)
 2. [The HUMAN framework](#2-the-human-framework)
-3. [The 21 sub-signals](#3-the-21-sub-signals)
+3. [The 16 sub-signals](#3-the-16-sub-signals)
 4. [Gold HI Grade — the v1.1.0 gate](#4-gold-hi-grade--the-v110-gate)
 5. [The AI-HI Balance principle](#5-the-ai-hi-balance-principle)
 6. [Humanwashing™, AHI™, and PHI](#6-humanwashing-ahi-and-phi)
@@ -117,32 +117,27 @@ A company can score well on all five while being deeply AI-enabled. That's the p
 
 ---
 
-## 3. The 21 sub-signals
+## 3. The 16 sub-signals
 
-Each HUMAN dimension is computed from 2-5 sub-signals. The current engine (spec v1.17.0) scores **21 sub-signals**. Four more (H.4, N.1, N.4, U.5) are defined in the spec and contribute nothing yet.
+Each HUMAN dimension is computed from 1-5 sub-signals. The current engine (spec v1.17.0) scores **16 sub-signals**. Nine more (H.2, H.3, H.4, H.5, U.3, U.4, U.5, N.1, N.4) are defined in the spec and contribute nothing. Five of them (H.2, H.3, H.5, U.3, U.4) left the count in December 2026: no public source covers them for most companies, and none had a measured value for any company. They return if one does.
 
-For the median company, only **3 of those 21** have direct evidence about that company. The rest are neutral 50s or industry priors, which no longer count toward the composite (since v1.17.0). Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
+For the median company, only **4 of those 16** have direct evidence about that company. The rest are neutral 50s or industry priors, which no longer count toward the composite (since v1.17.0). Priors still inform a score, but they are not counted as coverage or confidence, and the company's `data_sources` says `Industry` when one is used.
 
-### H — Human Consciousness (4 sub-signals)
+### H — Human Consciousness (1 sub-signal)
 
 - **H.1 Workforce Valuation** — Revenue-per-employee vs. the *measured* median for the company's industry, computed from the scored universe (v1.3.0 recalibration; not BLS). A company that spends half its revenue or more on research is not measured here, because its staffing follows its research rather than its sales, so revenue per employee does not describe it (both figures from SEC, same fiscal year; the half is our judgement). Humanwashing flag triggers above 4× median.
-- **H.2 Craft** — an in-house industry craft baseline, weighted by certification presence, and **declared a prior**: it never counts toward a company's coverage or confidence. A BLS wage-vs-national adjustment used to sit here unconnected; v1.9.0 removed it rather than wiring it, because industry wages rank tech above food service on craft — the reverse of what this signal asserts. Grounding it means measuring the composition of the work (BLS OEWS occupational mix, or O*NET routine-task intensity), not its pay.
-- **H.3 Human Decision Depth** — withheld (Nov 2026): recorded as no measurement for every company until an independent source is wired. See RUBRIC.md.
-- **H.5 Human Augmentation Index** — AI displacement signals from SEC filings, news monitoring, and headcount changes. *The AI-balance signal.*
 
-### U — Understanding & Empathy (5 sub-signals)
+### U — Understanding & Empathy (3 sub-signals)
 
 - **U.1 Customer Empathy** — how a company resolves complaints, measured against CFPB's own published relief rate for each product it sells (Consumer Response Annual Report, Table 1), matched to the regulator's registered entity names, with a 100-complaint floor per company-product below which no score is given either way. Complaint *volume* is disclosed beside the score and never folded into it (v1.10.0). BBB ratings where available.
 - **U.2 Worker Empathy** — worker safety: the lost-time injury rate from OSHA's Injury Tracking Application (Form 300A), measured against BLS's rate for each establishment's industry at its size. Where OSHA has no record for a company, including the industries OSHA exempts from recordkeeping, U.2 is recorded as no measurement, never as safe.
-- **U.3 Relational Integrity** — HRC Corporate Equality Index, Disability:IN DEI Index, EEOC discrimination charges, B Corp certification for stakeholder treatment.
-- **U.4 Simulated Empathy Detection** — a 15-entry industry automation table blended 40/30/30 with Glassdoor culture and overall ratings **where a Glassdoor record exists**, which is about 37 of ~1,140 companies. For everyone else it is the industry constant alone, which is why v1.7.0 stopped counting it as evidence.
 - **U.6 Worker Pay** — what the company's median employee earns, compared with the median company in the same industry. The company states the figure in its yearly proxy statement (SEC Regulation S-K, Item 402(u)), and we use it only when it agrees with the CEO pay ratio the company states beside it. Typical for the industry scores 50; every doubling is worth 15 points, between 20 and 80. The CEO pay ratio is shown and not scored, because one stock grant can move it tenfold. Pay is not annualized for part-time staff, and a mostly overseas workforce lowers the figure. Smaller, newly public and foreign companies are exempt from stating it, and are not measured.
 
 ### M — Morals & Ethics (5 sub-signals)
 
 - **M.1 Pricing Ethics** — CFPB pricing-related complaints normalized to revenue.
 - **M.2 Data Ethics** — Have I Been Pwned breach history, records exposed, breach frequency.
-- **M.3 Market Ethics** — SEC litigation disclosure, EPA penalty totals, Fair Trade certification, USDA Organic certification (federal third-party supply chain verification).
+- **M.3 Taxes Paid** — of every $100 of profit over five years, how much the company paid in income tax: cash paid for income taxes over income before income taxes, both from its own SEC filings. It is compared with its industry's median or the federal rate of $21, whichever is lower, so paying the full rate is never marked down and an industry the law treats differently, such as utilities, is compared with itself. Matching the yardstick scores 50 and each $1 per $100 is worth a point, between 30 and 60; high rates mostly come from write-downs, so credit stops at 60. Not measured: real estate trusts and partnerships, companies with no profit over the period or large losses (past losses lawfully cut tax), companies whose outside owners hold more than a quarter of the profit, and companies without both figures, which is most foreign filers. A low rate is usually lawful. This measures how much was paid, not whether a rule was broken. It replaced Market Ethics, whose inputs were withheld.
 - **M.4 Product Ethics** — Glassdoor management scores, and EPA/enforcement signals. **FDA was withdrawn in v1.5.1**: an audit found the collector recording failed lookups as clean records, so 1,399 of 1,422 rows were artifacts. CPSC and NHTSA are integrated but not yet producing data.
 - **M.5 Stakeholder Governance** — B Corp certification (stakeholder-centric legal structure), 1% for the Planet membership (revenue-bound environmental pledge), IRS 990 corporate foundation giving. **FEC political spending was withheld in December 2026:** lookups that returned $0 were scoring as if the company had spent nothing.
 
@@ -283,6 +278,8 @@ Humanwashing is the practice of selling human craft while operating algorithmica
 **How it flows:** The humanwashing flag penalizes H.1 (Workforce Valuation) directly. A flagged company cannot earn a high H.1 score no matter what other signals are present.
 
 ### Algorithmic Harm Index (AHI)
+
+> **Withheld.** AHI and Harm Documentation left the score on December 1, 2026, and the site and API on December 25, 2026, because their entries were typed by hand without a dated public record each. The text below records how they worked.
 
 AHI measures the *scale* at which a company's algorithmic decisions affect humans. A platform that makes 1,000 automated moderation decisions per day has far lower AHI than one making 10 million. More decisions at algorithmic scale means more opportunities for systemic harm.
 
