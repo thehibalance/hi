@@ -689,6 +689,19 @@ fetchBalancedBoardForSpotlight();
 </div>
 <div id="declineStats" style="display:flex;gap:16px;margin:20px 0;flex-wrap:wrap;justify-content:center"></div>
 <div id="declineFilters" style="display:flex;gap:8px;margin:24px 0 16px;flex-wrap:wrap"></div>
+<style>
+.dc{background:white;border:1px solid #DDE3EA;border-radius:12px;overflow:hidden;margin-bottom:22px}
+.dc-head{display:flex;align-items:center;gap:16px;padding:16px 20px;background:#EDF2F7;border-bottom:1px solid #DDE3EA;cursor:pointer}
+.dc-head:hover .dc-name{text-decoration:underline}
+.dc-name{font-family:'DM Serif Display',serif;font-size:25px;line-height:1.15;color:var(--navy)}
+.dc-sub{font-size:12px;color:#5B6675;margin-top:4px}.dc-sub strong{color:#B91C1C}
+.dc-score{font-size:32px;font-weight:800;line-height:1;text-align:center}.dc-score span{display:block;font-size:8px;letter-spacing:1px;color:#5B6675;margin-top:4px}
+.dc-row{display:flex;gap:18px;padding:12px 20px}.dc-row+.dc-row{border-top:1px solid #F1F3F6}
+.dc-sig{flex:0 0 176px;font-size:12px;font-weight:700;color:#374151;line-height:1.5}
+.dc-num{display:inline-block;min-width:26px;margin-right:8px;padding:1px 0;border-radius:5px;background:#FEE2E2;color:#B91C1C;text-align:center}
+.dc-fact{flex:1;font-size:13px;line-height:1.55;color:#5B6675}
+@media(max-width:640px){.dc-head{padding:14px 16px}.dc-name{font-size:21px}.dc-row{flex-direction:column;gap:4px;padding:12px 16px}.dc-sig{flex:none}}
+</style>
 <div id="declineList" style="margin-top:16px"><div style="text-align:center;color:var(--muted);padding:40px">Loading...</div></div>
 <div style="text-align:center;margin-top:32px;font-size:11px;color:var(--muted)">HUMAN Decline™ · Morf Innovations LLC</div>
 </div>
@@ -1994,11 +2007,11 @@ window.addEventListener('hashchange', _hashRoute);
       Object.keys(kinds).sort(function (a, b) { return kinds[b] - kinds[a]; }).map(function (k) { return btn('hp-df', k, k + ' ' + kinds[k], DF === k); }).join('');
     var list = D.companies.filter(function (c) { return DF === 'all' || (DF === 'many' ? c.signs >= 2 : c.facts.some(function (f) { return f.name === DF; })); });
     el('declineList').innerHTML = list.slice(0, DN).map(function (c) {
-      return '<div style="background:white;border:1px solid #eee;border-left:4px solid ' + (c.signs >= 3 ? '#991B1B' : c.signs === 2 ? '#DC2626' : '#D97706') + ';border-radius:10px;padding:16px 18px;margin-bottom:10px">' +
-        '<div ' + open(c) + ' style="display:flex;align-items:baseline;gap:12px;cursor:pointer"><div style="flex:1;min-width:0"><span style="font-weight:700;color:var(--navy);font-size:16px">' + X(c.company) + '</span>' +
-        '<div style="font-size:12px;color:var(--muted)">' + X(c.industry_group || '') + (c.industry_group ? ' · ' : '') + c.signs + ' of ' + c.measured + ' measured signals</div></div>' +
-        '<span style="font-size:24px;font-weight:800;color:' + sc(c.composite) + '">' + c.composite + '</span></div>' +
-        c.facts.map(function (f) { return '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #f3f4f6;font-size:13px;line-height:1.55;color:#374151"><strong style="color:var(--navy)">' + X(f.name) + ' · ' + Math.round(f.score * 10) / 10 + '</strong><br>' + X(f.text) + ' <span style="font-size:11px">' + link(f.url, f.source) + '</span></div>'; }).join('') + '</div>';
+      // The company is a header band in the page's title font; the reasons sit under it as smaller rows (2026-12-26).
+      return '<div class="dc"><div ' + open(c).replace('hp-co', 'hp-co dc-head') + '><div style="flex:1;min-width:0"><div class="dc-name">' + X(c.company) + '</div>' +
+        '<div class="dc-sub">' + (c.industry_group ? X(c.industry_group) + ' · ' : '') + '<strong>' + c.signs + ' warning sign' + (c.signs === 1 ? '' : 's') + '</strong></div></div>' +
+        '<div class="dc-score" style="color:' + sc(c.composite) + '">' + c.composite + '<span>HI GRADE</span></div></div>' +
+        c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig"><span class="dc-num">' + Math.round(f.score) + '</span>' + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</div>';
     }).join('') + (list.length > DN ? '<div style="text-align:center;margin-top:16px"><button class="hp-more" style="padding:10px 22px;border:1px solid #ddd;border-radius:8px;background:white;font-weight:600;cursor:pointer">Show more (' + (list.length - DN) + ' left)</button></div>' : '');
   }
   async function decline() {
