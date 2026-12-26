@@ -199,7 +199,7 @@ uncertainty turned out to be the less wrong one.
 ### U.6 — Worker Pay
 **Status:** PARTIAL *(new, December 2026)*  
 **Inputs:** the median employee's annual total compensation, stated by the company in its proxy statement (SEC Regulation S-K, Item 402(u)). It is used only when CEO pay divided by it equals the ratio the company states.  
-**Ladder:** 50 + 15 × log2(median pay / industry median), between 20 and 80. The industry is the Fama-French 30 group when 8 or more companies have a figure, otherwise all companies.  
+**Ladder:** 50 + 15 × log2(median pay / industry median), between 20 and 80. The industry is the Fama-French 30 group when 5 or more companies have a figure, otherwise all companies.  
 **What is grounded:** the pay figure, its definition (federal rule) and the industry medians, which are measured.  
 **What is ours:** 15 points per doubling, the slope H.1 uses, and the limits of 20 and 80.  
 **Known limits:** part-time pay is not annualized, so retailers and restaurants with many part-time staff read low; a mostly overseas workforce reads low; companies choose their own method for finding the median employee, and SEC says the ratio was not designed for comparing companies. The industry comparison absorbs part of this, not all. Smaller reporting, emerging growth and foreign companies are exempt and are not measured.  

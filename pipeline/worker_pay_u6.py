@@ -8,7 +8,7 @@
 Stage 1, only for a company with a new proxy statement (or a new reader version): the median employee's total pay and
 the CEO's, used only when their quotient equals the ratio the company itself states (proxy_pay_reader.py).
 Stage 2, every night, no download:
-  reference = median of the verified companies in the Fama-French 30 group (8 or more, one per SEC filer), else of all
+  reference = median of the verified companies in the Fama-French 30 group (5 or more, one per SEC filer), else of all
   U.6 = max(20, min(80, 50 + 15 x log2(median pay / reference))): 15 points per doubling, the slope H.1 uses
 The CEO pay ratio is published beside it as a fact and is not scored: one stock grant can move it tenfold.
 
@@ -40,7 +40,8 @@ import sec_index
 
 READER = "proxy_pay_reader v1"
 HERE = Path(__file__).resolve().parent
-SLOPE, LOW, HIGH, GROUP_MIN = 15, 20, 80, 8
+# GROUP_MIN 8 -> 5 on 2026-12-26: seven drink companies have a figure, so Coca-Cola was compared with banks and software.
+SLOPE, LOW, HIGH, GROUP_MIN = 15, 20, 80, 5
 MAX_AGE_DAYS, JUMP = 550, 2.5
 # Read by hand against the proxy statement, 2026-12-22: accession number -> (median pay, CEO pay). The reader found two
 # medians in each (all staff, and US or adjusted); these are the all-employee figures SEC requires.
@@ -57,6 +58,28 @@ REVIEWED = {
 
 def score(pay, reference):
     return round(max(LOW, min(HIGH, 50 + SLOPE * math.log2(pay / reference))), 1)
+
+
+def compare(rows, sic, oldest):
+    """Stage 2: score every verified figure against its industry. No download."""
+    by, every, seen = C.defaultdict(list), [], set()
+    use = {t: r for t, r in rows.items() if r.get("median_pay") and r["filed"] >= oldest}
+    for t, r in sorted(use.items()):
+        r["industry_group"] = se.ff30_group(sic.get(t)) if sic.get(t) else None
+        if r["cik"] not in seen:                            # GOOG and GOOGL are one company
+            seen.add(r["cik"])
+            by[r["industry_group"]].append(r["median_pay"])
+            every.append(r["median_pay"])
+    for t, r in rows.items():
+        r.pop("u6", None)
+        r["measured"] = t in use
+        if t in use:
+            g = r["industry_group"]
+            own = g is not None and len(by[g]) >= GROUP_MIN
+            r["reference"] = round(st.median(by[g] if own else every))
+            r["reference_group"] = g if own else "all companies"
+            r["u6"] = score(r["median_pay"], r["reference"])
+    return use, by, every
 
 
 def main():
@@ -158,28 +181,12 @@ def main():
         rows[t] = row
 
     sic = {str(r["ticker"]).upper(): (r.get("n_signals") or {}).get("sic") for r in recs if isinstance(r, dict) and r.get("ticker")}
-    by, every, seen = C.defaultdict(list), [], set()
-    use = {t: r for t, r in rows.items() if r.get("median_pay") and r["filed"] >= oldest}
-    for t, r in sorted(use.items()):
-        r["industry_group"] = se.ff30_group(sic.get(t)) if sic.get(t) else None
-        if r["cik"] not in seen:                            # GOOG and GOOGL are one company
-            seen.add(r["cik"])
-            by[r["industry_group"]].append(r["median_pay"])
-            every.append(r["median_pay"])
+    use, by, every = compare(rows, sic, oldest)
     review = [f"{t}: {r['held']['why']}, filed {r['held']['filed']}; using {r['median_pay']:,} from {r['filed']}  {r['held']['url']}"
               for t, r in sorted(use.items()) if r.get("held")]
     if len(every) < 100:
         print(f"   only {len(every)} companies with a verified figure: nothing written")
         return 1
-    for t, r in rows.items():
-        r.pop("u6", None)
-        r["measured"] = t in use
-        if t in use:
-            g = r["industry_group"]
-            own = g is not None and len(by[g]) >= GROUP_MIN
-            r["reference"] = round(st.median(by[g] if own else every))
-            r["reference_group"] = g if own else "all companies"
-            r["u6"] = score(r["median_pay"], r["reference"])
     result = {"source": "SEC proxy statements (DEF 14A), Reg S-K Item 402(u)",
               "meta": {"built": str(today), "measured": len(use), "failed": failed, "all_median": round(st.median(every)),
                        "rule": f"max({LOW}, min({HIGH}, 50 + {SLOPE} x log2(median pay / industry median)))",

@@ -79,6 +79,8 @@ def _peer(code, group):
 def _h1(t, row, f, score):
     rpe = (row.get("key_signals") or {}).get("revenue_per_employee")
     code, med = f.se._ff30_median_for(row.get("sic"))
+    if code and f.se._FF30_MEDIANS.get(code, (0, 0))[1] < f.se.H1_MIN_GROUP:
+        code = "_all"                                       # too few in the industry: the number is the all-company median
     if not rpe or not med or abs(f.se._rpe_score(med, rpe) - score) > 0.11:
         return None
     text = f"It has {_than(med / rpe, ('more workers per dollar of sales than', 'fewer workers per dollar of sales than', 'times the workers per dollar of sales of'), _peer(code, row.get('industry_group')))}: "
@@ -94,8 +96,12 @@ def _u2(t, row, f, score):
         return None
     how = _than(r["ratio"], ("above", "below", "times"), "the rate expected for its type of work and size of site")
     how = "about at the rate expected for its type of work and size of site" if how.startswith("about") else how
+    n, us, all_ = r.get("establishments") or 0, r.get("osha_us_employees") or 0, r.get("headcount") or 0
+    cover = f" That covers {n:,} US site{'s' if n != 1 else ''} with {_n(us)} workers" + (f", out of {_n(all_)} worldwide." if us <= 0.9 * all_ else ".") if n and us else ""
+    if r["ratio"] < 1 and score > 50:
+        cover += " Low rates score 60 at most, because they can also mean injuries went unreported."
     return (f"Injuries and illnesses that kept workers off the job or on lighter duty were {how}: {r['dart_rate']:.1f} per 100 full-time workers at its US sites in 2024, "
-            f"against {r['expected_dart_rate']:.1f}.", "OSHA Form 300A, 2024", "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data")
+            f"against {r['expected_dart_rate']:.1f}." + cover, "OSHA Form 300A, 2024", "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data")
 
 
 def _u6(t, row, f, score):
