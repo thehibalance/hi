@@ -26,7 +26,7 @@ are listed here so nobody mistakes them for an agency pull:
 | EEOC actions | 13 | `EEOC_DATA` |
 | Insider-sale flags | 4 | `INSIDER_FLAGS` |
 
-Spec version: **v1.17.0** · Active sub-signals: **20** · Not yet scored: **5**
+Spec version: **v1.17.0** · Active sub-signals: **21** · Not yet scored: **4**
 
 **Before N.5 returned in December 2026, nine of the 18 carried real measurement for 40 or more companies** (H.1+H.3 counted once, A.3, U.3, M.5, A.4, U.1, H.5, N.2, M.3). Four are industry lookup tables for 90–100% of companies (H.2, U.4, A.4, A.1). Five reach under 4% of companies. See `claude/AUDIT-the-honest-baseline.md`.
 
@@ -38,7 +38,7 @@ v1.4.0 to the engine's own internal defaults: H.2 craft baselines, and the A.1 a
 The effect was 1.78 sub-signals per company, which moved published median coverage from 7/19 to
 5/19. **v1.7.0 found one more:** U.4 reads like a Glassdoor blend, but only about 37 of 1,141
 companies have a Glassdoor record, so for the other 692 affected companies it was the industry
-table alone. Median coverage was a truthful 2/18 then, and is **2/20** since worker pay was added in December 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
+table alone. Median coverage was a truthful 2/18 then, and is **3/21** since worker pay and worker disclosure were added in December 2026, when H.3 was withheld and U.2 without OSHA became no measurement — and under v1.11.0, **321 of 1,045 scored companies measure nothing at all**, stated rather than hidden behind a composite. No score changed in either release.
 
 **One company, one score (v1.8.0).** The engine matched sources by a name normalizer that
 stripped a fixed suffix list once. SEC spellings (`BANK OF AMERICA CORP /DE/`) and
@@ -290,6 +290,15 @@ uncertainty turned out to be the less wrong one.
 **Path forward:** **Two routes, and the free one is better aligned with the construct.** CDP's own published score bands would fix the saturation this sub-signal shows — D- 1–49%, D 50–80%, C- 1–44%, C 45–80%, B- 1–44%, B 45–75%, A- 1–69%, **A 70–100%**, a 30-point A band against the current single-value pile-up — but **CDP's licence blocks it**. **Correction, Oct 2026:** the previous note cited GRI's own reporting-quality scoring framework. GRI states that it "does not verify, check or pass judgment on the quality of the disclosures within a report," its Sustainability Disclosure Database **has been decommissioned**, registrations are not public, and Report Services are paid and private. The claim has been struck. SASB/ISSB publish jurisdictional profiles, not a per-company register, and the US is not an adopting jurisdiction. The better free route is to stop scoring self-reported quality and score **authority-found reporting failure** instead: SEC staff comment letters (UPLOAD/CORRESP), **Item 4.02 non-reliance restatements**, and ICFR material weaknesses — free, bulk, every US filer, and not saturated.
 
 
+### N.3 — Worker Disclosure
+**Status:** PARTIAL *(new, December 2026; replaces the unbuilt Labor Auditability)*  
+**Inputs:** Item 1 of the latest 10-K, where SEC Regulation S-K Item 101(c) makes a company describe its workforce and leaves it to the company which facts to give.  
+**Ladder:** 34 + 8 for each of ten facts, at most 80: turnover, injuries, full and part time, where people work, union coverage, training, starting pay, a survey result, time with the company, promotion from inside. The typical company gives 2 and scores 50 (954 reports read December 2026).  
+**What is grounded:** the filing, the requirement, and the sentence published behind every fact.  
+**What is ours:** the choice of ten facts, counting them the same, and the 8 points.  
+**Known limits:** it scores whether a fact is given, not whether it is good. Facts are found by fixed patterns in the text; checked by hand on random samples, a few in a hundred are wrong, and unusual wording can be missed. A fact given only in a table, a sustainability report or an exhibit is not seen. Companies that file 20-F or 40-F are not measured.  
+**Shown, not scored:** shares of women or minorities.
+
 ### N.5 — Filing Discipline
 **Status:** PARTIAL *(returned December 2026; replaces Filing Volume, withdrawn in v1.11.0)*  
 **Inputs:** SEC EDGAR filing lists over the last three years: 10-K, 10-Q and 20-F filing dates, Form 12b-25 late notices, and 8-K Item 4.02 (earlier financial statements should no longer be relied on)  
@@ -302,14 +311,13 @@ uncertainty turned out to be the less wrong one.
 
 ## Not yet scored
 
-These 5 sub-signals are defined in the spec but not yet scored. They contribute nothing to any score.
+These 4 sub-signals are defined in the spec but not yet scored. They contribute nothing to any score.
 
 | ID | Name | Why not yet |
 |---|---|---|
 | H.4 | CEO Accountability | Removed in v1.0.2; the pay-ratio adjustment moved to M.3. Re-introduction awaits a cited "human contribution to value" framework. |
 | U.5 | Moral Courage | Removed in v1.0.2; charity-pipeline data was unreliable. Re-introduction awaits multi-year customer and community engagement data. |
 | N.1 | AI Disclosure | Defined in the spec; data source and scoring ladder not yet built. |
-| N.3 | Labor Auditability | Defined in the spec; data source and scoring ladder not yet built. |
 | N.4 | Humanwashing Detection | Humanwashing is detected and flagged today; making it a scored sub-signal awaits a rubric. |
 ---
 
@@ -346,7 +354,7 @@ compliance classes, blocked on parent attribution) · M.1 (CFPB statutory tiers)
 OCR 500-individual threshold) · A.3 (Forest 500's published percentage bands; EPA ECHO
 classes) · U.3 (scrape the full 1,449-company HRC index) · U.4 (AI Incident Database with
 MIT/CSET severity, ~10% coverage ceiling) · N.2 (SEC comment letters and Item 4.02
-restatements) · N.3 *(not scored — UK Modern Slavery registry, 34,289 organisations, the best
+restatements) · a second N source *(not scored — UK Modern Slavery registry, 34,289 organisations, the best
 never-built candidate)*
 
 ### No source exists — retire or declare bounded

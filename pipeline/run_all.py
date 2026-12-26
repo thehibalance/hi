@@ -214,6 +214,9 @@ def main():
         # company files a new one; the industry medians are recomputed every night.
         run_if_exists("worker_pay_u6.py",
                       "Phase 2i: Median worker pay from proxy statements (U.6)")
+        # N.3 worker disclosure 2026-12-26: after 2h, whose filing lists it reuses. Downloads a 10-K only when it is new.
+        run_if_exists("worker_facts_n3.py",
+                      "Phase 2j: Worker facts in annual reports (N.3)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")

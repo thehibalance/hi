@@ -14,13 +14,14 @@ no sentence rather than a guess.
 """
 import json
 import math
+import re
 import sys
 import urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAMES = {"H.1": "Workers for its sales", "U.1": "Complaint relief", "U.2": "Worker injuries", "U.6": "Worker pay", "M.1": "Complaint volume",
-         "M.2": "Data breaches", "A.1": "Greenhouse gases", "A.3": "Toxic releases", "N.5": "SEC filing record"}
+         "M.2": "Data breaches", "A.1": "Greenhouse gases", "A.3": "Toxic releases", "N.3": "Worker facts shared", "N.5": "SEC filing record"}
 DIMS = {"H": "Human Consciousness", "U": "Understanding & Empathy", "M": "Moral & Ethical Conduct", "A": "Alive & Environmental", "N": "Natural Transparency"}
 
 
@@ -66,6 +67,8 @@ class Facts:
         self.osha = _load("gov/osha_ita_u2_2024.json").get("companies") or {}
         self.pay = _load("gov/worker_pay.json").get("companies") or {}
         self.n5 = _load("gov/sec_filing_n5.json").get("companies") or {}
+        d = _load("gov/worker_facts.json")
+        self.facts, self.fact_names, self.typical = d.get("companies") or {}, (d.get("meta") or {}).get("facts") or [], (d.get("meta") or {}).get("typical")
         self.a1 = _load("gov/ghgrp_a1.json")
         self.a3 = _load("gov/tri_a3.json")
         ss = _load("subsignals/all_subsignals.json")
@@ -191,6 +194,23 @@ def _n5(t, row, f, score):
     return f"In the last three years, {s}.", "SEC filings", url
 
 
+def _join(v):
+    return v[0] if len(v) == 1 else ", ".join(v[:-1]) + " and " + v[-1]
+
+
+def _n3(t, row, f, score):
+    r = f.facts.get(t) or {}
+    if not r.get("measured") or r.get("n3") != score or not f.fact_names:
+        return None
+    yes = [k for k in f.fact_names if k in r["facts"]]
+    no = [k for k in f.fact_names if k not in r["facts"]]
+    if len(yes) != r["count"]:
+        return None
+    text = f"Its latest annual report gives {len(yes) or 'none'} of the {len(f.fact_names)} worker facts we look for" + (f": {_join(yes)}. " if yes else ". ")
+    text += f"The typical company gives {f.typical}. " + (f"Not found: {_join(no)}. " if no else "")
+    return text + "This scores whether it says so, not whether the number is good.", "SEC annual report", r["url"]
+
+
 def _signal(k, t, row, f, score):
     if k == "A.1":
         return _epa(f.a1, t, row, score, "a1", "of greenhouse gases (CO2 equivalent)", "metric tons", "tco2e", "intensity_t_per_musd",
@@ -198,7 +218,7 @@ def _signal(k, t, row, f, score):
     if k == "A.3":
         return _epa(f.a3, t, row, score, "a3", "of listed toxic chemicals released on site", "pounds", "onsite_lb", "lb_per_musd",
                     "https://www.epa.gov/toxics-release-inventory-tri-program", "EPA Toxics Release Inventory")
-    g = {"H.1": _h1, "U.1": _u1, "U.2": _u2, "U.6": _u6, "M.1": _m1, "M.2": _m2, "N.5": _n5}.get(k)
+    g = {"H.1": _h1, "U.1": _u1, "U.2": _u2, "U.6": _u6, "M.1": _m1, "M.2": _m2, "N.3": _n3, "N.5": _n5}.get(k)
     return g(t, row, f, score) if g else None
 
 
@@ -237,6 +257,11 @@ def reasons(row, f):
         x = w["ceo_pay_ratio"]
         out.append({"signal": "CEO", "name": "CEO pay", "score": None, "effect": "not scored", "source": "SEC proxy statement", "url": w.get("url"),
                     "text": f"Its CEO was paid {_money(w['ceo_pay'])}, {_n(x) if x < 100 else f'{x:,.0f}'} times its median worker. One stock grant can move this a lot, so it is not scored."})
+    d = (f.facts.get(t) or {}).get("facts", {}).get("women or minorities")
+    d = (d or "").strip(" \u2022")
+    if len(d) > 50 and d.endswith(".") and d[0].isupper() and re.search(r"employees|workforce|associates|team members|colleagues|teammates|people", d, re.I) and any(r["signal"] == "N.3" for r in out):
+        out.append({"signal": "DIV", "name": "Women and minorities", "score": None, "effect": "not scored", "source": "SEC annual report", "url": f.facts[t]["url"],
+                    "text": f"Its annual report says: \u201c{d}\u201d Shown as a fact, not scored."})
     return out
 
 
