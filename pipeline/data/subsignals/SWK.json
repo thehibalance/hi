@@ -1,16 +1,32 @@
 {
   "hibp": {
-    "M.2": 90,
+    "M.2": 60,
     "raw": {
       "company": "STANLEY BLACK & DECKER, INC.",
       "ticker": "SWK",
       "domain": "stanleyblackanddecker.com",
       "match": "domain",
-      "breach_count": 0,
-      "breaches": [],
-      "total_records_exposed": 0,
+      "breach_count": 1,
+      "breaches": [
+        {
+          "name": "StanleyBlackAndDecker",
+          "date": "2026-12-17",
+          "pwn_count": 4571203,
+          "data_classes": [
+            "Email addresses",
+            "Names",
+            "Phone numbers",
+            "Physical addresses",
+            "Support tickets",
+            "Warranty claims"
+          ],
+          "is_verified": true,
+          "domain": "stanleyblackanddecker.com"
+        }
+      ],
+      "total_records_exposed": 4571203,
       "sensitive_data_exposed": false,
-      "fetched": "2026-12-18T16:00:46.074091",
+      "fetched": "2026-12-26T11:56:35.722509",
       "source": "HIBP"
     }
   },

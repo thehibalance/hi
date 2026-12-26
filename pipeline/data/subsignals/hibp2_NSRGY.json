@@ -3,10 +3,26 @@
   "ticker": "NSRGY",
   "domain": "nestle.com",
   "match": "domain",
-  "breach_count": 0,
-  "breaches": [],
-  "total_records_exposed": 0,
+  "breach_count": 1,
+  "breaches": [
+    {
+      "name": "Nestle",
+      "date": "2026-12-07",
+      "pwn_count": 1048287,
+      "data_classes": [
+        "Email addresses",
+        "Employers",
+        "Geographic locations",
+        "Job titles",
+        "Names",
+        "Phone numbers"
+      ],
+      "is_verified": true,
+      "domain": "nestle.com"
+    }
+  ],
+  "total_records_exposed": 1048287,
   "sensitive_data_exposed": false,
-  "fetched": "2026-12-18T15:58:26.803328",
+  "fetched": "2026-12-26T11:48:03.141841",
   "source": "HIBP"
 }
