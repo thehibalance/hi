@@ -76,6 +76,8 @@ class Facts:
         d = _load("gov/worker_facts.json")
         self.facts, self.fact_names, self.typical = d.get("companies") or {}, (d.get("meta") or {}).get("facts") or [], (d.get("meta") or {}).get("typical")
         self.tax = _load("gov/taxes_paid.json").get("companies") or {}
+        d = _load("gov/public_money.json")
+        self.gov, self.gov_read = d.get("companies") or {}, (d.get("meta") or {}).get("read")
         self.a1 = _load("gov/ghgrp_a1.json")
         self.a3 = _load("gov/tri_a3.json")
         ss = _load("subsignals/all_subsignals.json")
@@ -223,6 +225,16 @@ def _m3(t, row, f, score):
     return text, "SEC annual reports", f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={r['cik']}&type=10-K"
 
 
+def sales_share(row, amount):
+    """', equal to about 74% of its yearly sales', only where H.1 has checked the sales figure and the share is 1% or more"""
+    k = row.get("key_signals") or {}
+    rpe, n = k.get("revenue_per_employee"), k.get("headcount")
+    if "H.1" not in (row.get("measured_subsignals") or []) or not rpe or not isinstance(n, (int, float)) or not n:
+        return ""
+    pct = round(100 * amount / (rpe * n))
+    return f", equal to about {pct}% of its yearly sales" if 1 <= pct <= 100 else ""
+
+
 def _join(v):
     return v[0] if len(v) == 1 else ", ".join(v[:-1]) + " and " + v[-1]
 
@@ -292,6 +304,11 @@ def reasons(row, f):
     if len(d) > 50 and d.endswith(".") and d[0].isupper() and re.search(r"employees|workforce|associates|team members|colleagues|teammates|people", d, re.I) and any(r["signal"] == "N.3" for r in out):
         out.append({"signal": "DIV", "name": "Women and minorities", "score": None, "effect": "not scored", "source": "SEC annual report", "url": f.facts[t]["url"],
                     "text": f"Its annual report says: \u201c{d}\u201d Shown as a fact, not scored."})
+    g = f.gov.get(t)
+    if g and out:
+        out.append({"signal": "GOV", "name": "Federal contracts", "score": None, "effect": "not scored", "source": "USAspending.gov", "url": g["url"],
+                    "text": f"The federal government awarded it at least {_big(g['contracts'])} in contracts in the 12 months to {_date(f.gov_read)}{sales_share(row, g['contracts'])}. "
+                            "Contracts are payment for goods and services, not aid. Shown as a fact, not scored."})
     return out
 
 

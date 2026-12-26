@@ -408,7 +408,7 @@ HUMAN_PAGES = {}
 def _load_human_pages():
     """Decline, Heartbeat and Wave, written nightly by human_pages.py."""
     HUMAN_PAGES.clear()
-    for name in ("decline", "heartbeat", "wave"):
+    for name in ("decline", "heartbeat", "wave", "contracts"):
         try:
             with open(DATA_DIR.parent / "human_pages" / f"{name}.json") as f:
                 HUMAN_PAGES[name] = json.load(f)
@@ -1160,8 +1160,8 @@ def heartbeat_company(ticker):
 
 @app.route("/api/v1/pages/<name>")
 def human_page(name):
-    """decline: companies with warning signs on record. heartbeat: dated events and score moves. wave: facts by industry."""
-    if name not in ("decline", "heartbeat", "wave"):
+    """decline: companies with warning signs on record. heartbeat: dated events and score moves. wave: facts by industry. contracts: federal contractors with low marks."""
+    if name not in ("decline", "heartbeat", "wave", "contracts"):
         return jsonify({"error": "not_found"}), 404
     if name not in HUMAN_PAGES:
         return jsonify({"error": "not_ready", "message": "Written by the next nightly run."}), 503

@@ -220,6 +220,9 @@ def main():
         # M.3 taxes paid 2026-12-26: SEC's files once a week, medians every night. No dependency on the phases above.
         run_if_exists("taxes_paid_m3.py",
                       "Phase 2k: Income tax paid on profit (M.3)")
+        # Federal contracts 2026-12-26: read once a week, shown and never scored. Matched by a reviewed list of recipient IDs.
+        run_if_exists("public_money.py",
+                      "Phase 2l: Federal contracts (shown, not scored)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")
