@@ -8,7 +8,8 @@ It replaces the versions withheld on 2026-12-09, which counted news keywords, 8-
 
   decline.json    companies with warning signs on record. A warning sign is a measured signal at 35 or lower (on worker pay
                   and workers for sales that is half the industry's typical figure or worse), or any late SEC report or
-                  restatement in the last three years. Most signs first, then the lowest score.
+                  restatement in the last three years. Saying little about its workers (N.3) is not a warning sign. Most signs
+                  first, then the lowest score.
   heartbeat.json  what happened, newest first: late SEC reports and restatements filed in the last 365 days, and every score
                   that moved by 3 points or more since the night before, with the signals that moved it. Moves are
                   recorded from the first night this runs and kept for 90 days; a change of scoring rules is not a move.
@@ -23,7 +24,7 @@ from pathlib import Path
 
 WARN, GROUP_MIN, FACT_MIN, MOVE = 35, 8, 5, 3
 # Change this date with any scoring rule that the spec version does not show: that night's moves are ours, not the companies'.
-RULES = "2026-12-26"      # worker pay compared within an industry from 5 companies up, was 8
+RULES = "2026-12-26b"     # 12-26: worker pay compared from 5 companies up. 12-26b: N.3 worker disclosure added
 HERE = Path(__file__).resolve().parent
 
 
@@ -43,13 +44,13 @@ def _signals(r):
 def decline(rows):
     out = []
     for r in rows:
-        signs = [x for x in r.get("reasons") or [] if x["score"] is not None and (x["score"] <= WARN or x["signal"] == "N.5")]
+        signs = [x for x in r.get("reasons") or [] if x["score"] is not None and x["signal"] != "N.3" and (x["score"] <= WARN or x["signal"] == "N.5")]
         if signs:
             out.append({"company": r["company"], "ticker": r.get("ticker"), "composite": r["composite"], "industry_group": r.get("industry_group"),
                         "signs": len(signs), "measured": r.get("measured_count"),
                         "facts": [{k: x[k] for k in ("signal", "name", "score", "text", "source", "url")} for x in signs]})
     out.sort(key=lambda x: (-x["signs"], x["composite"], x["company"]))
-    return {"rule": f"A measured signal at {WARN} or lower, or a late SEC report or restatement in the last three years.",
+    return {"rule": f"A measured signal at {WARN} or lower, or a late SEC report or restatement in the last three years. How much a company says about its workers (N.3) is not one.",
             "graded": len(rows), "with_signs": len(out), "by_signs": {str(n): sum(x["signs"] == n for x in out) for n in sorted({x["signs"] for x in out}, reverse=True)},
             "companies": out}
 

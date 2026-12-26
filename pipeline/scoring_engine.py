@@ -2022,6 +2022,27 @@ def _sec_filing_n5(ticker):
     return round(float(r["n5"]), 1), "SEC"
 
 
+# N.3 worker disclosure 2026-12-26 (decided by Aaron). worker_facts_n3.py writes data/gov/worker_facts.json: which of ten facts
+# about its workers each company gives in its 10-K, with the sentence that gives it, and N.3 = min(80, 34 + 8 x facts).
+_WORKER_FACTS = None
+
+
+def _worker_facts(ticker):
+    """The worker disclosure record of a company whose report was read, else None."""
+    global _WORKER_FACTS
+    if _WORKER_FACTS is None:
+        _p = Path(__file__).resolve().parent / "data" / "gov" / "worker_facts.json"
+        try:
+            with open(_p) as _f:
+                _WORKER_FACTS = json.load(_f).get("companies") or {}
+        except (OSError, ValueError):
+            _WORKER_FACTS = {}
+    r = _WORKER_FACTS.get(str(ticker or "").upper())
+    if not isinstance(r, dict) or not r.get("measured") or not isinstance(r.get("n3"), (int, float)) or not 0 < r["n3"] < 100:
+        return None
+    return r
+
+
 def score_n_dimension(sec_n, cdp_data, epa_data, industry, gri=None, ticker=None):
     scores = {}
     sources_used = []
@@ -2067,9 +2088,20 @@ def score_n_dimension(sec_n, cdp_data, epa_data, industry, gri=None, ticker=None
         scores["N.5"] = 50
         ABSENCE_DERIVED.add("N.5")
 
-    # Two sub-signals at equal weight, as before v1.11.0. N.2 is a neutral 50 for every company until a maintained source
-    # replaces CDP, so N.5 can take D_N down to 30 and never up. N.1, N.3 and N.4 are defined and not scored.
-    D_N = 0.5*scores["N.2"] + 0.5*scores["N.5"]
+    # N.3 worker disclosure 2026-12-26: measured both ways. Two facts is the typical company and scores 50 (MEASURED_BY_SOURCE).
+    _wf = _worker_facts(ticker)
+    if _wf is not None:
+        scores["N.3"] = round(float(_wf["n3"]), 1)
+        MEASURED_BY_SOURCE.add("N.3")
+        if "SEC" not in sources_used:
+            sources_used.append("SEC")
+    else:
+        scores["N.3"] = 50
+        ABSENCE_DERIVED.add("N.3")
+
+    # Three sub-signals at equal weight. N.2 is a neutral 50 for every company until a maintained source replaces CDP. The
+    # published D_N is the mean of the measured ones (compute in score_company, v1.17.0). N.1 and N.4 are defined and not scored.
+    D_N = (scores["N.2"] + scores["N.3"] + scores["N.5"]) / 3
     return round_score(D_N), scores, sources_used
 
 

@@ -22,7 +22,7 @@
 
 For 500 years we've made decisions using four filters: **cost, time, convenience, risk.** We left out a fifth — **human intelligence**: does a company keep people in the decisions that affect people? Not "does this company feel ethical?" but _"does it treat humans well in ways that leave a data trail?"_
 
-**HI Grade** measures how human a company is across five dimensions. Every company gets a score from 0 to 100, built from 20 active sub-signals and public data: 6 sources feed today's scores, out of 41 registered. Zero AI in the scoring engine. Zero pay-to-play. Every pipeline-scored company can be reconstructed from public data.
+**HI Grade** measures how human a company is across five dimensions. Every company gets a score from 0 to 100, built from 21 active sub-signals and public data: 6 sources feed today's scores, out of 41 registered. Zero AI in the scoring engine. Zero pay-to-play. Every pipeline-scored company can be reconstructed from public data.
 
 Whether you're shopping, investing, hiring, researching, or building, HI Grade gives you one number with full audit trail.
 
@@ -44,9 +44,9 @@ Five dimensions. Each measures something AI can't replace.
 | 💙 | **U — Understanding & Empathy** | Customer empathy, worker safety, worker pay, relational integrity | U.1 U.2 U.3 U.4 U.6 |
 | ⚖️ | **M — Moral & Ethical Conduct** | Pricing, data, market, product, stakeholder ethics | M.1 M.2 M.3 M.4 M.5 |
 | 🌍 | **A — Alive & Environmental** | Energy, water, land, product lifecycle | A.1 A.2 A.3 A.4 |
-| 🔍 | **N — Natural Transparency** | Reporting quality, late SEC reports and restatements | N.2 N.5 |
+| 🔍 | **N — Natural Transparency** | Reporting quality, what it tells about its workers, late SEC reports and restatements | N.2 N.3 N.5 |
 
-**20 active sub-signals. 5 more defined but not yet scored** (H.4, U.5, N.1, N.3, N.4). Our [methodology page](https://thehibalance.org/#methodology) documents every formula and threshold.
+**21 active sub-signals. 4 more defined but not yet scored** (H.4, U.5, N.1, N.4). Our [methodology page](https://thehibalance.org/#methodology) documents every formula and threshold.
 
 ## What's new in v1.5.1
 
@@ -197,7 +197,7 @@ We publish what we haven't solved yet — because a transparency framework that 
 **Current state (v1.17.0):**
 
 - **No sub-signal is fully grounded yet.** 11 are PARTIAL (authoritative data, tier cutoffs we chose) and 8 are UNGROUNDED. Grounding them is the research priority.
-- **Most scores rest on partial data.** The median company has real data behind **2 of 20**
+- **Most scores rest on partial data.** The median company has real data behind **3 of 21**
   sub-signals (mean 4.7); the rest are neutral 50s or industry priors, which pulls scores toward
   the middle. That figure used to read 7 of 19. It was wrong: we were counting our own industry
   lookup tables as evidence about the company. v1.6.0 stopped. No score changed — only the honesty
@@ -273,7 +273,7 @@ Each response includes `score_status`: `verified`, `estimated`, or `pending` —
 └────────────────────────────┬───────────────────────────────┘
                              │
 ┌─ Scoring Engine (deterministic, no AI) ────────────────────┐
-│  20 active sub-signals → 5 dimensions → 1 composite (0-100)│
+│  21 active sub-signals → 5 dimensions → 1 composite (0-100)│
 │  + 4 harm detection systems applied at dimension level     │
 │  + 3-layer validation — critical problems stop publishing  │
 └────────────────────────────┬───────────────────────────────┘
