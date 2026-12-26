@@ -274,7 +274,10 @@ def _load_ff30(path="data/reference/Siccodes30.txt"):
 
 
 def ff30_name(code):
-    """Full name of a Fama-French 30 group, verbatim from the header lines of Siccodes30.txt. industry_group 2026-12-09"""
+    """Name shown for a Fama-French 30 group. The groups are theirs; the names in GROUP_NAMES are ours (2026-12-26), because
+    theirs mislead here: "Beer & Liquor" holds Coca-Cola and "Business Services" holds software. Others are verbatim."""
+    if code in GROUP_NAMES:
+        return GROUP_NAMES[code]
     global _FF30_NAMES
     if _FF30_NAMES is None:
         import re as _re
@@ -287,6 +290,13 @@ def ff30_name(code):
 
 
 _FF30_NAMES = None
+GROUP_NAMES = {
+    "Beer": "Beverages", "Smoke": "Tobacco", "Games": "Entertainment and Recreation", "Books": "Publishing",
+    "Hlth": "Healthcare and Pharmaceuticals", "Cnstr": "Construction and Building Materials", "Steel": "Steel and Metals",
+    "FabPr": "Industrial Machinery", "Autos": "Autos and Trucks", "Carry": "Aerospace, Ships and Railroad Equipment", "Mines": "Mining",
+    "Oil": "Oil and Gas", "Telcm": "Telecom and Media", "Servs": "Software and Business Services", "BusEq": "Technology Equipment",
+    "Paper": "Paper and Packaging", "Meals": "Restaurants and Hotels", "Fin": "Banking, Insurance and Real Estate", "Other": "Other Industries",
+}
 
 
 def ff30_group(sic):

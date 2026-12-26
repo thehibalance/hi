@@ -22,6 +22,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 WARN, GROUP_MIN, FACT_MIN, MOVE = 35, 8, 5, 3
+# Change this date with any scoring rule that the spec version does not show: that night's moves are ours, not the companies'.
+RULES = "2026-12-26"      # worker pay compared within an industry from 5 companies up, was 8
 HERE = Path(__file__).resolve().parent
 
 
@@ -71,7 +73,7 @@ def heartbeat(rows, n5, state, today):
                 ev.append({"date": y["filed"] or y["notice"], "kind": "late report", "company": r["company"], "ticker": t, "composite": r["composite"],
                            "text": f"Filed its {kinds[y['form']]} for the period ending {y['period']} {y['days_late']} day{'s' if y['days_late'] != 1 else ''} after the SEC deadline.",
                            "source": "SEC filing", "url": link(y["accession"])})
-    spec = next((r.get("spec_version") for r in rows if r.get("spec_version")), None)
+    spec = f"{next((r.get('spec_version') for r in rows if r.get('spec_version')), None)} rules {RULES}"
     now = {r["ticker"]: {"c": r["composite"], "s": _signals(r)} for r in rows if r.get("ticker")}
     names = {x["signal"]: x["name"] for r in rows for x in r.get("reasons") or []}
     moves = [m for m in state.get("moves") or [] if m["date"] >= str(today - timedelta(days=90)) and m["date"] != str(today)]
