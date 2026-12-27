@@ -691,12 +691,16 @@ fetchBalancedBoardForSpotlight();
 <div id="page-contracts" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
 <h1 class="section-title" style="font-size:36px">🏛️ HUMAN Money</h1>
-<p class="subpage-sub">Big federal contractors, next to their low marks. Contracts only, for now.</p>
+<p class="subpage-sub">What big companies get from the public, next to how they treat it.</p>
 <div class="about-card" style="border-left:4px solid #C49B20;padding:20px;margin-bottom:24px">
-<p style="color:#444;line-height:1.7;margin:0">These companies were awarded $100 million or more in federal contracts in the last 12 months, and score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid, and they are not scored. A low mark covers the whole company, not the work done under a contract. We match companies to the government's records by hand, so a company missing here may still have contracts. <strong>Tax credits, subsidies, loans and regulatory credits are not counted yet</strong>, so a company that benefits mostly from those, such as Tesla, is not on this list.</p>
+<p style="color:#444;line-height:1.7;margin:0"><strong>Federal contracts</strong> lists companies awarded $100 million or more in the last 12 months that score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid. <strong>Tax credits and support</strong> lists companies whose own annual report shows $100 million or more a year, next to the income tax they paid. Nothing here is scored, and a low mark covers the whole company. Missing so far: state and city tax breaks, loans, and credits a company does not break out, so a company not listed may still get public money.</p>
 </div>
+<div id="moneyTabs" style="display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap;justify-content:center"></div>
+<div id="moneyContracts">
 <div id="contractsStats" style="display:flex;gap:16px;margin:20px 0;flex-wrap:wrap;justify-content:center"></div>
 <div id="contractsList" style="margin-top:24px"><div style="text-align:center;color:var(--muted);padding:40px">Loading...</div></div>
+</div>
+<div id="moneyCredits" class="hidden"></div>
 </div>
 </div>
 <div id="page-genome" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
@@ -736,8 +740,8 @@ fetchBalancedBoardForSpotlight();
 <div style="background:white;border:1px solid #C49B2030;border-radius:16px;padding:28px">
 <div style="font-size:10px;font-weight:700;color:#C49B20;letter-spacing:1.5px;margin-bottom:8px">✨ ARE YOU A COMPANY?</div>
 <h3 style="font-family:'DM Serif Display';font-size:20px;color:var(--navy);margin-bottom:8px">Understand or improve your HI Grade.</h3>
-<p style="font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.5">See what drives your score across all five HUMAN dimensions. Want Gold? We'll share your current gates and what it takes.</p>
-<p style="font-size:11px;color:#C49B20;margin-bottom:18px">Earn Gold HI Grade → license the badge for your website, packaging, and job listings.</p>
+<p style="font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.5">See what drives your score across all five HUMAN dimensions. Found a mistake? Send the public record that corrects it.</p>
+<p style="font-size:11px;color:var(--muted);margin-bottom:18px">No company can pay for a score, a grade or a badge.</p>
 <input id="companyContactName" placeholder="Company name..." style="width:100%;padding:12px 14px;border:1px solid #E0E0E0;border-radius:10px;font-size:13px;outline:none;font-family:inherit;margin-bottom:8px;box-sizing:border-box">
 <input id="companyContactEmail" placeholder="Work email..." style="width:100%;padding:12px 14px;border:1px solid #E0E0E0;border-radius:10px;font-size:13px;outline:none;font-family:inherit;margin-bottom:12px;box-sizing:border-box">
 <button onclick="submitCompanyContact()" style="width:100%;padding:12px;background:#C49B20;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s">Reach Out</button>
@@ -772,11 +776,6 @@ fetchBalancedBoardForSpotlight();
 <div style="font-size:20px;margin-bottom:6px">📊</div>
 <div style="font-weight:700;color:white;margin-bottom:4px;font-size:14px">Sponsored Research</div>
 <div style="font-size:12px;color:#8899AA;line-height:1.5;margin-bottom:10px">"State of Human Intelligence in [Your Industry]" — custom reports powered by <span data-live="sources">6</span> public data sources.</div>
-</div>
-<div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:20px;text-align:center">
-<div style="font-size:20px;margin-bottom:6px">🤝</div>
-<div style="font-weight:700;color:white;margin-bottom:4px;font-size:14px">Affiliate Program</div>
-<div style="font-size:12px;color:#8899AA;line-height:1.5;margin-bottom:10px">Write about ethical companies? Recommend brands with high HI Grades? Earn referral revenue.</div>
 </div>
 </div>
 <div style="text-align:center;margin-top:20px">
@@ -831,7 +830,7 @@ fetchBalancedBoardForSpotlight();
 <div style="border-top:1px solid #EEF1F5;padding:14px 0 10px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong style="color:var(--navy);font-size:15px">SEC filing record</strong><span style="font-size:12px;color:var(--muted)">N.5 · 22 companies</span></div><div style="font-size:14px;color:#444;line-height:1.65;margin-top:4px">Reports filed after the SEC deadline, and financial statements the company said should no longer be relied on, over three years.</div><div style="font-size:13px;color:#444;line-height:1.65;margin-top:6px"><strong>Rule:</strong> 50, minus 10 points for each late report and 20 for each restatement. Range 10 to 50.</div><div style="font-size:13px;color:var(--muted);line-height:1.65;margin-top:4px">Only lowers. Most companies have a clean record, so a clean record is not counted as measured.</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Source: SEC filings</div></div>
 <div style="border-top:1px solid #EEF1F5;padding:12px 0 8px;color:var(--muted);font-size:13px;line-height:1.6"><strong>Reporting quality</strong> (N.2): measures nobody yet. The disclosure ratings we looked at do not allow this use without permission.</div>
 </div>
-<p style="color:#444;line-height:1.7;margin-bottom:14px"><strong>Shown, not scored:</strong> CEO pay, federal contracts, the share of women or minorities a company reports, and EPA figures at or below the typical company.</p>
+<p style="color:#444;line-height:1.7;margin-bottom:14px"><strong>Shown, not scored:</strong> CEO pay, federal contracts, tax credits and government incentives, the share of women or minorities a company reports, and EPA figures at or below the typical company.</p>
 <p style="color:#444;line-height:1.7;margin-bottom:14px"><strong>Defined but not scored:</strong> H.2 Craft, H.3 Human Decision Depth, H.4 CEO Accountability, H.5 Human Augmentation, U.3 Relational Integrity, U.4 Simulated Empathy, U.5 Moral Courage, N.1 AI Disclosure, N.4 Humanwashing Detection. We have not found a public record that measures them for most companies. They add nothing to any score.</p>
 <h2 style="font-family:'DM Serif Display';font-size:26px;color:var(--navy);margin:36px 0 14px">Who chose the numbers</h2>
 <p style="color:#444;line-height:1.7;margin-bottom:14px">We did. The records come from regulators and from the companies' own filings, but the points are our judgment: 15 per doubling of pay, 42 as the failing line, one neutral 50. No outside authority publishes a scale for these. The rules are the same for every company, and changing one is a public change on GitHub.</p>
@@ -1081,32 +1080,6 @@ function renderDet(c) {
   h += '</div></div>';
 
   if (gStatus === 'not_yet_graded') h += '<div style="margin:24px 0 28px;padding:16px 18px;border:1px solid #E5E7EB;border-radius:12px;background:white;font-size:14px;color:#374151;line-height:1.6">None of the public records we score covers this company yet, so there is no number. Most scores start from SEC filings, which private companies do not have to publish.</div>';
-  // WHY THIS SCORE 2026-12-25: the facts behind each measured signal and the arithmetic, written nightly by
-  // pipeline/reasons.py from the same numbers the engine scored. Fixed sentences, shown as published.
-  if (Array.isArray(c.reasons) && c.reasons.length) {
-    var RC = { 'raises': ['#16A34A', '\u25B2'], 'lowers': ['#DC2626', '\u25BC'], 'near 50': ['#6B7280', '\u25CF'], 'not scored': ['#9CA3AF', '\u25CB'] };
-    var RX = function(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-    h += '<div style="margin:24px 0 28px">';
-    h += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">Why this score</div>';
-    h += '<div style="border:1px solid #E5E7EB;border-radius:12px;background:white;overflow:hidden">';
-    c.reasons.forEach(function(r, i) {
-      var k = RC[r.effect] || RC['near 50'];
-      h += '<div style="display:flex;gap:12px;padding:14px 16px;' + (i ? 'border-top:1px solid #F3F4F6' : '') + '">';
-      h += '<span style="color:' + k[0] + ';font-size:12px;line-height:1.7;flex-shrink:0" title="' + RX(r.effect) + '">' + k[1] + '</span>';
-      h += '<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:3px">';
-      h += '<span style="font-size:13px;font-weight:700;color:var(--navy)">' + RX(r.name) + '</span>';
-      h += '<span style="font-size:13px;font-weight:700;color:' + k[0] + ';white-space:nowrap">' + (r.score == null ? 'Not scored' : Math.round(r.score * 10) / 10) + '</span></div>';
-      h += '<div style="font-size:13px;color:#374151;line-height:1.6">' + RX(r.text) + '</div>';
-      if (/^https:\/\//.test(r.url || '')) h += '<a href="' + RX(r.url) + '" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:underline">' + RX(r.source) + '</a>';
-      h += '</div></div>';
-    });
-    if (isGraded && c.score_math) {
-      h += '<div style="padding:14px 16px;background:#F9FAFB;border-top:1px solid #E5E7EB;font-size:12px;color:#374151;line-height:1.7"><strong>The math:</strong> ' + RX(c.score_math);
-      h += '<div style="color:var(--muted)">Each letter is the average of its signals. The 50 keeps a score that rests on little data near the middle.</div></div>';
-    }
-    h += '</div></div>';
-  }
-
   // SECTION 2: THE STORY
   if (hbActive || hasAHI || hasHW) {
     var bgColor = hbActive ? hb.bg : '#FEE2E2';
@@ -1238,13 +1211,12 @@ function renderDet(c) {
     h += '</div>';
   }
 
-  // SECTION 3: HOW IT COMPARES
-  h += '<div style="margin-bottom:28px">';
+  // Order decided by Aaron 2026-12-27: how it compares, HUMAN dimensions, why this score, sources and methodology.
+  // SECTION 3: HOW IT COMPARES (graded companies only)
+  if (cmpGraded) {
+  h += '<div style="margin:24px 0 28px">';
   h += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">How it compares</div>';
   h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">';
-  if (!cmpGraded) {
-  h += '<div style="font-size:12px;color:var(--muted)">Comparisons appear once this company has enough measured signals to be graded.</div>';
-  }
   if (sectorMed != null) {
   h += '<div style="padding:14px 16px;background:#F9FAFB;border-radius:10px;border:1px solid #E5E7EB">';
   h += '<div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px">vs ' + industryName + ' median <span style="text-transform:none;letter-spacing:0">(' + c.peer_n + ' graded)</span></div>';
@@ -1275,6 +1247,7 @@ function renderDet(c) {
   }
   h += '</div>';
   h += '</div>';
+  }
 
   // SECTION 4: THE EVIDENCE
   var DI = {
@@ -1307,6 +1280,32 @@ function renderDet(c) {
     });
     h += '</div></details>';
   }
+  // WHY THIS SCORE 2026-12-25: the facts behind each measured signal and the arithmetic, written nightly by
+  // pipeline/reasons.py from the same numbers the engine scored. Fixed sentences, shown as published.
+  if (Array.isArray(c.reasons) && c.reasons.length) {
+    var RC = { 'raises': ['#16A34A', '\u25B2'], 'lowers': ['#DC2626', '\u25BC'], 'near 50': ['#6B7280', '\u25CF'], 'not scored': ['#9CA3AF', '\u25CB'] };
+    var RX = function(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    h += '<div style="margin:24px 0 28px">';
+    h += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">Why this score</div>';
+    h += '<div style="border:1px solid #E5E7EB;border-radius:12px;background:white;overflow:hidden">';
+    c.reasons.forEach(function(r, i) {
+      var k = RC[r.effect] || RC['near 50'];
+      h += '<div style="display:flex;gap:12px;padding:14px 16px;' + (i ? 'border-top:1px solid #F3F4F6' : '') + '">';
+      h += '<span style="color:' + k[0] + ';font-size:12px;line-height:1.7;flex-shrink:0" title="' + RX(r.effect) + '">' + k[1] + '</span>';
+      h += '<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:3px">';
+      h += '<span style="font-size:13px;font-weight:700;color:var(--navy)">' + RX(r.name) + '</span>';
+      h += '<span style="font-size:13px;font-weight:700;color:' + k[0] + ';white-space:nowrap">' + (r.score == null ? 'Not scored' : Math.round(r.score * 10) / 10) + '</span></div>';
+      h += '<div style="font-size:13px;color:#374151;line-height:1.6">' + RX(r.text) + '</div>';
+      if (/^https:\/\//.test(r.url || '')) h += '<a href="' + RX(r.url) + '" target="_blank" rel="noopener" style="font-size:11px;color:var(--muted);text-decoration:underline">' + RX(r.source) + '</a>';
+      h += '</div></div>';
+    });
+    if (isGraded && c.score_math) {
+      h += '<div style="padding:14px 16px;background:#F9FAFB;border-top:1px solid #E5E7EB;font-size:12px;color:#374151;line-height:1.7"><strong>The math:</strong> ' + RX(c.score_math);
+      h += '<div style="color:var(--muted)">Each letter is the average of its signals. The 50 keeps a score that rests on little data near the middle.</div></div>';
+    }
+    h += '</div></div>';
+  }
+
   // v1.10.1: HW moved to story section above
   // A prior is not a source. These tags mean "no company-specific data existed, so an industry
   // baseline was used" -- they inform the score but are not evidence about the company, and the
@@ -1339,7 +1338,7 @@ function renderDet(c) {
     
     h += '<details style="margin-bottom:14px;background:#F9FAFB;border-radius:8px;border:1px solid #E5E7EB"><summary style="padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--navy)">How does data coverage affect confidence?</summary>';
     h += '<div style="padding:0 14px 14px;font-size:12px;color:#374151;line-height:1.6">';
-    h += '<p style="margin:8px 0">Each company is scored across <strong>16 sub-signals</strong>. When a sub-signal lacks public data, the engine assigns a neutral default (50) rather than a flattering one. This produces conservative scores, not generous ones.</p>';
+    h += '<p style="margin:8px 0">We look for <strong>16 signals</strong>. A signal with no public record is left out of the score, and the page says \'Not measured\'. The one neutral 50 in the math keeps a score that rests on little data near the middle.</p>';
     h += '<p style="margin:8px 0">The coverage badge is the engine\'s own label, read straight from the published score. It is not recomputed here, and it tells you how many of the 16 sub-signals have real data behind them:</p>';
     h += '<div style="display:flex;flex-direction:column;gap:6px;margin:8px 0">';
     h += '<div><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:#16A34A15;color:#16A34A;border-radius:10px;font-size:11px;font-weight:700;text-transform:uppercase">✓ Strong</span> — 10 or more of the 16 sub-signals have real data</div>';
@@ -1738,6 +1737,20 @@ window.addEventListener('hashchange', _hashRoute);
           '<div class="dc-row"><div class="dc-sig">Federal contracts</div><div class="dc-fact">' + X(c.contract_text) + ' <span style="font-size:11px;white-space:nowrap">' + link(c.url, 'USAspending.gov') + '</span></div></div>' +
           c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig"><span class="dc-num">' + Math.round(f.score) + '</span>' + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</div>';
       }).join('') || note('No company matches right now.');
+      var CR = P.credits || [], tab = function (k) {
+        el('moneyTabs').innerHTML = btn('hp-mt', 'contracts', 'Federal contracts ' + P.companies.length, k === 'contracts') + btn('hp-mt', 'credits', 'Tax credits and support ' + CR.length, k === 'credits');
+        el('moneyContracts').className = k === 'contracts' ? '' : 'hidden'; el('moneyCredits').className = k === 'credits' ? '' : 'hidden';
+      };
+      if (CR.length) {
+        el('moneyCredits').innerHTML = CR.map(function (c) {
+          return '<div class="dc"><div ' + open(c).replace('hp-co', 'hp-co dc-head') + '><div style="flex:1;min-width:0"><div class="dc-name">' + X(c.company) + '</div>' +
+            '<div class="dc-sub">' + (c.industry_group ? X(c.industry_group) + ' · ' : '') + '<strong style="color:var(--navy)">' + B(c.amount) + ' in a year</strong></div></div>' +
+            '<div class="dc-score" style="color:' + sc(c.composite) + '">' + c.composite + '<span>HI GRADE</span></div></div>' +
+            c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig">' + (f.score == null ? '' : '<span class="dc-num" style="background:#EEF1F5;color:' + sc(f.score) + '">' + Math.round(f.score) + '</span>') + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</div>';
+        }).join('');
+        tab('contracts');
+        el('moneyTabs').addEventListener('click', function (e) { var t = e.target.closest('.hp-mt'); if (t) tab(t.getAttribute('data-k')); });
+      }
     } catch (e) { el('contractsList').innerHTML = note('This list is written by the nightly update and is not available right now.'); }
   }
 
