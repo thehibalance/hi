@@ -59,6 +59,24 @@ def decline(rows):
             "companies": out}
 
 
+def credits(rows):
+    """HUMAN Money, second list: companies whose own report shows $100 million or more a year in tax credits, or hand-read
+    government support, next to the income tax they paid. Largest first."""
+    gov = HERE / "data" / "gov"
+    tc = _load(gov / "tax_credits.json").get("companies") or {}
+    su = _load(gov / "government_support_reviewed.json").get("companies") or {}
+    out = []
+    for r in rows:
+        why = {x["signal"]: x for x in r.get("reasons") or []}
+        got = [why[k] for k in ("SUPP", "TAXC") if k in why]
+        amount = max([sum((tc.get(r.get("ticker")) or {}).get("credits", {}).values()) if "TAXC" in why else 0, su[r["ticker"]]["amount"] if "SUPP" in why else 0])
+        if amount >= CONTRACT_MIN:
+            out.append({"company": r["company"], "ticker": r["ticker"], "composite": r["composite"], "industry_group": r.get("industry_group"), "amount": amount,
+                        "facts": [{k: x[k] for k in ("signal", "name", "score", "text", "source", "url")} for x in got + ([why["M.3"]] if "M.3" in why else [])]})
+    out.sort(key=lambda x: -x["amount"])
+    return out
+
+
 def contracts(rows, gov):
     by, of = gov.get("companies") or {}, {"U.2", "U.6", "A.1", "A.3", "M.3"}
     checked = [r for r in rows if (by.get(r.get("ticker")) or {}).get("contracts", 0) >= CONTRACT_MIN]
@@ -70,7 +88,7 @@ def contracts(rows, gov):
             out.append({"company": r["company"], "ticker": r["ticker"], "composite": r["composite"], "industry_group": r.get("industry_group"), "contracts": by[r["ticker"]]["contracts"],
                         "contract_text": g["text"].split(" Contracts are payment")[0], "url": g["url"], "facts": [{k: x[k] for k in ("signal", "name", "score", "text", "source", "url")} for x in low]})
     out.sort(key=lambda x: -x["contracts"])
-    return {"rule": f"Graded companies awarded ${CONTRACT_MIN // 10**6} million or more in federal contracts in 12 months, with a measured signal under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid.",
+    return {"credits": credits(rows), "rule": f"Graded companies awarded ${CONTRACT_MIN // 10**6} million or more in federal contracts in 12 months, with a measured signal under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid.",
             "read": (gov.get("meta") or {}).get("read"), "checked": len(checked), "checked_total": sum(by[r["ticker"]]["contracts"] for r in checked), "companies": out}
 
 

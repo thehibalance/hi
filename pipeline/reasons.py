@@ -17,6 +17,7 @@ import math
 import re
 import sys
 import urllib.parse
+from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -78,6 +79,8 @@ class Facts:
         self.tax = _load("gov/taxes_paid.json").get("companies") or {}
         d = _load("gov/public_money.json")
         self.gov, self.gov_read = d.get("companies") or {}, (d.get("meta") or {}).get("read")
+        self.credits = _load("gov/tax_credits.json").get("companies") or {}
+        self.support = _load("gov/government_support_reviewed.json").get("companies") or {}
         self.a1 = _load("gov/ghgrp_a1.json")
         self.a3 = _load("gov/tri_a3.json")
         ss = _load("subsignals/all_subsignals.json")
@@ -240,6 +243,19 @@ def _m3(t, row, f, score):
     return text, "SEC annual reports", f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={r['cik']}&type=10-K"
 
 
+def credits_text(r):
+    kinds = {"research": "for research", "investment": "for investment", "energy": "for energy", "other": "of other kinds"}
+    parts = [f"{_big(v)} {kinds[k]}" for k, v in sorted(r["credits"].items(), key=lambda z: -z[1])]
+    return (f"Its annual report for the year to {_date(r['end'])} shows tax credits of {_join(parts)}. They lower its income tax, now or in later years. "
+            "Any company that qualifies can claim them. Shown as a fact, not scored.")
+
+
+def current_support(f, t):
+    """A hand-read entry, until 18 months after its period ends"""
+    r = f.support.get(t)
+    return r if r and r["end"] >= str(date.today() - timedelta(days=550)) else None
+
+
 def sales_share(row, amount):
     """', equal to about 74% of its yearly sales', only where H.1 has checked the sales figure and the share is 1% or more"""
     k = row.get("key_signals") or {}
@@ -327,6 +343,12 @@ def reasons(row, f):
                                                    "https://www.epa.gov/toxics-release-inventory-tri-program", "EPA Toxics Release Inventory", "EPA3", "Toxic releases")):
             if x:
                 out.append(x)
+    c = f.credits.get(t)
+    if c and out:
+        out.append({"signal": "TAXC", "name": "Tax credits", "score": None, "effect": "not scored", "source": "SEC annual report", "url": c["url"], "text": credits_text(c)})
+    c = current_support(f, t)
+    if c and out:
+        out.append({"signal": "SUPP", "name": c["name"], "score": None, "effect": "not scored", "source": "SEC annual report", "url": c["url"], "text": c["text"]})
     g = f.gov.get(t)
     if g and out:
         out.append({"signal": "GOV", "name": "Federal contracts", "score": None, "effect": "not scored", "source": "USAspending.gov", "url": g["url"],

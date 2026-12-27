@@ -223,6 +223,9 @@ def main():
         # Federal contracts 2026-12-26: read once a week, shown and never scored. Matched by a reviewed list of recipient IDs.
         run_if_exists("public_money.py",
                       "Phase 2l: Federal contracts (shown, not scored)")
+        # Tax credits 2026-12-27: SEC's files once a week, shown and never scored.
+        run_if_exists("tax_credits.py",
+                      "Phase 2m: Tax credits in annual reports (shown, not scored)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
             "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")
