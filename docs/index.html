@@ -77,7 +77,7 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 @media(max-width:768px){.feature-grid,.price-grid,.app-features{grid-template-columns:1fr}.nav-links{gap:8px;flex-wrap:wrap}}
 </style></head><body>
 <nav><div class="nav-inner"><div style="display:flex;align-items:center;gap:24px"><div class="nav-dropdown" style="padding:0"><span class="nav-brand" onclick="showPage('home')" style="position:relative;display:flex;align-items:center;gap:8px"><img src="/logo-512.png" alt="hi." style="height:32px;width:32px;border-radius:50%;object-fit:cover;background:white;padding:2px"></span><div class="nav-dd-menu" style="left:0;transform:none"><span class="nav-dd-item" onclick="showPage('app')">📱 App</span><span class="nav-dd-item" onclick="showPage('extension')">🌐 Extension</span><span class="nav-dd-item" onclick="showPage('api')">⚡ API</span></div></div><div class="nav-links">
-<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ Public Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span></div></div>
+<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ HUMAN Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span></div></div>
 <span class="nav-link" id="nav-methodology" onclick="showPage('methodology')">Methodology</span>
 <span class="nav-link" id="nav-sources" onclick="showPage('sources')">Sources</span>
 
@@ -520,8 +520,8 @@ fetchBalancedBoardForSpotlight();
 <div id="page-human100" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="leaderboard">
 <h1 class="section-title" style="font-size:36px">HUMAN 100</h1>
-<p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:4px">The top 100 most human public companies.</p>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px">Graded companies only, ranked every night. Methodology: HUMAN Grade Spec v<span data-live="spec">1.17.0</span>.</p>
+<p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:4px">The 100 highest scoring companies.</p>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px">Graded companies with at least 3 measured signals, ranked every night. Methodology: HUMAN Grade Spec v<span data-live="spec">1.17.0</span>.</p>
 <div id="h100Stats" style="display:flex;justify-content:center;gap:32px;margin-bottom:24px;flex-wrap:wrap"></div>
 <div id="h100DimAvg" style="display:flex;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap"></div>
 <div id="h100List" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
@@ -690,7 +690,7 @@ fetchBalancedBoardForSpotlight();
 </div>
 <div id="page-contracts" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
-<h1 class="section-title" style="font-size:36px">🏛️ Public Money</h1>
+<h1 class="section-title" style="font-size:36px">🏛️ HUMAN Money</h1>
 <p class="subpage-sub">Big federal contractors, next to their low marks.</p>
 <div class="about-card" style="border-left:4px solid #C49B20;padding:20px;margin-bottom:24px">
 <p style="color:#444;line-height:1.7;margin:0">These companies were awarded $100 million or more in federal contracts in the last 12 months, and score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid, and they are not scored. A low mark covers the whole company, not the work done under a contract. We match companies to the government's records by hand, so a company missing here may still have contracts.</p>

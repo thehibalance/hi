@@ -19,6 +19,9 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 
+RANK_MIN = 3      # ranked lists need 3+ measured signals; a grade needs 2 (decided by Aaron 2026-12-26). Also in api_server.py
+
+
 def load_json(path):
     p = Path(path)
     if p.exists():
@@ -80,6 +83,9 @@ def compute_human100():
         # read typed or withheld inputs, and the 3-label count stopped meaning anything after #127.
         if _grade_status(c) != "graded":
             excluded.append({"company": name, "ticker": ticker, "reason": "Not graded (fewer than 2 measured signals)"})
+            continue
+        if _measured_count(c) < RANK_MIN:
+            excluded.append({"company": name, "ticker": ticker, "reason": f"Fewer than {RANK_MIN} measured signals"})
             continue
         if floor:
             excluded.append({"company": name, "ticker": ticker, "reason": "Hard floor triggered"})

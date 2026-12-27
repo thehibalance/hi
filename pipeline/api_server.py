@@ -396,6 +396,14 @@ def _graded():
     return [c for c in ALL_COMPANIES if c.get("graded") and c.get("composite") is not None]
 
 
+RANK_MIN = 3      # decided by Aaron 2026-12-26: 7 of the top 10 had only 2 measured signals. Also in human100_index.py
+
+
+def _ranked():
+    """Graded companies with enough measured signals to be ranked, highest score first."""
+    return [c for c in _graded() if (c.get("measured_count") or 0) >= RANK_MIN]
+
+
 def _old_app():
     """The iPhone app up to 1.2.2 shows a missing score as 0, so it is not sent companies without one. A later version
     that can show "not yet graded" says so with the X-HI-Client header."""
@@ -730,7 +738,7 @@ def build_index():
             _annotate_row(_c)
     # HUMAN 100 measured only 2026-12-09 (Aaron): top 100 graded companies, ticker or not; out only on measured rules (floor).
     eligible = [c for c in ALL_COMPANIES if c.get("composite", 0) > 0 and c.get("grade_status") == "graded"
-                and not c.get("floor_triggered")]
+                and (c.get("measured_count") or 0) >= RANK_MIN and not c.get("floor_triggered")]
     eligible.sort(key=lambda x: (not x.get("hi_balanced", False), -(x.get("composite", 0) or 0),
                                  -(x.get("measured_count") or 0), x.get("company", "")))  # HUMAN 100 ties: more evidence first 2026-12-09
     HUMAN100 = []
@@ -1068,7 +1076,7 @@ def list_grades():
 def top_grades():
     limit = min(int(request.args.get("limit", 10)), 1000)
     results = []
-    for i, c in enumerate(_graded()[:limit]):
+    for i, c in enumerate(_ranked()[:limit]):
         rec = dict(c)
         rec["rank"] = i + 1
         results.append(rec)
@@ -1078,7 +1086,7 @@ def top_grades():
 @app.route("/api/v1/grades/bottom")
 def bottom_grades():
     limit = min(int(request.args.get("limit", 10)), 1000)
-    bottom = list(reversed(_graded()[-limit:]))
+    bottom = list(reversed(_ranked()[-limit:]))
     results = []
     for i, c in enumerate(bottom):
         rec = dict(c)
