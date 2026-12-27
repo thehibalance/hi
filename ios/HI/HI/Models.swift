@@ -121,6 +121,8 @@ struct ContractsPage: Codable {
     let checked: Int?
     let checked_total: Double?
     let companies: [FactCompany]
+    /// Tax credits and government support, from 2026-12-28
+    let credits: [FactCompany]?
 }
 
 /// A company with the facts that put it on Decline or HUMAN Money.
@@ -133,6 +135,7 @@ struct FactCompany: Codable, Identifiable {
     let facts: [Reason]
     let signs: Int?
     let contracts: Double?
+    let amount: Double?
     let contract_text: String?
     let url: String?
 }

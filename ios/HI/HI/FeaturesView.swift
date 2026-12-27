@@ -12,7 +12,7 @@ struct FeaturesView: View {
                         FeatureRow(icon: "exclamationmark.triangle.fill", title: "HUMAN Decline", desc: "Companies with a warning sign on record")
                     }
                     NavigationLink { PublicMoneyView() } label: {
-                        FeatureRow(icon: "building.columns.fill", title: "HUMAN Money", desc: "Big federal contractors, next to their low marks")
+                        FeatureRow(icon: "building.columns.fill", title: "HUMAN Money", desc: "Federal contracts, tax credits and support")
                     }
                     NavigationLink { HeartbeatView() } label: {
                         FeatureRow(icon: "heart.fill", title: "HUMAN Heartbeat", desc: "Late reports, corrections and score moves")
@@ -133,7 +133,8 @@ struct FactCard: View {
             }
             ForEach(Array(item.facts.enumerated()), id: \.offset) { i, f in
                 if i > 0 { Divider() }
-                FactText(name: f.name, score: f.score, text: f.text, source: f.source, url: f.url).padding(14)
+                FactText(name: f.name, score: f.score, color: f.score.map { Color.hiScore($0) } ?? .secondary,
+                         text: f.text, source: f.source, url: f.url).padding(14)
             }
         }
         .background(Color.hiSystemBg)
@@ -196,22 +197,45 @@ struct DeclineView: View {
 
 struct PublicMoneyView: View {
     @Environment(APIService.self) var api
+    @State private var list = 0
 
     var body: some View {
         NightlyPage(
             title: "HUMAN Money",
-            intro: "Companies awarded $100 million or more in federal contracts in the last 12 months that score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid, and they are not scored. A company missing here may still have contracts.",
+            intro: "What big companies get from the public, next to how they treat it. Nothing here is scored. State and city tax breaks and loans are not included yet, so a company not listed may still get public money.",
             load: { await api.contracts() }
         ) { page in
-            StatRow(stats: [
-                ("\(page.companies.count)", "with a low mark"),
-                ("\(page.checked ?? 0)", "big contractors checked"),
-                (money(page.checked_total ?? 0), "their contracts, 12 months"),
-            ])
-            ForEach(page.companies) { c in
-                FactCard(item: c, note: money(c.contracts ?? 0) + " in federal contracts")
+            Picker("List", selection: $list) {
+                Text("Federal contracts").tag(0)
+                Text("Tax credits and support").tag(1)
+            }
+            .pickerStyle(.segmented)
+            if list == 0 {
+                explain("Awarded $100 million or more in the last 12 months, and under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid.")
+                StatRow(stats: [
+                    ("\(page.companies.count)", "with a low mark"),
+                    ("\(page.checked ?? 0)", "big contractors checked"),
+                    (money(page.checked_total ?? 0), "their contracts, 12 months"),
+                ])
+                ForEach(page.companies) { c in
+                    FactCard(item: c, note: money(c.contracts ?? 0) + " in federal contracts")
+                }
+            } else {
+                explain("Companies whose own annual report shows $100 million or more a year, next to the income tax they paid.")
+                if let credits = page.credits, !credits.isEmpty {
+                    ForEach(credits) { c in
+                        FactCard(item: c, note: money(c.amount ?? 0) + " in a year")
+                    }
+                } else {
+                    explain("This list is written by the nightly update and is not available right now.")
+                }
             }
         }
+    }
+
+    private func explain(_ text: String) -> some View {
+        Text(text).font(.system(size: 13)).foregroundColor(.secondary).lineSpacing(2)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func money(_ v: Double) -> String {
