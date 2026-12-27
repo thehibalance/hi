@@ -25,7 +25,7 @@ Run:
   python api_server.py --port 8080
 """
 
-import json, os, sys, re, html as html_lib
+import json, logging, os, sys, re, html as html_lib
 from pathlib import Path
 from datetime import datetime
 
@@ -84,9 +84,22 @@ ALLOWED_ORIGINS = [
 CORS(app, origins=ALLOWED_ORIGINS, supports_credentials=False)
 
 # ═══ RATE LIMITING ═══
+def client_address():
+    """The visitor's own address, held in memory only to count requests.
+
+    Railway's proxy makes every connection look like it comes from the same place, so until 2026-12-27 all
+    visitors shared one limit. The proxy overwrites X-Forwarded-For, and its first entry is the visitor.
+    """
+    forwarded = request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+    return forwarded or get_remote_address()
+
+
+# The privacy page says this server keeps no log of requests. Flask's built-in server logs each one unless told not to.
+logging.getLogger("werkzeug").setLevel(logging.ERROR)
+
 if HAS_LIMITER:
     limiter = Limiter(
-        get_remote_address,
+        client_address,
         app=app,
         default_limits=["100 per minute", "1000 per hour"],
         storage_uri="memory://",
