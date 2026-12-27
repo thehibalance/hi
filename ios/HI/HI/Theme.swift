@@ -13,7 +13,7 @@ extension Color {
     static let hiGray6 = Color(UIColor.systemGray6)
     
     static func hiScore(_ score: Double) -> Color {
-        if score >= 70 { return .hiGreen }
+        if score >= 60 { return .hiGreen }      // the same colours as the website: 60 and 42
         if score >= 42 { return .hiOrange }
         return .hiRed
     }

@@ -3,7 +3,7 @@ import Foundation
 class CacheManager {
     static let shared = CacheManager()
     private let defaults = UserDefaults.standard
-    private let maxAge: TimeInterval = 24 * 60 * 60
+    private let maxAge: TimeInterval = 3 * 60 * 60      // scores change once a night; a day-old copy hid the update
     
     private struct CacheEntry: Codable {
         let data: Data
@@ -17,10 +17,10 @@ class CacheManager {
         defaults.set(entryData, forKey: "cache_\(key)")
     }
     
-    func load<T: Decodable>(_ type: T.Type, key: String) -> T? {
+    func load<T: Decodable>(_ type: T.Type, key: String, anyAge: Bool = false) -> T? {
         guard let entryData = defaults.data(forKey: "cache_\(key)"),
               let entry = try? JSONDecoder().decode(CacheEntry.self, from: entryData) else { return nil }
-        if Date().timeIntervalSince(entry.timestamp) > maxAge { return nil }
+        if !anyAge && Date().timeIntervalSince(entry.timestamp) > maxAge { return nil }
         return try? JSONDecoder().decode(T.self, from: entry.data)
     }
     

@@ -91,10 +91,10 @@ struct AboutView: View {
                     // SECTION 4 — Stats (UPDATED numbers)
                     if let stats = api.stats {
                         HStack(spacing: 0) {
-                            statBox("\(stats.total_companies ?? 0)", "Brands")
+                            statBox("\(stats.graded_companies ?? 0)", "Graded")
                             statBox("\(stats.data_sources ?? 0)", "Sources")
                             statBox("5", "Dimensions")
-                            statBox("3", "Gates")
+                            statBox("16", "Signals")
                         }.background(Color.hiSystemBg).cornerRadius(16)
                     }
                     
@@ -128,10 +128,13 @@ struct AboutView: View {
                         Text("How Scoring Works")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(.hiNavy)
-                        Text("Every company is scored 0–100 across five dimensions from free public data. 42 sources are integrated; the number feeding today’s scores is shown above. No AI in the scoring. No surveys. No pay-to-play. Pass all 3 gates — Dimensions, Evidence, and Momentum — and you're Gold HI Grade™.")
+                        Text("We look for 16 signals in public records: worker pay, injuries, taxes paid, pollution, data breaches, late SEC reports and more. Each measured signal scores 0 to 100, and each HUMAN dimension is the average of its measured signals. The score averages the measured dimensions and one neutral 50, so a company with little data stays near the middle.")
                             .font(.system(size: 13))
                             .foregroundColor(.secondary)
-                        Text("Floor rule: if any HUMAN dimension scores below 30, the composite is capped at 50. One severely failing dimension can't be averaged away.")
+                        Text("Every score shows its facts, its sources and the math. A company with fewer than two measured signals gets no number. No AI in the scoring. No surveys. No pay-to-play.")
+                            .font(.system(size: 13))
+                            .foregroundColor(.secondary)
+                        Text("Floor rule: if any measured dimension scores below 42, the score is capped at 50. One failing dimension can't be averaged away.")
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
                             .padding(.top, 4)
@@ -167,14 +170,14 @@ struct AboutView: View {
                     
                     // SECTION 8 — Data Sources
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Data Sources (42 integrated)")
+                        Text("Data Sources")
                             .font(.system(size: 18, weight: .bold, design: .serif))
                             .foregroundColor(.hiNavy)
-                        Text("SEC EDGAR (10-K, 8-K, DEF 14A, Form 4), EPA ECHO, BLS, CDP, Glassdoor, Disability:IN DEI Index, HRC Corporate Equality Index, Yahoo Finance, FMP, Alpha Vantage, Finnhub, FRED, NewsAPI, Layoffs.fyi, WARN Act, CEO monitoring, CFPB, FEC, CPSC, Have I Been Pwned, iFixit, OSHA, FTC, EEOC, USPTO, FDA, DOL, BBB, GRI, SBTi, IRS 990, B Corp Directory, Fair Trade, USDA Organic, Climate Neutral, 1% for the Planet, NHTSA, and industry deforestation risk data.")
+                        Text("Scored: SEC filings (annual reports, proxy statements, late and corrected reports), OSHA injury records, EPA greenhouse gas and toxic release reports, CFPB complaints, and Have I Been Pwned breach records. Shown, not scored: federal contracts from USAspending.gov.")
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)
-                        Text("All scores are estimated from public data. Gold HI Grade status is earned algorithmically, not purchased.")
+                        Text("No company can pay for a score or to change one.")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundColor(.hiNavy)
                     }.padding().background(Color.hiSystemBg).cornerRadius(16)
@@ -191,7 +194,7 @@ struct AboutView: View {
                         comingSoonRow(icon: "barcode.viewfinder", title: "Barcode Scanner", desc: "Scan any product in-store")
                         comingSoonRow(icon: "doc.text.viewfinder", title: "Document Scanner", desc: "Know what you're signing")
                         comingSoonRow(icon: "square.and.arrow.up", title: "Share Cards", desc: "Spread the balance")
-                        comingSoonRow(icon: "bell.fill", title: "Heartbeat Alerts", desc: "Push when companies decay")
+                        comingSoonRow(icon: "bell.fill", title: "Heartbeat Alerts", desc: "Know when a score moves")
                     }.padding().background(Color.hiSystemBg).cornerRadius(16)
                     
                     // SECTION 10 — Get in Touch
@@ -223,11 +226,9 @@ struct AboutView: View {
                     VStack(spacing: 8) {
                         Text("The HI Balance™ · Patent Pending · HI Grade™")
                             .font(.system(size: 11)).foregroundColor(.secondary)
-                        Text("Humanwashing™ · Algorithmic Harm Index™")
-                            .font(.system(size: 11)).foregroundColor(.secondary)
                         Text("Morf Innovations LLC")
                             .font(.system(size: 11)).foregroundColor(.secondary)
-                        Text("Gold HI Grade requires all 5 HUMAN dimensions ≥ 60, each verified by public data, and no critical decay (90-day Heartbeat). Spec v1.17.0. Scores are estimated from public data. Not financial or legal advice.")
+                        Text("Gold HI Grade requires all 5 HUMAN dimensions ≥ 60, each verified by public data, and no critical decay (90-day Heartbeat). Spec v1.17.0. Scores are computed from public records. Not financial or legal advice.")
                             .font(.system(size: 9))
                             .foregroundColor(.secondary.opacity(0.7))
                             .multilineTextAlignment(.center)

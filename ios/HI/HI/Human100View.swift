@@ -25,8 +25,7 @@ struct Human100View: View {
         }
         .task {
             let raw = await api.human100()
-            // Deduplicate by ticker, then sort purely by composite desc
-            // (◆ Balanced Board members are marked via badge, not rank-inflated)
+            // One row per ticker, highest score first
             var seen = Set<String>()
             let deduped = raw.filter { e in
                 guard let ticker = e.ticker, !ticker.isEmpty else { return false }
@@ -40,53 +39,27 @@ struct Human100View: View {
     }
     
     private func h100Row(rank: Int, entry: Human100Entry) -> some View {
-        let score = entry.composite ?? 0
-        let isGold = entry.hi_balanced == true
-        return HStack(spacing: 12) {
+        HStack(spacing: 12) {
             Text("#\(rank)")
                 .font(.system(size: 13, weight: .bold, design: .rounded))
                 .foregroundColor(.secondary)
                 .frame(width: 36, alignment: .leading)
-            ZStack {
-                Circle()
-                    .fill(Color.hiScore(score))
-                    .frame(width: 36, height: 36)
-                Text("\(Int(score))")
-                    .font(.system(size: 13, weight: .heavy, design: .rounded))
-                    .foregroundColor(.white)
-            }
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 4) {
-                    Text(entry.company ?? "")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(.hiNavy)
-                        .lineLimit(1)
-                    if isGold {
-                        Text("◆")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundColor(Color.hiGold)
-                    }
-                }
-                if let t = entry.ticker {
-                    Text(t).font(.system(size: 11)).foregroundColor(.secondary)
-                }
+                Text(NameNormalizer.display(entry.company ?? ""))
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(.hiNavy)
+                    .lineLimit(1)
+                Text([entry.ticker, entry.industry_group].compactMap { $0 }.joined(separator: " · "))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .lineLimit(1)
             }
             Spacer()
-            Text("\(Int(score))")
-                .font(HIFont.score(18))
-                .foregroundColor(isGold ? .hiGold : .hiScore(score))
+            ScoreCircle(score: entry.composite.map { Int($0.rounded()) }, isGold: entry.hi_balanced == true, size: 38)
         }
     }
-    
+
     private func companyFrom(_ entry: Human100Entry) -> Company {
-        Company(
-            company: entry.company, ticker: entry.ticker, composite: entry.composite,
-            industry: nil, sic_description: nil, hi_balanced: entry.hi_balanced,
-            hi_balanced_threshold: nil, gold_threshold: nil, hi_balanced_gates: nil,
-            hi_grade: nil, D_H: nil, D_U: nil, D_M: nil, D_A: nil, D_N: nil,
-            decay_index: nil, decay_level: nil, shield_score: nil, shield_tier: nil,
-            genome: nil, algo_harm: nil, humanwashing_flags: nil, domains: nil,
-            data_sources: nil, confidence: nil, score_status: nil, spec_version: nil, signal_coverage: nil, _source: nil
-        )
+        Company(name: entry.company, ticker: entry.ticker, composite: entry.composite, isGold: entry.hi_balanced == true)
     }
 }

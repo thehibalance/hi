@@ -1,6 +1,27 @@
 import AppIntents
 import Foundation
 
+// MARK: - What Siri and Shortcuts say
+
+enum Spoken {
+    static func find(_ entity: CompanyEntity) async -> Company? {
+        await APIService.shared.full(Company(name: entity.name, ticker: entity.ticker, composite: nil))
+    }
+
+    /// "Costco Wholesale Corporation has a HI Grade of 48 out of 100. The typical company scores 49."
+    static func sentence(_ c: Company) -> String {
+        guard let score = c.shownScore else { return "\(c.name) is not graded. There is not enough public data yet." }
+        let typical = c.graded_median.map { " The typical company scores \(Int($0.rounded()))." } ?? ""
+        return "\(c.name) has a HI Grade of \(score) out of 100.\(typical)"
+    }
+
+    static func summary(_ c: Company) -> String {
+        guard let score = c.shownScore else { return "\(c.name): \(c.statusText.lowercased())" }
+        let dims = ["H", "U", "M", "A", "N"].compactMap { d in c.dimension(d).map { "\(d) \(Int($0.rounded()))" } }.joined(separator: " · ")
+        return "\(c.name): \(score)/100\n\(dims)\n\(c.coverage_label ?? "")"
+    }
+}
+
 // MARK: - Get HI Grade Intent (Entity-based — enables "HI Grade Starbucks" directly)
 
 struct GetHIGradeIntent: AppIntent {
@@ -20,44 +41,10 @@ struct GetHIGradeIntent: AppIntent {
     
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        let api = APIService.shared
-        
-        // Fetch full company data
-        var fullCompany: Company?
-        if !company.ticker.isEmpty {
-            fullCompany = await api.score(ticker: company.ticker)
+        guard let c = await Spoken.find(company) else {
+            return .result(value: "Not found", dialog: "I couldn't load a HI Grade for \(company.name).")
         }
-        if fullCompany == nil {
-            let results = await api.search(company.name)
-            if let ticker = results.first?.ticker {
-                fullCompany = await api.score(ticker: ticker)
-            }
-        }
-        
-        let c = fullCompany
-        let score = c.map { Int($0.composite ?? 0) } ?? company.score
-        let name = c?.company ?? company.name
-        let isGold = c?.hi_balanced ?? company.isGold
-        let sources = c?.data_sources?.count ?? 0
-        let confidence = c?.confidence ?? "Estimated"
-        
-        // Build dimension summary
-        var dims: [String] = []
-        if let h = c?.D_H { dims.append("H:\(Int(h))") }
-        if let u = c?.D_U { dims.append("U:\(Int(u))") }
-        if let m = c?.D_M { dims.append("M:\(Int(m))") }
-        if let a = c?.D_A { dims.append("A:\(Int(a))") }
-        if let n = c?.D_N { dims.append("N:\(Int(n))") }
-        let dimString = dims.isEmpty ? "" : "\n" + dims.joined(separator: " · ")
-        
-        let goldBadge = isGold ? " 🥇 Gold HI Grade" : ""
-        let summary = "\(name): \(score)/100\(goldBadge)\(dimString)\n\(confidence) · \(sources) sources"
-        
-        let dialog = isGold
-            ? "\(name) has a Gold HI Grade with a score of \(score) out of 100."
-            : "\(name) has a HI Grade of \(score) out of 100."
-        
-        return .result(value: summary, dialog: IntentDialog(stringLiteral: dialog))
+        return .result(value: Spoken.summary(c), dialog: IntentDialog(stringLiteral: Spoken.sentence(c)))
     }
 }
 
@@ -80,32 +67,10 @@ struct QuickHIGradeIntent: AppIntent {
     
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        let api = APIService.shared
-        
-        var fullCompany: Company?
-        if !company.ticker.isEmpty {
-            fullCompany = await api.score(ticker: company.ticker)
+        guard let c = await Spoken.find(company) else {
+            return .result(dialog: "I couldn't load a HI Grade for \(company.name).")
         }
-        if fullCompany == nil {
-            let results = await api.search(company.name)
-            if let ticker = results.first?.ticker {
-                fullCompany = await api.score(ticker: ticker)
-            }
-        }
-        
-        let score = fullCompany.map { Int($0.composite ?? 0) } ?? company.score
-        let name = fullCompany?.company ?? company.name
-        let isGold = fullCompany?.hi_balanced ?? company.isGold
-        
-        if isGold {
-            return .result(dialog: "\(name): \(score). Gold HI Grade.")
-        } else if score >= 55 {
-            return .result(dialog: "\(name): \(score) out of 100.")
-        } else if score >= 42 {
-            return .result(dialog: "\(name): \(score). Below average on human intelligence.")
-        } else {
-            return .result(dialog: "\(name): \(score). Significant concerns.")
-        }
+        return .result(dialog: IntentDialog(stringLiteral: Spoken.sentence(c)))
     }
 }
 
@@ -144,19 +109,11 @@ struct GetHIGradeForAppIntent: AppIntent {
             )
         }
         
-        let score = Int(company.composite ?? 0)
-        let name = company.company ?? ticker
-        let isGold = company.hi_balanced == true
-        let appName = BundleMapping.appName(for: bundleID) ?? name
-        
-        let goldBadge = isGold ? " 🥇 Gold" : ""
-        let summary = "\(appName) (\(name)): \(score)/100\(goldBadge)"
-        
-        let dialog = isGold
-            ? "\(appName) by \(name) has a Gold HI Grade of \(score)."
-            : "\(appName) by \(name) has a HI Grade of \(score) out of 100."
-        
-        return .result(value: summary, dialog: IntentDialog(stringLiteral: dialog))
+        let appName = BundleMapping.appName(for: bundleID) ?? company.name
+        return .result(
+            value: "\(appName): \(Spoken.summary(company))",
+            dialog: IntentDialog(stringLiteral: "\(appName) is made by \(company.name). \(Spoken.sentence(company))")
+        )
     }
 }
 
@@ -188,25 +145,13 @@ struct SearchHIGradeIntent: AppIntent {
         }
         if company == nil {
             let results = await api.search(input)
-            if let ticker = results.first?.ticker {
-                company = await api.score(ticker: ticker) ?? results.first
-            } else {
-                company = results.first
-            }
+            company = results.first
         }
         
         guard let c = company else {
             return .result(value: "Not found", dialog: "No HI Grade found for \(query).")
         }
         
-        let score = Int(c.composite ?? 0)
-        let name = c.company ?? query
-        let isGold = c.hi_balanced == true
-        let goldBadge = isGold ? " 🥇 Gold" : ""
-        
-        return .result(
-            value: "\(name): \(score)/100\(goldBadge)",
-            dialog: IntentDialog(stringLiteral: "\(name) has a HI Grade of \(score) out of 100.")
-        )
+        return .result(value: Spoken.summary(c), dialog: IntentDialog(stringLiteral: Spoken.sentence(c)))
     }
 }

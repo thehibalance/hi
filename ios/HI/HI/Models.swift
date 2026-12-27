@@ -1,133 +1,169 @@
 import Foundation
 
+// 1.3.0 (2026-12-26): the API now publishes the facts behind each score. A company without enough data has no number:
+// `shownScore` is nil, and every screen says so instead of showing 0.
+
 struct Company: Codable, Identifiable, Hashable {
-    var id: String { ticker ?? company ?? UUID().uuidString }
+    /// Private companies come with an empty ticker, so the name is the fallback.
+    var id: String {
+        if let t = ticker, !t.isEmpty { return t }
+        return company ?? "unknown"
+    }
     let company: String?
     let ticker: String?
     let composite: Double?
-    let industry: String?
-    let sic_description: String?
+    let industry_group: String?
     let hi_balanced: Bool?
-    let hi_balanced_threshold: Double?
-    let gold_threshold: Double?
-    let hi_balanced_gates: HIBalancedGates?
-    let hi_grade: String?
+    let graded: Bool?
+    let grade_status: String?
+    let coverage_label: String?
     let D_H: Double?
     let D_U: Double?
     let D_M: Double?
     let D_A: Double?
     let D_N: Double?
-    let decay_index: Double?
-    let decay_level: String?
-    let shield_score: Double?
-    let shield_tier: String?
+    let measured_dimensions: [String]?
+    let measured_subsignals: [String]?
     let genome: [String: GenomeDimension]?
-    let algo_harm: AlgoHarm?
-    let humanwashing_flags: [String]?
-    let domains: [String]?
+    let reasons: [Reason]?
+    let score_math: String?
+    let peer_median: Double?
+    let peer_n: Int?
+    let graded_median: Double?
+    let graded_n: Int?
     let data_sources: [String]?
-    let confidence: String?
-    let score_status: String?
     let spec_version: String?
-    let signal_coverage: String?
-    let _source: String?
-    
+
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
     static func == (lhs: Company, rhs: Company) -> Bool { lhs.id == rhs.id }
-    
-    enum CodingKeys: String, CodingKey {
-        case company, ticker, composite, industry, sic_description, hi_balanced, hi_grade
-        case D_H, D_U, D_M, D_A, D_N
-        case decay_index, decay_level, shield_score, shield_tier
-        case hi_balanced_gates, hi_balanced_threshold, gold_threshold
-        case genome, algo_harm, humanwashing_flags, domains, data_sources
-        case confidence, score_status, spec_version, signal_coverage
-        case _source
+
+    /// The number to show, or nil when there is none.
+    var shownScore: Int? {
+        guard graded != false, let c = composite, c > 0 else { return nil }
+        return Int(c.rounded())
+    }
+
+    var statusText: String {
+        grade_status == "not_enough_data" ? "Not enough data yet" : "Not yet graded"
+    }
+
+    var name: String { NameNormalizer.display(company ?? "Unknown") }
+
+    func dimension(_ letter: String) -> Double? {
+        guard measured_dimensions?.contains(letter) == true else { return nil }
+        switch letter {
+        case "H": return D_H
+        case "U": return D_U
+        case "M": return D_M
+        case "A": return D_A
+        default: return D_N
+        }
     }
 }
 
-// v1.1.0: gate booleans returned by /api/v1/score/* — Dimensions, Evidence, Momentum
-struct HIBalancedGates: Codable, Hashable {
-    let dimensions: Bool?
-    let evidence: Bool?
-    let momentum: Bool?
+extension Company {
+    /// A row we know only by name, ticker and score. The company screen loads the rest.
+    init(name: String?, ticker: String?, composite: Double?, isGold: Bool = false) {
+        self.init(
+            company: name, ticker: ticker, composite: composite, industry_group: nil, hi_balanced: isGold,
+            graded: nil, grade_status: nil, coverage_label: nil, D_H: nil, D_U: nil, D_M: nil, D_A: nil, D_N: nil,
+            measured_dimensions: nil, measured_subsignals: nil, genome: nil, reasons: nil, score_math: nil,
+            peer_median: nil, peer_n: nil, graded_median: nil, graded_n: nil, data_sources: nil, spec_version: nil
+        )
+    }
 }
 
 struct GenomeDimension: Codable {
     let scores: [String: Double]?
     let sources: [String]?
-    let avg: Double?
 }
 
-struct AlgoHarm: Codable {
-    let has_harm: Bool?
-    let algo_harm_score: Double?
-    let flags: [String]?
-    let penalties: [String: Double]?
+/// One fact behind a score, written by pipeline/reasons.py. `score` is nil for facts that are shown and not scored.
+struct Reason: Codable, Identifiable {
+    var id: String { signal }
+    let signal: String
+    let name: String
+    let score: Double?
+    let effect: String?
+    let text: String
+    let source: String?
+    let url: String?
 }
 
 struct APIStats: Codable {
+    let graded_companies: Int?
     let total_companies: Int?
-    let tickers_indexed: Int?
     let data_sources: Int?
-    let hi_balanced_count: Int?
-    let hi_balanced_threshold: Double?
-    let gold_threshold: Double?
-    // v1.1.0: cloud-provided gate booleans (dimensions/evidence/momentum)
-    let hi_balanced_gates: HIBalancedGates?
+    let average_composite: Double?
 }
 
 struct SearchResponse: Codable { let results: [Company]?; let count: Int? }
 struct TopBottomResponse: Codable { let results: [Company]?; let count: Int? }
 
-struct HeartbeatPulse: Codable {
-    let pulse: String?; let average_decay: Double?
-    let alerts_count: Int?; let companies_analyzed: Int?
-}
-struct HeartbeatAlert: Codable, Identifiable {
-    var id: String { ticker ?? company ?? UUID().uuidString }
-    let company: String?; let ticker: String?; let decay_index: Double?
-    let decay_level: String?; let current_grade: String?; let factors: [String]?
-}
-struct HeartbeatAlertsResponse: Codable { let results: [HeartbeatAlert]? }
-
-struct Human100Response: Codable {
-    let constituents: [Human100Entry]?; let results: [Human100Entry]?; let metadata: Human100Meta?
-}
-struct Human100Entry: Codable, Identifiable {
-    var id: String { ticker ?? company ?? UUID().uuidString }
-    let company: String?; let ticker: String?; let composite: Double?
-    let rank: Int?; let hi_balanced: Bool?
-}
-struct Human100Meta: Codable { let average: Double?; let median: Double? }
-
-struct MoatResponse: Codable { let results: [MoatEntry]?; let metadata: MoatMeta?; let total: Int? }
-struct MoatEntry: Codable, Identifiable {
-    var id: String { (ticker?.isEmpty == false ? ticker! : "") + "|" + (company ?? "") }
-    let company: String?; let ticker: String?; let moat_score: Double?
-    let moat_level: String?; let moat_label: String?; let composite: Double?
-    let hi_balanced: Bool?; let components: [String: Double]?; let reasons: [String]?
-}
-struct MoatMeta: Codable { let distribution: [String: Int]? }
-
-struct ArbitrageResponse: Codable { let results: [ArbitrageEntry]?; let metadata: ArbitrageMeta? }
-struct ArbitrageEntry: Codable, Identifiable {
-    var id: String { (ticker?.isEmpty == false ? ticker! : "") + "|" + (company ?? "") }
-    let company: String?; let ticker: String?; let arbitrage_type: String?
-    let arbitrage_label: String?; let hi_composite: Double?; let esg_composite: Double?
-    let gap: Double?; let gap_reasons: [String]?
-}
-struct ArbitrageMeta: Codable { let arbitrage_distribution: [String: Int]? }
-
-struct ContagionResponse: Codable { let results: [ContagionEntry]? }
-struct ContagionEntry: Codable, Identifiable {
-    var id: String { ticker ?? company ?? UUID().uuidString }
+struct Human100Response: Codable { let constituents: [Human100Entry]? }
+struct Human100Entry: Codable {
     let company: String?
     let ticker: String?
-    let composite: Int?
-    let contagion_magnitude: Double?
-    let gap_from_industry: Double?
-    let industry: String?
-    let is_negative_leader: Bool?
-    let worst_dimension: String?
+    let composite: Double?
+    let industry_group: String?
+    let hi_balanced: Bool?
+}
+
+// MARK: - The nightly pages: /api/v1/pages/{decline, heartbeat, wave, contracts}
+
+struct DeclinePage: Codable {
+    let graded: Int?
+    let with_signs: Int?
+    let companies: [FactCompany]
+}
+
+struct ContractsPage: Codable {
+    let checked: Int?
+    let checked_total: Double?
+    let companies: [FactCompany]
+}
+
+/// A company with the facts that put it on Decline or HUMAN Money.
+struct FactCompany: Codable, Identifiable {
+    var id: String { (ticker ?? "") + "|" + company }
+    let company: String
+    let ticker: String?
+    let composite: Double?
+    let industry_group: String?
+    let facts: [Reason]
+    let signs: Int?
+    let contracts: Double?
+    let contract_text: String?
+    let url: String?
+}
+
+struct HeartbeatPage: Codable {
+    let events: [HeartbeatEvent]
+    let score_moves_since: String?
+}
+
+struct HeartbeatEvent: Codable, Identifiable {
+    var id: String { "\(date)|\(kind)|\(company)|\(text)" }
+    let date: String
+    let kind: String
+    let company: String
+    let ticker: String?
+    let composite: Double?
+    let text: String
+    let source: String?
+    let url: String?
+}
+
+struct WavePage: Codable { let industries: [WaveIndustry] }
+
+struct WaveIndustry: Codable, Identifiable {
+    var id: String { industry_group }
+    let industry_group: String
+    let graded: Int?
+    let median_score: Double?
+    let worker_pay: Double?
+    let ceo_pay_ratio: Double?
+    let sales_per_worker: Double?
+    let injury_ratio: Double?
+    let late_or_restated: Int?
 }

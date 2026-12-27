@@ -11,37 +11,59 @@ class FavoritesManager {
     var recents: [FavoriteCompany] = []
     
     struct FavoriteCompany: Codable, Identifiable, Equatable {
-        var id: String { ticker ?? company }
+        /// Private companies come with an empty ticker, so the name is the fallback (the same rule as Company.id).
+        var id: String {
+            if let t = ticker, !t.isEmpty { return t }
+            return company
+        }
         let company: String
         let ticker: String?
         let composite: Double
         let isGold: Bool
         let addedAt: Date
+
+        /// nil when the company had no score. Older versions saved that as 0.
+        var shownScore: Int? { composite > 0 ? Int(composite.rounded()) : nil }
     }
     
     init() { load() }
     
-    func isFavorite(_ ticker: String?) -> Bool {
-        guard let t = ticker else { return false }
-        return favorites.contains { $0.ticker == t }
+    func isFavorite(_ company: Company) -> Bool { favorites.contains { $0.id == company.id } }
+
+    private func entry(_ c: Company, addedAt: Date = Date()) -> FavoriteCompany {
+        FavoriteCompany(company: c.company ?? "Unknown", ticker: c.ticker, composite: Double(c.shownScore ?? 0),
+                        isGold: c.hi_balanced == true, addedAt: addedAt)
+    }
+
+    /// Puts today's score on a saved company. Before 1.3.0 a saved score never changed.
+    func refresh(_ company: Company) {
+        if let i = favorites.firstIndex(where: { $0.id == company.id }) {
+            favorites[i] = entry(company, addedAt: favorites[i].addedAt)
+            save()
+        }
+        if let i = recents.firstIndex(where: { $0.id == company.id }) {
+            recents[i] = entry(company, addedAt: recents[i].addedAt)
+            saveRecents()
+        }
     }
     
     func toggle(_ company: Company) {
-        let ticker = company.ticker ?? ""
-        if let idx = favorites.firstIndex(where: { $0.ticker == ticker }) {
+        if let idx = favorites.firstIndex(where: { $0.id == company.id }) {
             favorites.remove(at: idx)
         } else {
-            let fav = FavoriteCompany(company: company.company ?? "Unknown", ticker: company.ticker, composite: company.composite ?? 0, isGold: company.hi_balanced == true, addedAt: Date())
-            favorites.insert(fav, at: 0)
+            favorites.insert(entry(company), at: 0)
         }
         save()
     }
     
     func addRecent(_ company: Company) {
-        let entry = FavoriteCompany(company: company.company ?? "Unknown", ticker: company.ticker, composite: company.composite ?? 0, isGold: company.hi_balanced == true, addedAt: Date())
-        recents.removeAll { $0.id == entry.id }
-        recents.insert(entry, at: 0)
+        recents.removeAll { $0.id == company.id }
+        recents.insert(entry(company), at: 0)
         if recents.count > 20 { recents = Array(recents.prefix(20)) }
+        saveRecents()
+    }
+
+    private func saveRecents() {
         if let data = try? JSONEncoder().encode(recents) { UserDefaults.standard.set(data, forKey: recentsKey) }
     }
     

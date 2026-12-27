@@ -1,5 +1,4 @@
 import SwiftUI
-import Combine
 
 struct HomeView: View {
     @Environment(APIService.self) var api
@@ -28,10 +27,8 @@ struct HomeView: View {
                             .padding(.top, 2)
                         
                         if let stats = api.stats {
-                            Text("\(stats.total_companies ?? 0) brands scored · \(stats.data_sources ?? 0) data sources")
+                            Text("\(stats.graded_companies ?? 0) companies graded · updated every night")
                                 .font(HIFont.caption()).foregroundColor(.secondary).padding(.top, 2)
-                            PipelineCountdown()
-                                .padding(.top, 2)
                         }
                     }.padding(.top, 20).padding(.bottom, 16)
                     
@@ -54,7 +51,7 @@ struct HomeView: View {
                             LazyVStack(spacing: 0) {
                                 ForEach(Array(topCompanies.enumerated()), id: \.element.id) { idx, company in
                                     NavigationLink(value: company) {
-                                        TopCompanyRow(rank: idx + 1, company: company, threshold: api.goldThreshold)
+                                        CompanyRow(rank: idx + 1, company: company)
                                     }
                                     if idx < topCompanies.count - 1 {
                                         Divider().padding(.leading, 60)
@@ -81,8 +78,8 @@ struct HomeView: View {
             var tops: [Company] = []
             
             for c in top {
-                guard (c.composite ?? 0) > 0 else { continue }
-                let key = c.ticker ?? c.company ?? UUID().uuidString
+                guard c.shownScore != nil else { continue }
+                let key = c.id
                 guard !seen.contains(key) else { continue }
                 seen.insert(key)
                 tops.append(c)
@@ -118,7 +115,7 @@ struct HomeView: View {
         LazyVStack(spacing: 0) {
             ForEach(results) { company in
                 NavigationLink(value: company) {
-                    CompanyRow(company: company, threshold: api.goldThreshold)
+                    CompanyRow(company: company)
                 }
                 .simultaneousGesture(TapGesture().onEnded {
                     isSearchFocused = false
@@ -133,147 +130,67 @@ struct HomeView: View {
     
     private func doSearch() async {
         guard !searchText.isEmpty else { results = []; return }
-        results = await api.search(searchText)
+        let asked = searchText
+        let found = await api.search(asked)
+        if asked == searchText { results = found }      // a slow answer to an earlier word must not replace this one
+    }
+}
+
+/// The one way the app shows a score. A dash means there is no score.
+struct ScoreCircle: View {
+    let score: Int?
+    var isGold = false
+    var size: CGFloat = 44
+
+    var body: some View {
+        ZStack {
+            Circle().fill(color).frame(width: size, height: size)
+            Text(score.map(String.init) ?? "–")
+                .font(.system(size: size * 0.37, weight: .heavy, design: .rounded))
+                .foregroundColor(.white)
+        }
+        .accessibilityLabel(Text(score == nil ? "No score yet" : "HI Grade \(score ?? 0)"))
+    }
+
+    private var color: Color {
+        guard let s = score else { return Color(red: 0.61, green: 0.64, blue: 0.69) }
+        return isGold ? .hiGold : .hiScore(Double(s))
     }
 }
 
 struct CompanyRow: View {
-    let company: Company; let threshold: Double
-    var score: Double { company.composite ?? 0 }
-    var isGold: Bool { company.hi_balanced == true }
-    
-    var body: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                Circle().fill(isGold ? Color.hiGold : Color.hiScore(score)).frame(width: 44, height: 44)
-                if isGold {
-                    Image("hi-gold")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 28)
-                        .clipShape(Circle())
-                } else {
-                    Text("\(Int(score))")
-                        .font(.system(size: 16, weight: .heavy, design: .rounded))
-                        .foregroundColor(.white)
-                }
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(company.company ?? "Unknown").font(.system(size: 15, weight: .semibold)).foregroundColor(.hiNavy).lineLimit(1)
-                HStack(spacing: 6) {
-                    if let t = company.ticker, !t.isEmpty {
-                        Text(t).font(HIFont.caption(10)).foregroundColor(.secondary).padding(.horizontal, 6).padding(.vertical, 2).background(Color.hiGray6).cornerRadius(4)
-                    }
-                    if let i = company.industry { Text(i).font(HIFont.caption(10)).foregroundColor(.secondary).lineLimit(1) }
-                }
-            }
-            Spacer()
-            Text("\(Int(score))").font(HIFont.score(20)).foregroundColor(isGold ? .hiGold : .hiScore(score))
-            Image(systemName: "chevron.right").font(.caption).foregroundColor(.secondary)
-        }.padding(.horizontal, 16).padding(.vertical, 10)
-    }
-}
-
-struct TopCompanyRow: View {
-    let rank: Int
+    var rank: Int? = nil
     let company: Company
-    let threshold: Double
-    
-    var score: Double { company.composite ?? 0 }
-    var isGold: Bool { company.hi_balanced == true }
-    
+
     var body: some View {
         HStack(spacing: 12) {
-            Text("#\(rank)")
-                .font(.system(size: 13, weight: .bold, design: .rounded))
-                .foregroundColor(.secondary)
-                .frame(width: 30, alignment: .leading)
-            ZStack {
-                Circle()
-                    .fill(isGold ? Color.hiGold : Color.hiScore(score))
-                    .frame(width: 40, height: 40)
-                if isGold {
-                    Image("hi-gold")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 24)
-                        .clipShape(Circle())
-                } else {
-                    Text("\(Int(score))")
-                        .font(.system(size: 14, weight: .heavy, design: .rounded))
-                        .foregroundColor(.white)
-                }
+            if let rank {
+                Text("#\(rank)")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundColor(.secondary)
+                    .frame(width: 30, alignment: .leading)
             }
+            ScoreCircle(score: company.shownScore, isGold: company.hi_balanced == true, size: 42)
             VStack(alignment: .leading, spacing: 2) {
-                Text(company.company ?? "Unknown")
-                    .font(.system(size: 14, weight: .semibold))
+                Text(company.name)
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundColor(.hiNavy)
                     .lineLimit(1)
-                HStack(spacing: 6) {
-                    if let t = company.ticker, !t.isEmpty {
-                        Text(t)
-                            .font(HIFont.caption(10))
-                            .foregroundColor(.secondary)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.hiGray6)
-                            .cornerRadius(4)
-                    }
-                    if let i = company.industry {
-                        Text(i)
-                            .font(HIFont.caption(10))
-                            .foregroundColor(.secondary)
-                            .lineLimit(1)
-                    }
-                }
+                Text(detail)
+                    .font(HIFont.caption(11))
+                    .foregroundColor(.secondary)
+                    .lineLimit(1)
             }
             Spacer()
-            Text("\(Int(score))")
-                .font(HIFont.score(18))
-                .foregroundColor(isGold ? .hiGold : .hiScore(score))
-            Image(systemName: "chevron.right")
-                .font(.caption)
-                .foregroundColor(.secondary)
+            Image(systemName: "chevron.right").font(.caption).foregroundColor(.secondary)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
     }
-}
 
-struct PipelineCountdown: View {
-    @State private var now = Date()
-    
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    
-    private var nextMidnightCST: Date {
-        var cal = Calendar.current
-        cal.timeZone = TimeZone(identifier: "America/Chicago")!
-        let cstNow = now
-        var comps = cal.dateComponents([.year, .month, .day], from: cstNow)
-        comps.hour = 0
-        comps.minute = 0
-        comps.second = 0
-        guard let todayMidnight = cal.date(from: comps) else { return now }
-        let nextMidnight = todayMidnight <= now ? cal.date(byAdding: .day, value: 1, to: todayMidnight)! : todayMidnight
-        return nextMidnight
-    }
-    
-    private var countdown: String {
-        let diff = nextMidnightCST.timeIntervalSince(now)
-        if diff <= 0 { return "Updating now..." }
-        let h = Int(diff) / 3600
-        let m = (Int(diff) % 3600) / 60
-        let s = Int(diff) % 60
-        return String(format: "%02d:%02d:%02d", h, m, s)
-    }
-    
-    var body: some View {
-        HStack(spacing: 4) {
-            Circle().fill(Color.green).frame(width: 6, height: 6)
-            Text("Connected · API live · Next update: \(countdown)")
-                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                .foregroundColor(.secondary)
-        }
-        .onReceive(timer) { _ in now = Date() }
+    private var detail: String {
+        if company.shownScore == nil { return company.statusText }
+        let ticker = (company.ticker ?? "").isEmpty ? nil : company.ticker
+        return [ticker, company.industry_group].compactMap { $0 }.joined(separator: " · ")
     }
 }
