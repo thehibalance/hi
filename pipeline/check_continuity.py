@@ -39,9 +39,6 @@ SURFACES = [
     # these, each asserting it described the current spec. Four other leftovers in RUBRIC.md
     # and scoring_engine.py are correct history and deliberately not covered here — a gate
     # that fails on an accurate historical reference gets switched off.
-    ("METHODOLOGY.md", r"corrected to the current engine, spec v([0-9]+[.][0-9]+[.][0-9]+)", "METHODOLOGY correction note"),
-    ("METHODOLOGY.md", r"The current engine \(spec v([0-9.]+)\)", "METHODOLOGY engine note"),
-    ("README.md", r"\*\*Current state \(v([0-9.]+)\)", "README current state"),
     # 2026-11-02: the spec version also prints INSIDE a span, on the methodology page and
     # the Balanced Board blurb: `Spec v<span data-live="spec">1.3.1</span>`. It sat thirteen
     # releases stale because nothing could see it — the pattern above for this file reaches
@@ -122,7 +119,7 @@ def median_coverage():
 # — is not mistaken for a live claim.
 COVERAGE_CLAIMS = [
     ("README.md", r"median company has real data behind \*\*(\d+) of 16\*\*"),
-    ("RUBRIC.md", r"[Mm]edian coverage is now a truthful \*\*(\d+)/16\*\*"),
+    ("RUBRIC.md", r"[Mm]edian coverage is \*\*(\d+)/16\*\*"),
     ("docs/index.html", r"median company has real data behind <strong>(\d+) of its 16</strong>"),
     ("METHODOLOGY.md", r"median company, only \*\*(\d+) of those 16\*\*"),
 ]
@@ -164,7 +161,7 @@ def check_coverage():
 # See claude/FINDING-the-honest-sentence-exists-and-the-gate-captures-the-wrong-half-of-it.md
 CONTRIBUTING_CLAIMS = [
     ("README.md", r"(\d+) sources feed today's scores", "README"),
-    ("METHODOLOGY.md", r"(\d+) of them currently contribute to a published score",
+    ("METHODOLOGY.md", r"(\d+) sources feed today's scores",
      "METHODOLOGY"),
     # The homepage renders this number live from /api/v1/stats; the literal in the span is
     # the pre-paint fallback, and registering it is what keeps the fallback fresh. Without
@@ -235,24 +232,20 @@ def registry_total():
 
 # Anchored on wording specific to the source count. The composite floor rule also uses the
 # number 42; these patterns must never match it.
-REGISTRY_CLAIMS = [
-    ("README.md", r"sources feed today's scores, out of (\d+) registered"),
-    ("README.md", r"sources feed today's scores; (\d+) are registered"),
-    ("README.md", r"\(\d+ producing, (\d+) wired\)"),
-    ("METHODOLOGY.md", r"pipelines pull data from (\d+) public sources"),
-    ("METHODOLOGY.md", r"The data sources — (\d+) integrated"),
-    ("METHODOLOGY.md", r"(\d+) public data sources are integrated"),
-    # 2026-10-30: two patterns removed. Both were anchored to the body of a spotlight card,
-    # and both cards were deleted — one re-published the source count beside "Zero ESG
-    # ratings", the other inside an "Edge-to-cloud" line. A check whose anchor is editorial
-    # copy is deleted by a copy edit, which is how this was found. The source count on
-    # docs/index.html is still reconciled by the two patterns below, and by the two
-    # METHODOLOGY.md patterns above, so this removes two anchors and no coverage.
-    # See claude/FINDING-the-gates-source-count-check-is-anchored-to-marketing-copy.md
-    ("docs/index.html", r"reconstructable from (\d+) public sources"),
-    ("docs/index.html", r"ZERO AI in scoring\.</strong> (\d+) public data sources"),
-    ("docs/press/index.html", r"(\d+) public data sources registered"),
+# 2026-12-27: no surface publishes the registered count any more. "41 registered" described collectors, most of which
+# feed no score, and read as 41 sources behind each one. The list below is what must NOT come back.
+REGISTRY_CLAIMS = []
+NOT_PUBLISHED = [
+    ("README.md", r"\b4[12] (?:registered|(?:public )?(?:data )?sources)"),
+    ("METHODOLOGY.md", r"\b4[12] (?:registered|integrated|(?:public )?(?:data )?sources)"),
+    ("docs/index.html", r"\b4[12] public (?:data )?sources"),
+    ("docs/press/index.html", r"\b4[12] (?:government|public)"),
 ]
+
+
+def check_not_published():
+    return [f"{rel} publishes the registered-source count again" for rel, pat in NOT_PUBLISHED
+            if (ROOT / rel).exists() and re.search(pat, (ROOT / rel).read_text(errors="ignore"))]
 
 
 def check_registry_total():
@@ -314,6 +307,7 @@ def main():
     bad += check_source_count()
     check_coverage()
     bad += check_registry_total()
+    bad += check_not_published()
 
     if bad:
         print("\n  Continuity check FAILED:")
