@@ -179,6 +179,21 @@ def _epa(data, t, row, score, key, what, unit, amount, per, url, label):
             f"{_than(r[per] / r['reference'], ('more than', 'less than', 'times'), group)}.", label, url)
 
 
+def _epa_shown(data, t, what, unit, amount, per, url, label, sig, name):
+    """A company at or below its reference: EPA sees only some US sites, so A.1 and A.3 only lower a score (decided 2026-12-11
+    and 2026-12-16). The figures are shown and not scored (2026-12-26)."""
+    r = (data.get("companies") or {}).get(t) or {}
+    if not str(r.get("status")).startswith("at or below") or not r.get("reference") or not r.get(amount):
+        return None
+    group = "the typical reporting company in its industry" if r.get("reference_group") == r.get("industry_group_code") else "the typical reporting company we measure"
+    ratio, n = r[per] / r["reference"], r["facilities"]
+    how = f"under 1% of {group}" if ratio < 0.01 else _than(ratio, ("more than", "less than", "times"), group)
+    year = (data.get("meta") or {}).get("data_year") or data.get("data_year")
+    return {"signal": sig, "name": name, "score": None, "effect": "not scored", "source": label, "url": url,
+            "text": f"{n:,} US site{'s' if n != 1 else ''} reported {r[amount]:,.0f} {unit} {what} in {year}. For its sales, that is {how}. "
+                    "Only some US sites have to report, so this is shown and not scored."}
+
+
 def _n5(t, row, f, score):
     r = f.n5.get(t) or {}
     if r.get("n5") != score:
@@ -304,6 +319,14 @@ def reasons(row, f):
     if len(d) > 50 and d.endswith(".") and d[0].isupper() and re.search(r"employees|workforce|associates|team members|colleagues|teammates|people", d, re.I) and any(r["signal"] == "N.3" for r in out):
         out.append({"signal": "DIV", "name": "Women and minorities", "score": None, "effect": "not scored", "source": "SEC annual report", "url": f.facts[t]["url"],
                     "text": f"Its annual report says: \u201c{d}\u201d Shown as a fact, not scored."})
+    if out:
+        have = set(row.get("measured_subsignals") or [])
+        for x in ("A.1" not in have and _epa_shown(f.a1, t, "of greenhouse gases (CO2 equivalent)", "metric tons", "tco2e", "intensity_t_per_musd",
+                                                   "https://www.epa.gov/ghgreporting/data-sets", "EPA Greenhouse Gas Reporting Program", "EPA1", "Greenhouse gases"),
+                  "A.3" not in have and _epa_shown(f.a3, t, "of listed toxic chemicals released on site", "pounds", "onsite_lb", "lb_per_musd",
+                                                   "https://www.epa.gov/toxics-release-inventory-tri-program", "EPA Toxics Release Inventory", "EPA3", "Toxic releases")):
+            if x:
+                out.append(x)
     g = f.gov.get(t)
     if g and out:
         out.append({"signal": "GOV", "name": "Federal contracts", "score": None, "effect": "not scored", "source": "USAspending.gov", "url": g["url"],
