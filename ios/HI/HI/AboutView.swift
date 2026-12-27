@@ -173,7 +173,7 @@ struct AboutView: View {
                         Text("Data Sources")
                             .font(.system(size: 18, weight: .bold, design: .serif))
                             .foregroundColor(.hiNavy)
-                        Text("Scored: SEC filings (annual reports, proxy statements, late and corrected reports), OSHA injury records, EPA greenhouse gas and toxic release reports, CFPB complaints, and Have I Been Pwned breach records. Shown, not scored: federal contracts from USAspending.gov.")
+                        Text("Scored: SEC filings (annual reports, proxy statements, late and corrected reports), OSHA injury records, EPA greenhouse gas and toxic release reports, CFPB complaints, and Have I Been Pwned breach records. Shown, not scored: federal contracts from USAspending.gov, and tax credits and government support from SEC filings.")
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)
@@ -218,6 +218,12 @@ struct AboutView: View {
                             HStack(spacing: 8) {
                                 Image(systemName: "chevron.left.forwardslash.chevron.right").foregroundColor(.hiGold)
                                 Text("github.com/thehibalance/hi").font(.system(size: 14, weight: .medium))
+                            }
+                        }
+                        Link(destination: URL(string: "https://morfinnovations.com")!) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "sparkles").foregroundColor(.hiGold)
+                                Text("Our other projects: morfinnovations.com").font(.system(size: 14, weight: .medium))
                             }
                         }
                     }.padding().background(Color.hiSystemBg).cornerRadius(16)

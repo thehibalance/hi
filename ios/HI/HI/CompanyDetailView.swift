@@ -37,11 +37,12 @@ struct CompanyDetailView: View {
                     messageCard("Could not load the details", "Check your connection and try again.")
                 } else {
                     if c.shownScore == nil { noScoreCard }
-                    if let r = c.reasons, !r.isEmpty { reasonsSection(r) }
+                    // The website's order: how it compares, HUMAN dimensions, why this score, sources
                     if c.shownScore != nil {
                         compareSection
                         dimensionsSection
                     }
+                    if let r = c.reasons, !r.isEmpty { reasonsSection(r) }
                     footerSection
                 }
                 Spacer(minLength: 40)

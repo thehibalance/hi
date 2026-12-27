@@ -55,9 +55,9 @@ struct PhoneExtensionView: View {
                             .font(.system(size: 17, weight: .bold))
                             .foregroundColor(.hiNavy)
                         
-                        stepRow(number: 1, title: "Choose your apps", desc: "Select which apps you want scored")
-                        stepRow(number: 2, title: "We create the automation", desc: "Opens Shortcuts with everything pre-configured")
-                        stepRow(number: 3, title: "Open any app", desc: "A HI Grade card appears with the company's score")
+                        stepRow(number: 1, title: "Open Shortcuts", desc: "Follow the setup steps below, once for each app")
+                        stepRow(number: 2, title: "Add the HI Grade action", desc: "Enter the company you want to see")
+                        stepRow(number: 3, title: "Open that app", desc: "The company's HI Grade appears")
                     }
                     .padding()
                     .background(Color.hiSystemBg)
@@ -118,7 +118,7 @@ struct PhoneExtensionView: View {
                                 .cornerRadius(14)
                             }
                             
-                            Text("Opens Shortcuts app to create automations")
+                            Text("Opens the Shortcuts app. Follow the setup steps below.")
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
                         }
@@ -126,7 +126,7 @@ struct PhoneExtensionView: View {
                     
                     // Manual setup instructions
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Manual Setup")
+                        Text("Setup Steps")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(.hiNavy)
                         
