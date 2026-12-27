@@ -22,7 +22,7 @@ struct CompanyEntity: AppEntity {
     var isGold: Bool
     
     var displayRepresentation: DisplayRepresentation {
-        let subtitle = isGold ? "🥇 Gold · \(score)/100" : "\(score)/100"
+        let subtitle = score == 0 ? "No score yet" : isGold ? "Gold · \(score)/100" : "\(score)/100"
         return DisplayRepresentation(
             title: "\(name)",
             subtitle: "\(subtitle)"
@@ -38,38 +38,27 @@ struct CompanyEntity: AppEntity {
     }
     
     init(from company: Company) {
-        self.id = company.ticker ?? company.company ?? UUID().uuidString
-        self.name = company.company ?? "Unknown"
+        self.id = company.id
+        self.name = company.name
         self.ticker = company.ticker ?? ""
-        self.score = Int(company.composite ?? 0)
+        self.score = company.shownScore ?? 0      // 0 means no score; displayRepresentation says so
         self.isGold = company.hi_balanced == true
     }
 }
 
-// MARK: - Lightweight API helper (non-MainActor, safe for entity queries)
+// MARK: - Lightweight API helper for entity queries (no cache)
 
 private enum HIFetch {
-    static let base = "https://api.thehibalance.org/api/v1"
-    
     static func score(ticker: String) async -> Company? {
-        guard let url = URL(string: "\(base)/score/ticker/\(ticker)") else { return nil }
-        guard let (data, _) = try? await URLSession.shared.data(from: url) else { return nil }
-        return try? JSONDecoder().decode(Company.self, from: data)
+        try? await HIAPI.get(Company.self, "/score/ticker/\(HIAPI.encode(ticker))")
     }
-    
+
     static func search(_ query: String) async -> [Company] {
-        let q = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query
-        guard let url = URL(string: "\(base)/search?q=\(q)&limit=10") else { return [] }
-        guard let (data, _) = try? await URLSession.shared.data(from: url) else { return [] }
-        let response = try? JSONDecoder().decode(SearchResponse.self, from: data)
-        return response?.results ?? []
+        (try? await HIAPI.get(SearchResponse.self, "/search?q=\(HIAPI.encode(query))&limit=10"))?.results ?? []
     }
-    
+
     static func top(limit: Int = 20) async -> [Company] {
-        guard let url = URL(string: "\(base)/grades/top?limit=\(limit)") else { return [] }
-        guard let (data, _) = try? await URLSession.shared.data(from: url) else { return [] }
-        let response = try? JSONDecoder().decode(TopBottomResponse.self, from: data)
-        return response?.results ?? []
+        (try? await HIAPI.get(TopBottomResponse.self, "/grades/top?limit=\(limit)"))?.results ?? []
     }
 }
 
@@ -86,7 +75,7 @@ struct CompanyEntityQuery: EntityQuery {
             } else {
                 let search = await HIFetch.search(id)
                 if let first = search.first {
-                    if let ticker = first.ticker, let full = await HIFetch.score(ticker: ticker) {
+                    if let ticker = first.ticker, !ticker.isEmpty, let full = await HIFetch.score(ticker: ticker) {
                         results.append(CompanyEntity(from: full))
                     } else {
                         results.append(CompanyEntity(from: first))
@@ -100,8 +89,7 @@ struct CompanyEntityQuery: EntityQuery {
     func suggestedEntities() async throws -> [CompanyEntity] {
         let top = await HIFetch.top(limit: 20)
         return top.compactMap { c in
-            guard (c.composite ?? 0) > 0 else { return nil }
-            return CompanyEntity(from: c)
+            c.shownScore == nil ? nil : CompanyEntity(from: c)
         }
     }
 }

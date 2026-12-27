@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WatchlistView: View {
+    @Environment(APIService.self) var api
     @Environment(FavoritesManager.self) var favorites
     
     var body: some View {
@@ -43,6 +44,7 @@ struct WatchlistView: View {
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Watchlist")
+            .task { await refreshScores() }
             .navigationBarTitleDisplayMode(.large)
             .navigationDestination(for: Company.self) { CompanyDetailView(company: $0) }
         }
@@ -50,46 +52,29 @@ struct WatchlistView: View {
     
     private func favRow(_ fav: FavoritesManager.FavoriteCompany) -> some View {
         HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(fav.isGold ? Color.hiGold : Color.hiScore(fav.composite))
-                    .frame(width: 38, height: 38)
-                if fav.isGold {
-                    Image("hi-gold")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 24)
-                        .clipShape(Circle())
-                } else {
-                    Text("\(Int(fav.composite))")
-                        .font(.system(size: 14, weight: .heavy, design: .rounded))
-                        .foregroundColor(.white)
-                }
-            }
+            ScoreCircle(score: fav.shownScore, isGold: fav.isGold, size: 38)
             VStack(alignment: .leading, spacing: 2) {
-                Text(fav.company)
+                Text(NameNormalizer.display(fav.company))
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundColor(.hiNavy)
-                if let t = fav.ticker {
+                if let t = fav.ticker, !t.isEmpty {
                     Text(t).font(.system(size: 11)).foregroundColor(.secondary)
                 }
             }
             Spacer()
-            Text("\(Int(fav.composite))")
-                .font(.system(size: 16, weight: .heavy, design: .rounded))
-                .foregroundColor(fav.isGold ? .hiGold : .hiScore(fav.composite))
+            if fav.shownScore == nil {
+                Text("No score yet").font(.system(size: 11)).foregroundColor(.secondary)
+            }
         }
     }
-    
+
     private func companyFrom(_ fav: FavoritesManager.FavoriteCompany) -> Company {
-        Company(
-            company: fav.company, ticker: fav.ticker, composite: fav.composite,
-            industry: nil, sic_description: nil, hi_balanced: fav.isGold,
-            hi_balanced_threshold: nil, gold_threshold: nil, hi_balanced_gates: nil,
-            hi_grade: nil, D_H: nil, D_U: nil, D_M: nil, D_A: nil, D_N: nil,
-            decay_index: nil, decay_level: nil, shield_score: nil, shield_tier: nil,
-            genome: nil, algo_harm: nil, humanwashing_flags: nil, domains: nil,
-            data_sources: nil, confidence: nil, score_status: nil, spec_version: nil, signal_coverage: nil, _source: nil
-        )
+        Company(name: fav.company, ticker: fav.ticker, composite: fav.composite, isGold: fav.isGold)
+    }
+
+    private func refreshScores() async {
+        for fav in favorites.favorites {
+            if let c = await api.full(companyFrom(fav)) { favorites.refresh(c) }
+        }
     }
 }

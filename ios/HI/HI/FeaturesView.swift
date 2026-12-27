@@ -1,19 +1,30 @@
 import SwiftUI
 
+// 1.3.0: Decline, HUMAN Money, Heartbeat and Wave read the pages the nightly update writes. Shield, Lens and Contagion
+// left the app: their numbers were never measured, and the website withdrew them on 2026-12-09.
+
 struct FeaturesView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("ON THE RECORD") {
+                    NavigationLink { DeclineView() } label: {
+                        FeatureRow(icon: "exclamationmark.triangle.fill", title: "HUMAN Decline", desc: "Companies with a warning sign on record")
+                    }
+                    NavigationLink { PublicMoneyView() } label: {
+                        FeatureRow(icon: "building.columns.fill", title: "HUMAN Money", desc: "Big federal contractors, next to their low marks")
+                    }
+                    NavigationLink { HeartbeatView() } label: {
+                        FeatureRow(icon: "heart.fill", title: "HUMAN Heartbeat", desc: "Late reports, corrections and score moves")
+                    }
+                    NavigationLink { WaveView() } label: {
+                        FeatureRow(icon: "chart.bar.xaxis", title: "HUMAN Wave", desc: "Pay, injuries and sales, by industry")
+                    }
+                }
                 Section("PHONE EXTENSION") {
                     NavigationLink { PhoneExtensionView() } label: {
                         FeatureRow(icon: "apps.iphone", title: "Phone Extension", desc: "Score any app when you open it")
                     }
-                }
-                Section("HUMAN FEATURES") {
-                    NavigationLink { ShieldView() } label: { FeatureRow(icon: "shield.fill", title: "HUMAN Shield", desc: "Ethical moat depth") }
-                    NavigationLink { LensView() } label: { FeatureRow(icon: "eye.fill", title: "HUMAN Lens", desc: "ESG vs HI gaps") }
-                    NavigationLink { HeartbeatView() } label: { FeatureRow(icon: "heart.fill", title: "Heartbeat", desc: "Score decay monitoring") }
-                    NavigationLink { ContagionView() } label: { FeatureRow(icon: "waveform.path.ecg", title: "Contagion", desc: "Industry-wide effects") }
                 }
             }
             .listStyle(.insetGrouped).navigationTitle("Features").navigationBarTitleDisplayMode(.large)
@@ -34,196 +45,273 @@ struct FeatureRow: View {
     }
 }
 
-struct ShieldView: View {
-    @Environment(APIService.self) var api
-    @State private var entries: [MoatEntry] = []
-    @State private var filter = "all"
+// MARK: - Shared page parts
+
+/// Loads one nightly page, then shows it, or says it is not available.
+struct NightlyPage<Page, Content: View>: View {
+    let title: String
+    let intro: String
+    let load: () async -> Page?
+    @ViewBuilder let content: (Page) -> Content
+    @State private var page: Page?
     @State private var isLoading = true
-    
-    var filtered: [MoatEntry] {
-        if filter == "all" { return entries }
-        return entries.filter { m in let ml = m.moat_level ?? ""; return ml == filter || (filter == "developing" && ml == "moderate") || (filter == "vulnerable" && ml == "thin") }
-    }
-    
+
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(["all", "fortress", "strong", "developing", "vulnerable"], id: \.self) { t in
-                        Button { filter = t } label: {
-                            Text(t.capitalized).font(.system(size: 12, weight: .semibold))
-                                .padding(.horizontal, 14).padding(.vertical, 8)
-                                .background(filter == t ? Color.hiNavy : Color.hiGray6)
-                                .foregroundColor(filter == t ? .white : .primary).cornerRadius(16)
-                        }
-                    }
-                }.padding(.horizontal).padding(.vertical, 8)
-            }
-            if isLoading { ProgressView().frame(maxHeight: .infinity) }
-            else {
-                List {
-                    ForEach(Array(filtered.enumerated()), id: \.offset) { _, entry in
-                        HStack(spacing: 12) {
-                            Text("\(Int(entry.moat_score ?? 0))").font(HIFont.score(20)).foregroundColor(.hiScore(entry.moat_score ?? 0)).frame(width: 40)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(NameNormalizer.display(entry.company ?? "")).font(.system(size: 14, weight: .semibold)).foregroundColor(.hiNavy)
-                                Text(entry.moat_label ?? "").font(.system(size: 11)).foregroundColor(.hiScore(entry.moat_score ?? 0))
-                            }
-                            Spacer()
-                            Text("\(Int(entry.composite ?? 0))").font(.system(size: 14, weight: .bold)).foregroundColor(.secondary)
-                        }
-                    }
-                }.listStyle(.plain)
-            }
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 14) {
+                Text(intro).font(.system(size: 13)).foregroundColor(.secondary).lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let p = page {
+                    content(p)
+                } else if isLoading {
+                    ProgressView().frame(maxWidth: .infinity).padding(.vertical, 60)
+                } else {
+                    Text("This list is written by the nightly update and is not available right now.")
+                        .font(.system(size: 14)).foregroundColor(.secondary)
+                        .frame(maxWidth: .infinity).multilineTextAlignment(.center).padding(.vertical, 60)
+                }
+            }.padding()
         }
-        .navigationTitle("HUMAN Shield").navigationBarTitleDisplayMode(.inline)
-        .task { if let r = await api.moat() { entries = r.results ?? [] }; isLoading = false }
+        .background(Color.hiBackground)
+        .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+        .task {
+            page = await load()
+            isLoading = false
+        }
     }
 }
 
-struct LensView: View {
-    @Environment(APIService.self) var api
-    @State private var entries: [ArbitrageEntry] = []
-    @State private var filter = "all"
-    @State private var isLoading = true
-    
-    var filtered: [ArbitrageEntry] {
-        if filter == "all" { return entries }
-        return entries.filter { $0.arbitrage_type == filter }
-    }
-    
+struct StatRow: View {
+    let stats: [(value: String, label: String)]
     var body: some View {
-        VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(["all", "esg_washing", "hidden_gem", "aligned"], id: \.self) { t in
-                        let labels: [String: String] = ["all": "All", "esg_washing": "ESG Washing", "hidden_gem": "Hidden Gems", "aligned": "Aligned"]
-                        Button { filter = t } label: {
-                            Text(labels[t] ?? t).font(.system(size: 12, weight: .semibold))
-                                .padding(.horizontal, 14).padding(.vertical, 8)
-                                .background(filter == t ? Color.hiNavy : Color.hiGray6)
-                                .foregroundColor(filter == t ? .white : .primary).cornerRadius(16)
-                        }
-                    }
-                }.padding(.horizontal).padding(.vertical, 8)
-            }
-            if isLoading { ProgressView().frame(maxHeight: .infinity) }
-            else {
-                List(filtered) { entry in
-                    HStack(spacing: 10) {
-                        let icons: [String: String] = ["esg_washing": "exclamationmark.triangle.fill", "hidden_gem": "diamond.fill", "aligned": "checkmark.seal.fill", "double_risk": "exclamationmark.2"]
-                        Image(systemName: icons[entry.arbitrage_type ?? ""] ?? "circle").font(.system(size: 14))
-                            .foregroundColor(entry.arbitrage_type == "esg_washing" ? .hiRed : entry.arbitrage_type == "hidden_gem" ? .hiGold : .hiGreen)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(entry.company ?? "").font(.system(size: 14, weight: .semibold)).foregroundColor(.hiNavy).lineLimit(1)
-                            Text(entry.arbitrage_label ?? "").font(.system(size: 11)).foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text("ESG: \(Int(entry.esg_composite ?? 0))").font(.system(size: 11)).foregroundColor(.secondary)
-                            Text("HI: \(Int(entry.hi_composite ?? 0))").font(.system(size: 11, weight: .bold)).foregroundColor(.hiNavy)
-                        }
-                    }
-                }.listStyle(.plain)
+        HStack(alignment: .top, spacing: 8) {
+            ForEach(Array(stats.enumerated()), id: \.offset) { _, s in
+                VStack(spacing: 2) {
+                    Text(s.value).font(HIFont.score(20)).foregroundColor(.hiNavy)
+                    Text(s.label).font(.system(size: 11)).foregroundColor(.secondary).multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
             }
         }
-        .navigationTitle("HUMAN Lens").navigationBarTitleDisplayMode(.inline)
-        .task { if let r = await api.arbitrage() { entries = r.results ?? [] }; isLoading = false }
+        .padding(.vertical, 12).padding(.horizontal, 8)
+        .background(Color.hiSystemBg).cornerRadius(12)
     }
 }
+
+/// The company in a shaded header, its facts underneath: the same card as the website.
+struct FactCard: View {
+    let item: FactCompany
+    let note: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            NavigationLink {
+                CompanyDetailView(company: Company(name: item.company, ticker: item.ticker, composite: item.composite))
+            } label: {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(NameNormalizer.display(item.company)).font(HIFont.title(18)).foregroundColor(.hiNavy)
+                            .multilineTextAlignment(.leading)
+                        Text([item.industry_group, note].compactMap { $0 }.joined(separator: " · "))
+                            .font(.system(size: 11)).foregroundColor(.secondary).multilineTextAlignment(.leading)
+                    }
+                    Spacer()
+                    ScoreCircle(score: item.composite.map { Int($0.rounded()) }, size: 40)
+                    Image(systemName: "chevron.right").font(.caption).foregroundColor(.secondary)
+                }
+                .padding(14)
+                .background(Color(red: 0.929, green: 0.949, blue: 0.969))
+            }
+            .buttonStyle(.plain)
+            if let t = item.contract_text {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Federal contracts").font(.system(size: 13, weight: .bold)).foregroundColor(.hiNavy)
+                    Text(t).font(.system(size: 13)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                    SourceLink(source: "USAspending.gov", url: item.url)
+                }.padding(14)
+                Divider()
+            }
+            ForEach(Array(item.facts.enumerated()), id: \.offset) { i, f in
+                if i > 0 { Divider() }
+                FactText(name: f.name, score: f.score, text: f.text, source: f.source, url: f.url).padding(14)
+            }
+        }
+        .background(Color.hiSystemBg)
+        .cornerRadius(12)
+        .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
+    }
+}
+
+// MARK: - Decline
+
+struct DeclineView: View {
+    @Environment(APIService.self) var api
+    @State private var filter = "All"
+
+    var body: some View {
+        NightlyPage(
+            title: "HUMAN Decline",
+            intro: "A warning sign is a measured signal scoring 35 or lower, or a late or corrected SEC report in the last three years. This shows where companies stand today, not whether they are getting worse.",
+            load: { await api.decline() }
+        ) { page in
+            StatRow(stats: [
+                ("\(page.with_signs ?? page.companies.count)", "with a warning sign"),
+                ("\(page.companies.filter { ($0.signs ?? 0) >= 2 }.count)", "with 2 or more"),
+                ("\(page.graded ?? 0)", "companies checked"),
+            ])
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(filters(page), id: \.self) { f in
+                        Button { filter = f } label: {
+                            Text(f).font(.system(size: 12, weight: .semibold))
+                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                .background(filter == f ? Color.hiNavy : Color.hiGray6)
+                                .foregroundColor(filter == f ? .white : .primary).cornerRadius(16)
+                        }
+                    }
+                }
+            }
+            ForEach(shown(page)) { c in
+                FactCard(item: c, note: "\(c.facts.count) warning sign\(c.facts.count == 1 ? "" : "s")")
+            }
+        }
+    }
+
+    private func filters(_ page: DeclinePage) -> [String] {
+        var count: [String: Int] = [:]
+        for c in page.companies { for f in c.facts { count[f.name, default: 0] += 1 } }
+        return ["All", "2 or more"] + count.keys.sorted { (count[$0] ?? 0, $1) > (count[$1] ?? 0, $0) }
+    }
+
+    private func shown(_ page: DeclinePage) -> [FactCompany] {
+        switch filter {
+        case "All": return page.companies
+        case "2 or more": return page.companies.filter { $0.facts.count >= 2 }
+        default: return page.companies.filter { c in c.facts.contains { $0.name == filter } }
+        }
+    }
+}
+
+// MARK: - HUMAN Money
+
+struct PublicMoneyView: View {
+    @Environment(APIService.self) var api
+
+    var body: some View {
+        NightlyPage(
+            title: "HUMAN Money",
+            intro: "Companies awarded $100 million or more in federal contracts in the last 12 months that score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid, and they are not scored. A company missing here may still have contracts.",
+            load: { await api.contracts() }
+        ) { page in
+            StatRow(stats: [
+                ("\(page.companies.count)", "with a low mark"),
+                ("\(page.checked ?? 0)", "big contractors checked"),
+                (money(page.checked_total ?? 0), "their contracts, 12 months"),
+            ])
+            ForEach(page.companies) { c in
+                FactCard(item: c, note: money(c.contracts ?? 0) + " in federal contracts")
+            }
+        }
+    }
+
+    private func money(_ v: Double) -> String {
+        v >= 1e9 ? String(format: "$%.1fB", v / 1e9) : "$\(Int((v / 1e6).rounded()))M"
+    }
+}
+
+// MARK: - Heartbeat
 
 struct HeartbeatView: View {
     @Environment(APIService.self) var api
-    @State private var pulse: HeartbeatPulse?
-    @State private var alerts: [HeartbeatAlert] = []
-    @State private var isLoading = true
-    
+
     var body: some View {
-        VStack(spacing: 0) {
-            if let p = pulse {
-                HStack(spacing: 20) {
-                    VStack { Text((p.pulse ?? "unknown").uppercased()).font(.system(size: 16, weight: .heavy)).foregroundColor(p.pulse == "healthy" ? .hiGreen : .hiOrange); Text("Ecosystem").font(.system(size: 10)).foregroundColor(.secondary) }
-                    VStack { Text("\(Int(p.average_decay ?? 0))").font(HIFont.score(20)).foregroundColor(.hiNavy); Text("Avg Decay").font(.system(size: 10)).foregroundColor(.secondary) }
-                    VStack { Text("\(p.alerts_count ?? 0)").font(HIFont.score(20)).foregroundColor(.hiOrange); Text("Alerts").font(.system(size: 10)).foregroundColor(.secondary) }
-                }.padding().frame(maxWidth: .infinity).background(Color.hiSystemBg)
+        NightlyPage(
+            title: "HUMAN Heartbeat",
+            intro: "What happened, newest first: late SEC reports and corrected financial statements from the last year, and every score that moved by 3 points or more overnight.",
+            load: { await api.heartbeat() }
+        ) { page in
+            if page.events.isEmpty {
+                Text("Nothing to report.").font(.system(size: 14)).foregroundColor(.secondary)
             }
-            if isLoading { ProgressView().frame(maxHeight: .infinity) }
-            else {
-                List(alerts) { alert in
-                    HStack(spacing: 12) {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 8).fill((alert.decay_level == "critical" ? Color.hiRed : Color.hiOrange).opacity(0.15)).frame(width: 44, height: 44)
-                            Text("\(Int(alert.decay_index ?? 0))").font(.system(size: 16, weight: .heavy, design: .rounded)).foregroundColor(alert.decay_level == "critical" ? .hiRed : .hiOrange)
-                        }
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(alert.company ?? "").font(.system(size: 14, weight: .semibold)).foregroundColor(.hiNavy)
-                            Text("\(alert.current_grade ?? "") · \((alert.decay_level ?? "watch").capitalized)").font(.system(size: 11)).foregroundColor(.secondary)
+            ForEach(page.events) { e in
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(day(e.date)).font(.system(size: 11)).foregroundColor(.secondary)
+                        Spacer()
+                        Text(e.kind.capitalized).font(.system(size: 11, weight: .bold)).foregroundColor(.hiOrange)
+                    }
+                    NavigationLink {
+                        CompanyDetailView(company: Company(name: e.company, ticker: e.ticker, composite: e.composite))
+                    } label: {
+                        HStack {
+                            Text(NameNormalizer.display(e.company)).font(HIFont.title(17)).foregroundColor(.hiNavy).multilineTextAlignment(.leading)
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption).foregroundColor(.secondary)
                         }
                     }
-                }.listStyle(.plain)
+                    .buttonStyle(.plain)
+                    Text(e.text).font(.system(size: 13)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                    SourceLink(source: e.source, url: e.url)
+                }
+                .padding(14)
+                .background(Color.hiSystemBg).cornerRadius(12)
             }
         }
-        .navigationTitle("Heartbeat").navigationBarTitleDisplayMode(.inline)
-        .task { async let p = api.heartbeatPulse(); async let a = api.heartbeatAlerts(); pulse = await p; alerts = await a; isLoading = false }
+    }
+
+    /// "2026-11-09" to "Nov 9, 2026"
+    private func day(_ iso: String) -> String {
+        let p = iso.split(separator: "-").compactMap { Int($0) }
+        let m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        guard p.count == 3, (1...12).contains(p[1]) else { return iso }
+        return "\(m[p[1] - 1]) \(p[2]), \(p[0])"
     }
 }
 
-struct ContagionView: View {
+// MARK: - Wave
+
+struct WaveView: View {
     @Environment(APIService.self) var api
-    @State private var entries: [ContagionEntry] = []
-    @State private var isLoading = true
-    
+
     var body: some View {
-        Group {
-            if isLoading { ProgressView().frame(maxHeight: .infinity) }
-            else if entries.isEmpty {
-                VStack(spacing: 12) {
-                    Image(systemName: "waveform.path.ecg")
-                        .font(.system(size: 32))
-                        .foregroundColor(.secondary.opacity(0.5))
-                    Text("No contagion data available")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.hiNavy)
-                    Text("Contagion scores track how one company's ethical failures spread across its industry.")
-                        .font(.system(size: 13))
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 32)
-                }
-            } else {
-                List(entries) { entry in
-                    HStack(spacing: 12) {
-                        Image(systemName: "circle.fill")
-                            .font(.system(size: 8))
-                            .foregroundColor(.hiScore(abs(entry.gap_from_industry ?? 0)))
-                            .frame(width: 20)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(entry.company ?? "")
-                                .font(.system(size: 14, weight: .semibold))
-                                .foregroundColor(.hiNavy)
-                            if let i = entry.industry {
-                                Text(i).font(.system(size: 11)).foregroundColor(.secondary)
-                            }
-                        }
+        NightlyPage(
+            title: "HUMAN Wave",
+            intro: "The typical company in each industry, lowest worker pay first. Each figure is the middle one among the graded companies that report it.",
+            load: { await api.wave() }
+        ) { page in
+            ForEach(page.industries) { g in
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(g.industry_group).font(HIFont.title(17)).foregroundColor(.hiNavy)
                         Spacer()
-                        Text("\(Int(abs(entry.gap_from_industry ?? 0)))%")
-                            .font(.system(size: 15, weight: .heavy, design: .rounded))
-                            .foregroundColor(.hiScore(abs(entry.gap_from_industry ?? 0)))
+                        Text("\(g.graded ?? 0) companies").font(.system(size: 11)).foregroundColor(.secondary)
                     }
-                }.listStyle(.plain)
+                    line("Median worker's pay", g.worker_pay.map(dollars))
+                    line("CEO pay against that worker's", g.ceo_pay_ratio.map { "\(whole($0)) times" })
+                    line("Sales per worker", g.sales_per_worker.map(dollars))
+                    line("Injuries against the expected rate", g.injury_ratio.map(injuries))
+                    line("Filed late or corrected reports", g.late_or_restated.map { "\($0) of \(g.graded ?? 0)" })
+                    line("Typical HI Grade", g.median_score.map { $0 == $0.rounded() ? "\(Int($0))" : String(format: "%.1f", $0) })
+                }
+                .padding(14)
+                .background(Color.hiSystemBg).cornerRadius(12)
             }
         }
-        .navigationTitle("Contagion").navigationBarTitleDisplayMode(.inline)
-        .task {
-            let raw = await api.contagion()
-            var seen = Set<String>()
-            entries = raw.filter { e in
-                let key = e.ticker ?? e.company ?? UUID().uuidString
-                guard !seen.contains(key) else { return false }
-                seen.insert(key)
-                return true
-            }
-            isLoading = false
+    }
+
+    private func line(_ label: String, _ value: String?) -> some View {
+        HStack {
+            Text(label).font(.system(size: 13)).foregroundColor(.secondary)
+            Spacer()
+            Text(value ?? "Too few to say").font(.system(size: 13, weight: value == nil ? .regular : .semibold))
+                .foregroundColor(value == nil ? .secondary : .hiNavy)
         }
+    }
+
+    private func whole(_ v: Double) -> String { Int(v.rounded()).formatted(.number.locale(Locale(identifier: "en_US"))) }
+    private func dollars(_ v: Double) -> String { "$" + whole(v) }
+    private func injuries(_ v: Double) -> String {
+        let p = Int(((v - 1) * 100).rounded())
+        return p == 0 ? "As expected" : "\(abs(p))% \(p > 0 ? "above" : "below")"
     }
 }
