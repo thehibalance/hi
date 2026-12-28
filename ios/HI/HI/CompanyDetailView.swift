@@ -143,6 +143,12 @@ struct CompanyDetailView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(reasons.enumerated()), id: \.offset) { i, r in
                         if i > 0 { Divider() }
+                        if r.group != (i > 0 ? reasons[i - 1].group : nil) {
+                            Text(r.group ?? "Signals and records")
+                                .font(.system(size: 14, weight: .bold)).foregroundColor(.hiNavy)
+                                .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 2)
+                                .accessibilityAddTraits(.isHeader)
+                        }
                         ReasonRow(reason: r)
                     }
                     if c.shownScore != nil, let math = c.score_math {

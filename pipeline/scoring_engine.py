@@ -338,6 +338,36 @@ def _load_yahoo_rpe(path="data/yahoo/all_companies.json"):
     return _YAHOO_RPE
 
 
+_WORKER_COUNTS = None
+
+
+def _load_worker_counts(path="data/gov/worker_counts.json"):
+    """ticker -> the worker count its annual report states, part-time included (worker counts 2026-12-28)."""
+    global _WORKER_COUNTS
+    if _WORKER_COUNTS is None:
+        try:
+            _WORKER_COUNTS = json.load(open(path))["companies"]
+        except (OSError, ValueError, KeyError):
+            _WORKER_COUNTS = {}
+    return _WORKER_COUNTS
+
+
+def with_worker_count(ticker, h, m):
+    """h_signals with the annual report's worker count in place of Yahoo's, and sales per worker recomputed from it.
+
+    Yahoo counts full-time workers only for some companies: it gave Burlington 17,495 where its report says 83,309
+    (2026-12-28). A company whose report leaves a large seasonal staff out of its count gets no sales per worker.
+    """
+    w = _load_worker_counts().get(str(ticker or "").upper())
+    if not w:
+        return h
+    if not w.get("n"):
+        return {**(h or {}), "revenue_per_employee": None}
+    rev = (m or {}).get("revenue")
+    rpe = round(rev / w["n"]) if isinstance(rev, (int, float)) and rev > 0 else None
+    return {**(h or {}), "headcount": {"value": w["n"], "end": w.get("as_of"), "source": "annual report"}, "revenue_per_employee": rpe}
+
+
 _SEC_REVENUE_SOURCE = None
 
 
@@ -373,6 +403,11 @@ def _rpe_inputs_ok(ticker, rpe, headcount=None):
     # and passed (Dec 11: Yahoo had 421 companies, ~600 were measured on SEC alone). A.1 and A.3 use this check too.
     if not (y_hc and y_rpe):
         return False
+    w = _load_worker_counts().get(str(ticker or "").upper())
+    if w and w.get("n") and headcount == w["n"]:
+        # The count comes from the annual report and has been checked, so only the sales still need a second source.
+        f = rpe * headcount / (y_rpe * y_hc)
+        return 1 / H1_INPUT_AGREEMENT <= f <= H1_INPUT_AGREEMENT
     # H.1 input check v3 (headcount and revenue): both inputs are compared; either disagreeing means the ratio is not a measurement.
     for mine, theirs in ((headcount, y_hc), (rpe, y_rpe)):
         if mine and theirs:
@@ -411,9 +446,10 @@ def _ff30_median_for(sic, path="data/sec/all_companies.json"):
         for rec in rows:
             if not isinstance(rec, dict):
                 continue
-            rpe_ = (rec.get("h_signals") or {}).get("revenue_per_employee")
+            h_ = with_worker_count(rec.get("ticker"), rec.get("h_signals") or {}, rec.get("m_signals"))
+            rpe_ = h_.get("revenue_per_employee")
             sic_ = (rec.get("n_signals") or {}).get("sic", "")
-            if not isinstance(rpe_, (int, float)) or not _rpe_inputs_ok(rec.get("ticker"), rpe_, _hc_value(rec.get("h_signals") or {})):
+            if not isinstance(rpe_, (int, float)) or not _rpe_inputs_ok(rec.get("ticker"), rpe_, _hc_value(h_)):
                 continue
             g = ff30_group(sic_)
             if g:
@@ -2497,6 +2533,7 @@ def score_company(company_name, ticker="", sec_data=None, epa_data=None,
 
     sec_h = sec_data.get("h_signals", {}) if sec_data else {}
     sec_m = sec_data.get("m_signals", {}) if sec_data else {}
+    sec_h = with_worker_count(ticker, sec_h, sec_m)       # the annual report's own count, part-time included
     sec_n = sec_data.get("n_signals", {}) if sec_data else {}
     sec_u = sec_data.get("u_signals", {}) if sec_data else {}
 

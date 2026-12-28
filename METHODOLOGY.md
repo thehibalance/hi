@@ -30,7 +30,7 @@ A company makes the Balanced Board, and earns a Gold HI Grade, when all five dim
 
 | Source | Used for |
 |---|---|
-| SEC filings | Workers for its sales, worker pay, taxes paid, worker facts shared, filing record. Shown, not scored: CEO pay, tax credits and government support |
+| SEC filings | Workers for its sales, worker pay, taxes paid, worker facts shared, filing record. Shown, not scored: workers this year and last, job-cut notices, statements about AI, stock buybacks, CEO pay, tax credits and government support |
 | OSHA Form 300A, 2024 | Worker injuries |
 | EPA Greenhouse Gas Reporting Program, 2023 | Greenhouse gases |
 | EPA Toxics Release Inventory, 2025 | Toxic releases |
@@ -38,7 +38,7 @@ A company makes the Balanced Board, and earns a Gold HI Grade, when all five dim
 | Have I Been Pwned (CC BY 4.0) | Data breaches |
 | Bureau of Labor Statistics | Expected injury rates |
 | Kenneth French Data Library | Industry groups |
-| Yahoo Finance | Worker counts where SEC data has none; a check on sales |
+| Yahoo Finance | Worker counts for about one company in four; a check on sales |
 | USAspending.gov | Federal contracts, shown and not scored |
 
 ## What the score cannot tell you

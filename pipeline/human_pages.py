@@ -28,7 +28,7 @@ from pathlib import Path
 CONTRACT_MIN = 100_000_000
 WARN, GROUP_MIN, FACT_MIN, MOVE = 35, 8, 5, 3
 # Change this date with any scoring rule that the spec version does not show: that night's moves are ours, not the companies'.
-RULES = "2026-12-26c"     # 12-26: worker pay compared from 5 companies up. 12-26b: N.3 worker disclosure added. c: M.3 taxes paid
+RULES = "2026-12-28"     # 12-26: worker pay compared from 5 companies up. 12-26b: N.3 worker disclosure added. c: M.3 taxes paid
 HERE = Path(__file__).resolve().parent
 
 
