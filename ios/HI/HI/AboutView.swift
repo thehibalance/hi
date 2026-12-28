@@ -185,7 +185,7 @@ struct AboutView: View {
                         Text("Data Sources")
                             .font(.system(size: 18, weight: .bold, design: .serif))
                             .foregroundColor(.hiNavy)
-                        Text("Scored: SEC filings (annual reports, proxy statements, late and corrected reports), OSHA injury records, EPA greenhouse gas and toxic release reports, CFPB complaints, and Have I Been Pwned breach records. Shown, not scored: federal contracts from USAspending.gov, and tax credits and government support from SEC filings.")
+                        Text("Scored: SEC filings (annual reports, proxy statements, late and corrected reports), OSHA injury records, EPA greenhouse gas and toxic release reports, CFPB complaints, and Have I Been Pwned breach records. Shown, not scored: federal contracts from USAspending.gov, job cuts, buybacks, cleanup money and tax credits from SEC filings, EPA fines, and foundation gifts from IRS returns.")
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)

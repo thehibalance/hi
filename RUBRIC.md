@@ -136,6 +136,8 @@ H.2 Craft, H.3 Human Decision Depth, H.4 CEO Accountability, H.5 Human Augmentat
 
 People and AI, first on every company page: workers this year and last, job-cut and restructuring notices (8-K, Item 2.05), what the company told the SEC about AI in its own words, and stock buybacks. No label is put on any of them.
 
+For the environment: the share of listed toxic waste a company recycles (EPA Toxics Release Inventory), EPA cases settled with a fine since 2021 (EPA ECHO), money set aside for cleanup (SEC filings), and gifts its foundation made to environmental and animal groups (IRS Form 990-PF). These were matched by hand. A company with no line was not found in that record, which is not a clean record.
+
 Also CEO pay, federal contracts, tax credits and government support, the share of women or minorities a company reports, and EPA figures at or below the typical company.
 
 ## Which sources may be scored

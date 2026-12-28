@@ -84,6 +84,7 @@ class Facts:
         self.gov, self.gov_read = d.get("companies") or {}, (d.get("meta") or {}).get("read")
         self.credits = _load("gov/tax_credits.json").get("companies") or {}
         self.support = _load("gov/government_support_reviewed.json").get("companies") or {}
+        self.alive = _load("gov/alive_facts.json").get("companies") or {}
         self.people = _load("gov/people_ai.json").get("companies") or {}
         d = _load("gov/job_cuts_reviewed.json")
         self.cuts, self.said = {}, d.get("reports") or {}
@@ -319,6 +320,46 @@ def people_and_ai(row, f, t):
     return out
 
 
+LAWS = {"CAA": "the Clean Air Act", "CWA": "the Clean Water Act", "RCRA": "the hazardous waste law", "TSCA": "the toxic substances law", "FIFRA": "the pesticide law",
+        "EPCRA": "the law on reporting chemicals", "CERCLA": "the Superfund law", "SDWA": "the Safe Drinking Water Act"}
+
+
+def _sum(x):
+    """$9.6 million / $233,500"""
+    return f"${x / 1e9:.1f} billion".replace(".0 b", " b") if x >= 1e9 else f"${x / 1e6:.1f} million".replace(".0 m", " m") if x >= 999500 else _money(x)
+
+
+def alive(f, t):
+    """Environmental records shown and never scored (2026-12-28): toxic waste recycled, EPA fines, cleanup money, gifts to nature and animals.
+    alive_facts.json was matched and read by hand. A company that is not in a record gets no line: not found is not a clean record."""
+    d, out, old = f.alive.get(t) or {}, [], str(date.today() - timedelta(days=915))
+    add = lambda sig, name, text, url, source: out.append({"signal": sig, "name": name, "score": None, "effect": "not scored", "text": text + " Shown as a fact, not scored.", "source": source, "url": url})
+    w = d.get("waste")
+    if w and w["year"] >= date.today().year - 3:
+        p = lambda k: "over 99%" if 0.995 <= w[k] / w["lb"] < 1 else "under 1%" if 0 < w[k] / w["lb"] < 0.005 else f"{100 * w[k] / w['lb']:.0f}%"
+        add("WASTE", "Toxic waste", f"Its US sites reported handling {_n(w['lb'])} pounds of listed toxic chemicals as waste in {w['year']}: {p('recycled')} recycled or sent to be recycled, "
+            f"{p('energy')} burned for energy, {p('treated')} treated, and {p('released')} released or disposed of.", "https://www.epa.gov/toxics-release-inventory-tri-program", f"EPA Toxics Release Inventory, {w['year']}")
+    c = d.get("cases")
+    if c:
+        b, one = c["biggest"], c["n"] == 1
+        law = lambda x: f" under {LAWS[x]}" if x in LAWS else ""
+        text = f"Since {_date(c['since'])} the EPA has settled at least {c['n']} case{' with a fine' if one else 's with fines'} that name{'s' if one else ''} it or a company it owns. "
+        text += f"The fine was {_sum(c['fines'])}, on {_date(b['date'])},{law(b['law'])}." if one else f"The fines come to {_sum(c['fines'])}. The largest was {_sum(b['fine'])}, on {_date(b['date'])},{law(b['law'])}."
+        add("FINES", "EPA fines", text.replace(",.", ".") + " A settlement is not always an admission of fault.", f"https://echo.epa.gov/enforcement-case-report?id={b['id']}", "EPA enforcement records")
+    m = d.get("cleanup")
+    if m and m["end"] >= str(date.today() - timedelta(days=550)):
+        add("CLEAN", "Money set aside for cleanup", f"On {_date(m['end'])} its books held {_sum(m['val'])} for cleaning up pollution it expects to pay for, often at old sites.", m["url"], "SEC filing")
+    g = d.get("giving")
+    if g and g["end"] >= old:
+        n = g["foundations"]
+        text = f"The tax return{'s' if len(n) > 1 else ''} of {_join([x[0].lower() + x[1:] for x in n])} for the year to {_date(g['end'])} list{'' if len(n) > 1 else 's'} at least {_sum(g['nature'])} in gifts to environmental and animal groups, out of {_sum(g['all'])} in all gifts."
+        if g["top"]:
+            text += " Largest: " + _join([f"{a} ({_sum(v)})" for a, v in g["top"]]) + "."
+        add("GIFTS", "Gifts to nature and animals", text + " This can include gifts that match workers' own. Gifts do not cancel out pollution or fines.",
+            f"https://projects.propublica.org/nonprofits/organizations/{int(g['eins'][0])}", "Foundation tax return (IRS 990-PF)")
+    return out
+
+
 def sales_share(row, amount):
     """', equal to about 74% of its yearly sales', only where H.1 has checked the sales figure and the share is 1% or more"""
     k = row.get("key_signals") or {}
@@ -406,6 +447,8 @@ def reasons(row, f):
                                                    "https://www.epa.gov/toxics-release-inventory-tri-program", "EPA Toxics Release Inventory", "EPA3", "Toxic releases")):
             if x:
                 out.append(x)
+    if out:
+        out += alive(f, t)
     c = f.credits.get(t)
     if c and out:
         out.append({"signal": "TAXC", "name": "Tax credits", "score": None, "effect": "not scored", "source": "SEC annual report", "url": c["url"], "text": credits_text(c)})
