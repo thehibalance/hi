@@ -40,6 +40,8 @@ A company makes the Balanced Board, and earns a Gold HI Grade, when all five dim
 | Kenneth French Data Library | Industry groups |
 | Yahoo Finance | Worker counts for about one company in four; a check on sales |
 | USAspending.gov | Federal contracts, shown and not scored |
+| EPA enforcement cases (ECHO) | EPA fines, shown and not scored |
+| IRS Form 990-PF returns | Foundation gifts to nature and animals, shown and not scored |
 
 ## What the score cannot tell you
 
