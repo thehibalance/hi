@@ -29,7 +29,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hi — Human kind?</title>
-<meta name="description" content="Human kind? HI Grade™ scores every company on how they treat people. Check before you buy, work, or invest.">
+<meta name="description" content="Human kind? HI Grade™ scores companies on how they treat people, from public records. Check before you buy, work, or invest.">
 <meta property="og:title" content="hi — Human kind?">
 <meta property="og:description" content="The question for every brand, every buy, every decision.">
 <meta property="og:type" content="website">
@@ -134,7 +134,7 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 // claude/FINDING-the-homepage-spotlights-carry-a-retired-number-and-two-unsupportable-claims.md
 // If you add a card, it must either be assigned by a fetch or contain no number at all.
 const SPOTLIGHTS = [
-  {title:"The Balanced Board.",body:"Our Balanced Board\u2122 requires every HUMAN dimension above 60, each one measured from public data."},
+  {title:"The Balanced Board.",body:"Our Balanced Board\u2122 requires every HUMAN dimension at 60 or higher, each one measured from public data."},
   {title:"Every score shows its reasons.",body:"Open a company and see the facts behind each number \u2014 worker pay, injuries, breaches, late filings \u2014 with the source and the math. Where there is no data, we say so."},
   {title:"A composite of 50 with four 90s.",body:"Our floor rule caps composite at 50 if any HUMAN dimension falls below 42. Strength in other areas doesn't excuse failure in one. The bar is 42 \u2014 Douglas Adams said so."}
 ];
@@ -199,10 +199,10 @@ async function fetchBalancedBoardForSpotlight() {
     let title, body;
     if (n === 0) {
       title = "The Balanced Board is empty today.";
-      body = "It takes all five HUMAN dimensions above 60, each one measured from public data. No company has all five measured yet, so nobody is on it. It fills as we add sources.";
+      body = "It takes all five HUMAN dimensions measured and at 60 or higher. No company is there today.";
     } else if (n === 1) {
       title = "Only " + list[0].company + " passes the Balanced Board.";
-      body = "Of " + scope + " scored, only " + list[0].company + " currently earns all five HUMAN dimensions above 60 with verified public data. The bar is high on purpose.";
+      body = "Of " + scope + " scored, only " + list[0].company + " currently earns all five HUMAN dimensions at 60 or higher with verified public data. The bar is high on purpose.";
     } else {
       const names = list.map(function(c){return c.company});
       let namesStr;
@@ -212,7 +212,7 @@ async function fetchBalancedBoardForSpotlight() {
         namesStr = names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
       }
       title = totalScored ? (n + " of " + scope + " pass.") : (n + " companies pass.");
-      body = "Our Balanced Board\u2122 requires every HUMAN dimension above 60, with verified evidence and healthy momentum. " + namesStr + " earn it. Most companies haven\u0027t \u2014 and the data shows why.";
+      body = "Our Balanced Board\u2122 requires every HUMAN dimension at 60 or higher, with verified evidence and healthy momentum. " + namesStr + " earn it. Most companies haven\u0027t \u2014 and the data shows why.";
     }
 
     // Update spotlight card 0
@@ -262,9 +262,9 @@ fetchBalancedBoardForSpotlight();
 
 
 <!-- HUMAN dimensions teaser -->
-<div class="about-card" style="margin-bottom:24px"><h3 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:12px">💡 The First Check</h3><p style="font-size:15px;color:#444;line-height:1.7;margin-bottom:10px">For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade adds the missing one — <strong>human intelligence</strong>: whether a company keeps people in the decisions that affect people. Measured in public data, with the coverage shown.</p><p style="font-style:italic;color:var(--navy);font-weight:600;margin-bottom:0">Human kind? Now you can find out.</p></div>
+<div class="about-card" style="margin-bottom:24px"><h3 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:12px">💡 The First Check</h3><p style="font-size:15px;color:#444;line-height:1.7;margin-bottom:10px">For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade adds the missing one — <strong>human intelligence</strong>: how a company treats people. Measured in public data, with the coverage shown.</p><p style="font-style:italic;color:var(--navy);font-weight:600;margin-bottom:0">Human kind? Now you can find out.</p></div>
 
-<div class="about-card" style="margin-bottom:32px"><h3 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:16px">What HI Grade does for you</h3><div style="display:flex;flex-direction:column;gap:16px;margin-top:8px"><div><strong style="color:var(--navy)">🛒 Before you buy.</strong> <span style="color:#444;font-size:14px">Search a brand. Know if the humans behind the product are being invested in or replaced.</span></div><div><strong style="color:var(--navy)">💼 Before you work.</strong> <span style="color:#444;font-size:14px">Look up the company before the interview. See worker pay, injuries and what the company says about its people.</span></div><div><strong style="color:var(--navy)">📈 Before you invest.</strong> <span style="color:#444;font-size:14px">Know what you're funding. HI Grade reveals the human cost of every portfolio.</span></div><div><strong style="color:var(--navy)">🤝 Before you recommend.</strong> <span style="color:#444;font-size:14px">Don't vouch for a brand you haven't checked. Ask <em>Human kind?</em> before your reputation is on it.</span></div></div></div>
+<div class="about-card" style="margin-bottom:32px"><h3 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:16px">What HI Grade does for you</h3><div style="display:flex;flex-direction:column;gap:16px;margin-top:8px"><div><strong style="color:var(--navy)">🛒 Before you buy.</strong> <span style="color:#444;font-size:14px">Search a brand. See how the company treats the people behind the product.</span></div><div><strong style="color:var(--navy)">💼 Before you work.</strong> <span style="color:#444;font-size:14px">Look up the company before the interview. See worker pay, injuries and what the company says about its people.</span></div><div><strong style="color:var(--navy)">📈 Before you invest.</strong> <span style="color:#444;font-size:14px">Know what you're funding. HI Grade shows how the companies in it treat people.</span></div><div><strong style="color:var(--navy)">🤝 Before you recommend.</strong> <span style="color:#444;font-size:14px">Don't vouch for a brand you haven't checked. Ask <em>Human kind?</em> before your reputation is on it.</span></div></div></div>
 
 
 
@@ -291,7 +291,7 @@ fetchBalancedBoardForSpotlight();
 <div id="page-extension" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
 <h1><img src="/logo-512.png" alt="hi.™" style="height:40px;vertical-align:middle"><sup style="font-size:14px;vertical-align:super;color:var(--navy);font-weight:700">™</sup> Browser Extension <span style="font-size:14px;font-weight:600;color:#16A34A;background:#16A34A15;padding:4px 12px;border-radius:12px;vertical-align:middle">FREE</span></h1>
-<p class="subpage-sub">See every company's HI Grade™ as you browse. Zero AI. Zero tracking. Pure transparency.</p>
+<p class="subpage-sub">See a company's HI Grade™ as you browse. Zero AI. Zero tracking. Pure transparency.</p>
 <div style="text-align:center;margin-bottom:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn btn-primary" onclick="window.open('https://chromewebstore.google.com/detail/cpahbhdlmeinoaffjcpnnofgebcblkhg','_blank')" style="font-size:16px;padding:14px 32px"><span class="btn-icon">🌐</span> Add to Chrome</button><button class="btn btn-primary" onclick="window.open('https://microsoftedge.microsoft.com/addons/detail/fghaflglhfnoabihgmocecmnlojhepjl','_blank')" style="font-size:16px;padding:14px 32px"><span class="btn-icon">🪟</span> Add to Edge</button></div>
 
 <!-- Extension screenshot gallery (v1.2) -->
@@ -299,7 +299,7 @@ fetchBalancedBoardForSpotlight();
   <!-- Hero shot: pill + detail panel -->
   <div style="background:linear-gradient(135deg,#1B3A5C 0%,#0F2540 100%);border-radius:18px;padding:8px;margin-bottom:14px;box-shadow:0 16px 40px rgba(15,37,64,.35)">
     <a href="https://chromewebstore.google.com/detail/cpahbhdlmeinoaffjcpnnofgebcblkhg" target="_blank" style="display:block;border-radius:12px;overflow:hidden">
-      <img src="/ext-2-apple.png" alt="HI extension on apple.com — pill + detail panel" style="width:100%;height:auto;display:block;border-radius:12px">
+      <img src="/extension-1-3.png" alt="The extension open on a company website: Tesla, HI Grade 51, with each dimension and the facts behind it" style="width:100%;height:auto;display:block;border-radius:12px">
     </a>
   </div>
 
@@ -314,23 +314,6 @@ fetchBalancedBoardForSpotlight();
 <div id="page-app" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
 <h1><img src="/logo-512.png" alt="hi.™" style="height:40px;vertical-align:middle"><sup style="font-size:14px;vertical-align:super;color:var(--navy);font-weight:700">™</sup> Mobile App <span style="font-size:14px;font-weight:600;color:#16A34A;background:#16A34A15;padding:4px 12px;border-radius:12px;vertical-align:middle">FREE</span></h1>
-<style>
-.app-screenshots-v1{margin:32px -24px 24px;padding:0 24px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.app-screenshots-v1::-webkit-scrollbar{display:none}
-.app-screenshots-v1 .app-shot{flex:0 0 260px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
-.app-screenshots-v1 .app-shot img{width:100%;height:auto;border-radius:32px;box-shadow:0 16px 40px rgba(15,26,46,.10),0 4px 12px rgba(15,26,46,.04);border:1px solid #f0f0f0;background:#fff}
-.app-screenshots-v1 .app-shot-cap{margin-top:18px;text-align:center;max-width:240px}
-.app-screenshots-v1 .app-shot-title{display:block;color:var(--navy);font-weight:700;font-size:14px;margin-bottom:4px;letter-spacing:.2px}
-.app-screenshots-v1 .app-shot-desc{display:block;color:var(--muted);font-size:12px;line-height:1.5}
-@media(min-width:900px){.app-screenshots-v1{justify-content:center;margin:32px 0 24px;padding:0;overflow-x:visible;flex-wrap:nowrap;gap:18px}.app-screenshots-v1 .app-shot{flex:0 0 200px}}
-</style>
-<div class="app-screenshots-v1">
-<div class="app-shot"><img src="/screenshots/app-home.png" alt="HI App home screen"><div class="app-shot-cap"><span class="app-shot-title">Home</span><span class="app-shot-desc"><span data-live="companies">1,142</span> companies. <span data-live="sources">6</span> data sources. The first check before every decision.</span></div></div>
-<div class="app-shot"><img src="/screenshots/app-human100.png" alt="HUMAN 100 ranking"><div class="app-shot-cap"><span class="app-shot-title">HUMAN 100&trade;</span><span class="app-shot-desc">The 100 most-human public companies, ranked every night.</span></div></div>
-<div class="app-shot"><img src="/screenshots/app-extension.png" alt="Phone Extension with Siri integration"><div class="app-shot-cap"><span class="app-shot-title">Phone Extension</span><span class="app-shot-desc">"Hey Siri, what's the HI Grade for Starbucks?" Score appears on every app you open.</span></div></div>
-<div class="app-shot"><img src="/screenshots/app-widget.png" alt="iOS home screen widget showing Balanced Board insight"><div class="app-shot-cap"><span class="app-shot-title">Widget</span><span class="app-shot-desc">Daily insights from your home screen. Ambient awareness, no app required.</span></div></div>
-</div>
-
 <p class="subpage-sub">The HI Grade™ in your pocket. Available free on iOS. Search, Siri, Widget, Shortcuts.</p>
 
 <div style="text-align:center;margin:24px 0">
@@ -347,7 +330,7 @@ fetchBalancedBoardForSpotlight();
 <div style="padding:20px;background:var(--white);border-radius:12px;border:1px solid var(--light);text-align:center">
 <div style="font-size:28px;margin-bottom:8px">🔍</div>
 <div style="font-weight:700;color:var(--navy);font-size:13px">Search</div>
-<div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">Any of <span data-live="companies">1,142</span> companies. Full dimension breakdown.</div>
+<div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5">Any of <span data-live="companies">1,137</span> companies. Full dimension breakdown.</div>
 </div>
 <div style="padding:20px;background:var(--white);border-radius:12px;border:1px solid var(--light);text-align:center">
 <div style="font-size:28px;margin-bottom:8px">🏆</div>
@@ -451,24 +434,24 @@ fetchBalancedBoardForSpotlight();
 <p class="subpage-sub">Integrate HI Grades™ into procurement platforms, investment tools, ESG dashboards, and consumer products.</p>
 
 <div class="about-card" style="text-align:center;border-left:4px solid var(--navy)">
-<p style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px"><span data-live="companies">1,142</span> companies · <span data-live="sources">6</span> data sources · no key needed</p>
+<p style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px"><span data-live="companies">1,137</span> companies · <span data-live="sources">6</span> data sources · no key needed</p>
 <p style="margin:0;color:var(--muted)">Scores with their reasons · HUMAN 100 Index™ · HUMAN Decline · HUMAN Heartbeat · HUMAN Wave</p>
 </div>
 
 <div class="about-card" style="margin-top:24px;background:#0F172A;color:#fff;border-radius:14px;padding:20px 24px">
 <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px">Try it now</div>
 <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#E2E8F0;background:#1E293B;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.5">curl https://api.thehibalance.org/api/v1/score/ticker/AAPL</div>
-<div style="font-size:12px;color:#94A3B8;margin-top:10px;line-height:1.5">Returns Apple\'s score, the measured dimensions, the fact and source behind each signal (<code>reasons</code>) and the arithmetic (<code>score_math</code>). <strong style="color:#fff">No API key. No signup.</strong> Just curl.</div>
+<div style="font-size:12px;color:#94A3B8;margin-top:10px;line-height:1.5">Returns Apple's score, the measured dimensions, the fact and source behind each signal (<code>reasons</code>) and the arithmetic (<code>score_math</code>). <strong style="color:#fff">No API key. No signup.</strong> Just curl.</div>
 </div>
 
 <h2 class="section-title" style="font-size:22px;margin-top:32px">Use Cases</h2>
 <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
 <div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">🏦</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">Investment Research</div><div style="font-size:12px;color:var(--muted)">Worker pay, injuries, breaches and filing discipline by company and industry, each traced to a public record.</div></div>
-<div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">🛒</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">Procurement</div><div style="font-size:12px;color:var(--muted)">Score vendors and suppliers. Plug into SAP Ariba, Coupa, or Jaggaer. Filter by dimension thresholds. Meet ethical sourcing requirements.</div></div>
+<div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">🛒</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">Procurement</div><div style="font-size:12px;color:var(--muted)">Look up vendors and suppliers, with the public record behind each score.</div></div>
 </div>
 <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px">
-<div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">📊</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">ESG Platforms</div><div style="font-size:12px;color:var(--muted)">Add the HUMAN dimension to existing ESG dashboards. The Genome API gives sub-signal granularity no other framework provides.</div></div>
-<div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">📱</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">Consumer Apps</div><div style="font-size:12px;color:var(--muted)">Build ethical shopping assistants, portfolio consciousness dashboards, or corporate transparency tools. The Heartbeat API lists dated events and score moves every night.</div></div>
+<div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">📊</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">ESG Platforms</div><div style="font-size:12px;color:var(--muted)">Add worker pay, injuries, taxes paid and pollution to an existing dashboard. Every signal comes with its score, fact and source.</div></div>
+<div class="about-card" style="flex:1;min-width:240px;max-width:340px"><div style="font-size:20px;margin-bottom:8px">📱</div><div style="font-weight:700;color:var(--navy);margin-bottom:4px">Consumer Apps</div><div style="font-size:12px;color:var(--muted)">Build shopping assistants or company lookup tools. The Heartbeat API lists dated events and score moves every night.</div></div>
 </div>
 
 <h2 class="section-title" style="font-size:22px">Endpoints</h2>
@@ -480,7 +463,7 @@ fetchBalancedBoardForSpotlight();
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/grades/top?limit=10</span><span class="ep-desc">Highest graded companies</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/stats</span><span class="ep-desc">Database statistics</span></div>
 <div style="margin:24px 0 12px"><div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px">HUMAN PAGES</div><div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:2px">Rebuilt every night from measured facts</div></div>
-<div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/contracts</span><span class="ep-desc">Big federal contractors and their low marks</span></div>
+<div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/contracts</span><span class="ep-desc">Federal contracts, tax credits and support</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/decline</span><span class="ep-desc">Companies with warning signs on record</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/heartbeat</span><span class="ep-desc">Dated events and score moves</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/pages/wave</span><span class="ep-desc">Pay, injuries and filings by industry</span></div>
@@ -488,18 +471,18 @@ fetchBalancedBoardForSpotlight();
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/human100</span><span class="ep-desc">Full index with metadata</span></div>
 <div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/human100/check/{ticker}</span><span class="ep-desc">Check membership</span></div>
 <div style="margin:24px 0 12px"><div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px">FEATURES</div><div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:2px">Built from graded companies</div></div>
-<div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/consciousness</span><span class="ep-desc">Consumer consciousness</span></div>
+<div class="endpoint"><span class="ep-method">GET</span><span class="ep-path">/api/v1/consciousness</span><span class="ep-desc">Industry benchmarks behind HUMAN Consciousness</span></div>
 </div>
 
 <div class="about-card" style="text-align:center;border-left:4px solid #16A34A;margin-top:32px;padding:24px">
 <div style="font-size:11px;font-weight:700;color:#16A34A;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px">Open by default</div>
-<p style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px">Free to use · No API key required · 100 calls/day</p>
+<p style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px">Free to use · No API key required · up to 100 requests a minute</p>
 <p style="margin:0 0 14px;color:var(--muted);font-size:14px">Every endpoint is free and open. Sufficient for most journalism, research, and prototyping.</p>
 <div style="border-top:1px solid #E5E7EB;padding-top:14px;margin-top:6px;font-size:13px;color:var(--muted)">Building something at scale? Need higher rate limits, dedicated support, or commercial licensing for ETF / procurement / SaaS use? <a href="#" onclick="window.location=String.fromCharCode(109,97,105,108,116,111,58,104,105,64,116,104,101,104,105,98,97,108,97,110,99,101,46,111,114,103);return false" style="color:var(--navy);font-weight:700;text-decoration:underline">Get in touch →</a></div>
 </div>
 
 <div style="text-align:center;margin-top:24px;padding:18px 24px;font-size:12px;color:var(--muted);line-height:1.7">
-<strong style="color:var(--navy)">Built for builders.</strong> If you\'re a journalist verifying a story, a researcher running a study, a developer prototyping an idea, or a fund evaluating a thesis — this API is for you. We\'d love to hear what you\'re building.<br>
+<strong style="color:var(--navy)">Built for builders.</strong> If you're a journalist verifying a story, a researcher running a study, a developer prototyping an idea, or a fund evaluating a thesis — this API is for you. We'd love to hear what you're building.<br>
 <span style="font-size:11px;opacity:0.75">Open source methodology (Apache 2.0) · No tracking · No analytics · Just data.</span>
 </div>
 </div>
@@ -526,80 +509,6 @@ fetchBalancedBoardForSpotlight();
 <div id="h100DimAvg" style="display:flex;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap"></div>
 <div id="h100List" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
 <div style="text-align:center;margin-top:24px;font-size:11px;color:var(--muted)">HUMAN 100 Index™ · Morf Innovations LLC<br>Licensing available for ETF, fund, and financial product use.</div>
-<div style="margin-top:48px;padding:32px;background:var(--white);border-radius:14px;border:1px solid var(--light)">
-<div style="text-align:center;margin-bottom:24px">
-<div style="font-size:28px;margin-bottom:8px">📈</div>
-<h2 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:8px">Does Being Human Pay?</h2>
-<p style="color:var(--muted);font-size:14px;max-width:500px;margin:0 auto">The HUMAN 100 Backtest tracks whether companies that score highest on human consciousness, empathy, ethics, environmental care, and transparency also deliver better returns.</p>
-</div>
-<div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:24px 0">
-<div style="text-align:center;padding:16px 24px;background:#F8FAFC;border-radius:12px;min-width:140px">
-<div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:4px">PORTFOLIO</div>
-<div style="font-size:18px;font-weight:800;color:var(--navy)">Equal Weight</div>
-<div style="font-size:11px;color:var(--muted)">Top 100 by HI Grade</div>
-</div>
-<div style="text-align:center;padding:16px 24px;background:#F8FAFC;border-radius:12px;min-width:140px">
-<div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:4px">BENCHMARK</div>
-<div style="font-size:18px;font-weight:800;color:var(--navy)">S&P 500</div>
-<div style="font-size:11px;color:var(--muted)">SPY ETF</div>
-</div>
-<div style="text-align:center;padding:16px 24px;background:#F8FAFC;border-radius:12px;min-width:140px">
-<div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:4px">REBALANCE</div>
-<div style="font-size:18px;font-weight:800;color:var(--navy)">Quarterly</div>
-<div style="font-size:11px;color:var(--muted)">Score-weighted</div>
-</div>
-</div>
-<div id="backtestChart" style="text-align:center;padding:40px 20px;background:linear-gradient(135deg,#F8FAFC,#EEF1F5);border-radius:12px;margin:24px 0">
-<div style="font-size:48px;margin-bottom:12px">⏳</div>
-<div style="font-family:'DM Serif Display';font-size:20px;color:var(--navy);margin-bottom:8px">Awaiting Historical Data</div>
-<p style="color:var(--muted);font-size:13px;max-width:400px;margin:0 auto 16px">Daily score snapshots and price data are being collected. The backtest will go live once we have 30+ trading days of validated data.</p>
-<div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
-<div style="font-size:11px;color:var(--muted);padding:6px 12px;background:white;border-radius:20px;border:1px solid #EEF1F5">📸 Daily snapshots: <strong>collecting</strong></div>
-<div style="font-size:11px;color:var(--muted);padding:6px 12px;background:white;border-radius:20px;border:1px solid #EEF1F5">💰 Price data: <strong>collecting</strong></div>
-<div style="font-size:11px;color:var(--muted);padding:6px 12px;background:white;border-radius:20px;border:1px solid #EEF1F5">📊 Backtest: <strong>not started</strong></div>
-</div>
-</div>
-<div style="text-align:center;margin-top:16px">
-<p style="font-size:12px;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.6"><strong>The thesis:</strong> Companies that treat humans well should outperform companies that don't. The HUMAN 100 Backtest measures that hypothesis daily with real market data. No cherry-picking. No survivorship bias. Just the math.</p>
-</div>
-<div style="text-align:center;margin-top:16px;font-size:10px;color:#AAA;line-height:1.5">Backtested results are hypothetical and do not represent actual trading.<br>Past performance does not guarantee future results. Not financial or investment advice.</div>
-</div>
-</div>
-</div>
-<div id="page-arbitrage" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
-<div class="leaderboard">
-<h1 class="section-title" style="font-size:36px">HUMAN Lens</h1>
-<p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:4px">Five things ESG was never built to see.</p>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px;max-width:700px;margin-left:auto;margin-right:auto">ESG was designed for investors managing risk. HI Grade was built to measure humanity in companies. They examine different things, ask different questions, and sometimes reach very different conclusions about the same company.</p>
-
-<!-- HI-distinctive lenses explainer -->
-<div style="background:linear-gradient(135deg,#FAF8F2,#F8FAFC);border:1px solid #E8E2D0;border-radius:14px;padding:20px 24px;margin-bottom:32px">
-<div style="font-size:10px;font-weight:700;color:#C49B20;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;text-align:center">What only HI Grade Sees</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px">
-<div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px">🤖 AI Displacement</div><div style="font-size:11px;color:#666;line-height:1.4">Companies that use AI to empower humans score well. Companies that use AI to quietly replace them score poorly. Signals: headcount trajectory, AI-replaces disclosures, revenue-per-employee anomalies.</div></div>
-<div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px">⚡ Algorithmic Harm</div><div style="font-size:11px;color:#666;line-height:1.4">When algorithms divide, addict, or manipulate at scale. Adjusted for blast radius. ESG doesn't measure how the product affects the people using it.</div></div>
-<div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px">⚠️ Documented Harm</div><div style="font-size:11px;color:#666;line-height:1.4">Court settlements, attributed deaths, knowing concealment — the public-record harm ESG governance scores wash over.</div></div>
-<div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px">🛠 Workforce Investment</div><div style="font-size:11px;color:#666;line-height:1.4">Are humans valued, paid fairly, given decision authority? ESG asks if there's a policy. HI asks what the data shows.</div></div>
-<div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px">⏱ Real-time Momentum</div><div style="font-size:11px;color:#666;line-height:1.4">90-day Heartbeat from news + 8-Ks + WARN Act. ESG ratings update annually. By then the layoffs already happened.</div></div>
-</div>
-<div style="margin-top:14px;padding-top:14px;border-top:1px solid #E8E2D0;font-size:11px;color:#666;text-align:center"><strong style="color:var(--navy)">The Balanced Board criteria</strong> requires all five HUMAN dimensions ≥ 60, each verified by public data,. <strong>A high ESG score doesn't unlock it. A low ESG score doesn't block it.</strong></div>
-</div>
-
-<div id="arbStats" style="display:flex;justify-content:center;gap:32px;margin-bottom:24px;flex-wrap:wrap"></div>
-<div id="arbTabs" style="display:flex;justify-content:center;gap:8px;margin-bottom:20px"></div>
-<div id="arbList"></div>
-<div style="text-align:center;margin-top:24px;font-size:11px;color:var(--muted)">HUMAN Lens™ · Morf Innovations LLC</div>
-</div>
-</div>
-<div id="page-moat" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
-<div class="leaderboard">
-<h1 class="section-title" style="font-size:36px">HUMAN Shield</h1>
-<p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:4px">AI Balance — does the company use AI to augment humans, or to replace them?</p>
-<p style="text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px">Companies with deep craft, genuine empathy, principled leadership, and transparency have moats that AI cannot cross.</p>
-<div id="moatStats" style="display:flex;justify-content:center;gap:24px;margin-bottom:24px;flex-wrap:wrap"></div>
-<div id="moatTabs" style="display:flex;justify-content:center;gap:8px;margin-bottom:20px"></div>
-<div id="moatList"></div>
-<div style="text-align:center;margin-top:24px;font-size:11px;color:var(--muted)">HUMAN Shield™ · Morf Innovations LLC</div>
 </div>
 </div>
 <div id="page-compare" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
@@ -613,39 +522,13 @@ fetchBalancedBoardForSpotlight();
 <div id="cmpDimCompare" style="margin-top:16px"></div>
 </div>
 </div>
-<div id="page-contagion" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
-<div class="subpage">
-<h1 class="section-title" style="font-size:36px">🌊 HUMAN Contagion</h1>
-<p class="subpage-sub">How one company's ethics ripple through an entire industry.</p>
-<div class="about-card" style="border-left:4px solid var(--sky)">
-<p>When a market leader cuts thousands of jobs, the whole industry feels pressure to follow. When a company invests in human craft, competitors have to match it or look bad. HUMAN Contagion measures this ripple effect — how individual company behavior spreads across industries.</p>
-<p style="margin-top:12px">Each company's contagion score is weighted by market influence, headcount, and industry position. A company with high contagion and low HI Grade is dragging its entire industry down. A company with high contagion and high HI Grade is lifting everyone up.</p>
-</div>
-<div style="margin-top:24px"><h2 class="section-title">Industry Contagion Map</h2></div>
-<div id="contagionList" style="margin-top:16px"><div style="text-align:center;color:var(--muted);padding:40px">Loading contagion data...</div></div>
-<div style="text-align:center;margin-top:24px;font-size:11px;color:var(--muted)">HUMAN Contagion™ · Morf Innovations LLC</div>
-</div>
-</div>
-<div id="page-watermark" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
-<div class="subpage">
-<h1 class="section-title" style="font-size:36px">🔬 HUMAN Watermark</h1>
-<p class="subpage-sub">Detecting real empathy vs. performative empathy.</p>
-<div class="about-card" style="border-left:4px solid #DC2626">
-<p>A company scores 100/100 on the HRC Corporate Equality Index. It publishes a beautiful DEI report. It wins awards for inclusion. But its Glassdoor rating is 2.8 and employees say management doesn't care. That's performative empathy — and the HUMAN Watermark detects it.</p>
-<p style="margin-top:12px">The watermark cross-references external signals (DEI scores, HRC ratings, CDP disclosures) against internal reality (employee reviews, CEO accountability, headcount trends). When the gap is wide, the empathy isn't real.</p>
-</div>
-<div style="margin-top:24px"><h2 class="section-title">Watermark Authenticity Report</h2></div>
-<div id="watermarkList" style="margin-top:16px"><div style="text-align:center;color:var(--muted);padding:40px">Loading watermark data...</div></div>
-<div style="text-align:center;margin-top:24px;font-size:11px;color:var(--muted)">HUMAN Watermark™ · Morf Innovations LLC</div>
-</div>
-</div>
 <div id="page-consciousness" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
 <h1 class="section-title" style="font-size:36px">📊 HUMAN Consciousness</h1>
 <p class="subpage-sub">Your personal ethical footprint. How conscious are your choices?</p>
 <div class="about-card" style="border-left:4px solid var(--green)">
-<p>Every company you buy from, subscribe to, or work for has a HI Grade. Your portfolio of companies creates a personal Consciousness Score — a measure of how human your daily footprint is.</p>
-<p style="margin-top:12px">Three tiers: <strong style="color:#16A34A">Highly Conscious</strong> (avg ≥ 60), <strong style="color:#D97706">Conscious</strong> (avg 40–59), and <strong style="color:#DC2626">Unaware</strong> (avg < 40).</p>
+<p>Many of the companies you buy from, subscribe to, or work for have a HI Grade. Your portfolio of companies creates a personal Consciousness Score — a measure of how human your daily footprint is.</p>
+<p style="margin-top:12px">Three tiers: <strong style="color:#16A34A">Highly Conscious</strong> (avg ≥ 60), <strong style="color:#D97706">Conscious</strong> (avg 42–59), and <strong style="color:#DC2626">Unaware</strong> (avg under 42).</p>
 </div>
 <div style="margin-top:24px"><h2 class="section-title">Example: A Typical Consumer</h2><p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:16px">What if you use these 5 companies daily?</p></div>
 <div id="consciousnessExample" style="margin-top:16px"><div style="text-align:center;color:var(--muted);padding:40px">Loading example...</div></div>
@@ -714,11 +597,11 @@ fetchBalancedBoardForSpotlight();
 </div>
 <div id="page-about" class="page hidden" style="max-width:900px;margin:0 auto;padding:0 24px"><div class="about"><h1>About <img src="/logo-512.png" alt="hi.™" style="height:40px;vertical-align:middle"></h1><p class="about-sub">Human kind?</p>
 
-<div class="about-card"><h3>💡 The First Check</h3><p>For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade adds the missing one — <strong>human intelligence</strong>: whether a company keeps people in the decisions that affect people. Measured in public data, with the coverage shown.</p><p style="font-style:italic">Human kind? Now you can find out.</p></div>
+<div class="about-card"><h3>💡 The First Check</h3><p>For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade adds the missing one — <strong>human intelligence</strong>: how a company treats people. Measured in public data, with the coverage shown.</p><p style="font-style:italic">Human kind? Now you can find out.</p></div>
 
 
 
-<div class="about-card"><h3 style="font-family:'DM Serif Display';font-size:22px;color:var(--navy);margin-bottom:16px">What HI Grade does for you</h3><div style="display:flex;flex-direction:column;gap:14px;margin-top:8px"><div><strong>Before you buy.</strong> <span style="color:var(--muted);font-size:14px">Search a brand. Know if the humans behind the product are being invested in or replaced.</span></div><div><strong>Before you work.</strong> <span style="color:var(--muted);font-size:14px">Look up the company before the interview. See worker pay, injuries and what the company says about its people.</span></div><div><strong>Before you invest.</strong> <span style="color:var(--muted);font-size:14px">Know what you're funding. HI Grade reveals the human cost of every portfolio.</span></div><div><strong>Before you recommend.</strong> <span style="color:var(--muted);font-size:14px">Don't vouch for a brand you haven't checked. Ask <em>Human kind?</em> before your reputation is on it.</span></div></div></div>
+<div class="about-card"><h3 style="font-family:'DM Serif Display';font-size:22px;color:var(--navy);margin-bottom:16px">What HI Grade does for you</h3><div style="display:flex;flex-direction:column;gap:14px;margin-top:8px"><div><strong>Before you buy.</strong> <span style="color:var(--muted);font-size:14px">Search a brand. See how the company treats the people behind the product.</span></div><div><strong>Before you work.</strong> <span style="color:var(--muted);font-size:14px">Look up the company before the interview. See worker pay, injuries and what the company says about its people.</span></div><div><strong>Before you invest.</strong> <span style="color:var(--muted);font-size:14px">Know what you're funding. HI Grade shows how the companies in it treat people.</span></div><div><strong>Before you recommend.</strong> <span style="color:var(--muted);font-size:14px">Don't vouch for a brand you haven't checked. Ask <em>Human kind?</em> before your reputation is on it.</span></div></div></div>
 
 <div class="about-card"><h3 style="font-family:'DM Serif Display';font-size:22px;color:var(--navy);margin-bottom:16px">The Founder</h3><p><img src="/logo-512.png" alt="hi." style="height:16px;vertical-align:middle"> started on Earth Day 2025 with a simple question: <strong>if AI is changing everything, who's measuring what we're losing?</strong></p><p>I'd spent years in technology — enough to know what AI could do, and enough to worry about what it was replacing. Not just jobs. <strong>The craft behind the work. The empathy in the service. The humans in the loop.</strong></p><p>I couldn't find a tool that measured any of that. So I built one. The methodology is open source because <strong>a transparency framework that hides its own math would be hypocritical.</strong> The name is <img src="/logo-512.png" alt="hi." style="height:14px;vertical-align:middle"> because it's both a greeting and a question: <strong>is it Human Intelligence, or Artificial?</strong></p><p><strong>Don't panic.</strong> Every journey starts somewhere. The data will get better. The ladders will get grounded. The companies will adapt. That's the point.</p></div>
 
@@ -745,7 +628,7 @@ fetchBalancedBoardForSpotlight();
 <input id="companyContactName" placeholder="Company name..." style="width:100%;padding:12px 14px;border:1px solid #E0E0E0;border-radius:10px;font-size:13px;outline:none;font-family:inherit;margin-bottom:8px;box-sizing:border-box">
 <input id="companyContactEmail" placeholder="Work email..." style="width:100%;padding:12px 14px;border:1px solid #E0E0E0;border-radius:10px;font-size:13px;outline:none;font-family:inherit;margin-bottom:12px;box-sizing:border-box">
 <button onclick="submitCompanyContact()" style="width:100%;padding:12px;background:#C49B20;color:white;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s">Reach Out</button>
-<div id="companyContactSuccess" style="display:none;margin-top:10px;color:#16A34A;font-weight:600;font-size:11px">✓ We\'ll reach out within 48 hours.</div>
+<div id="companyContactSuccess" style="display:none;margin-top:10px;color:#16A34A;font-weight:600;font-size:11px">✓ We'll reach out within 48 hours.</div>
 <div style="margin-top:10px;font-size:11px;color:var(--muted);text-align:center">Or email <a href="#" onclick="window.location=String.fromCharCode(109,97,105,108,116,111,58,104,105,64,116,104,101,104,105,98,97,108,97,110,99,101,46,111,114,103);return false" style="color:var(--navy);font-weight:600;text-decoration:none">hi@thehibalance.org</a></div>
 </div>
 
@@ -798,12 +681,12 @@ fetchBalancedBoardForSpotlight();
 <p style="font-size:15px;color:var(--navy);line-height:1.7;margin:0">We look for <strong>16 signals</strong> in public records. Each measured signal scores 0 to 100, and 50 means typical. Each HUMAN dimension is the average of its measured signals. The HI Grade is the average of the measured dimensions <strong>and one neutral 50</strong>. No AI is used in the scoring, and no company can pay for a score or to change one.</p>
 </div>
 <h2 style="font-family:'DM Serif Display';font-size:26px;color:var(--navy);margin:36px 0 14px">The math</h2>
-<p style="color:#444;line-height:1.7;margin-bottom:14px">Coca-Cola on December 27, 2026, with four of its five dimensions measured:</p>
+<p style="color:#444;line-height:1.7;margin-bottom:14px">Coca-Cola on December 28, 2026, with four of its five dimensions measured:</p>
 <div class="about-card" style="background:#0F172A;border:none;color:#22D3EE;font-family:'DM Mono',monospace;font-size:14px;margin-bottom:14px">(H 50 + U 42 + M 49 + N 50 + 50) / 5 = 48</div>
 <ul style="color:#444;line-height:1.8;padding-left:22px;margin-bottom:14px"><li><strong>Anything not measured is left out.</strong> It is never counted as a 50 or a zero.</li><li><strong>The extra 50</strong> keeps a score that rests on little data close to the middle.</li><li><strong>A grade needs two measured signals.</strong> With fewer, the page says "Not enough data yet" and shows no number. Ranked lists need three.</li><li><strong>One failing dimension caps the score.</strong> If any measured dimension is under 42, the score cannot go above 50, however strong the rest is.</li></ul>
 <p style="color:#444;line-height:1.7;margin-bottom:14px">Every company page shows its own math, the fact behind each signal and a link to the record.</p>
 <h2 style="font-family:'DM Serif Display';font-size:26px;color:var(--navy);margin:36px 0 14px">What we measure</h2>
-<p style="color:#444;line-height:1.7;margin-bottom:14px">Eleven signals measure companies today. The counts are from December 27, 2026, out of 1,042 companies.</p>
+<p style="color:#444;line-height:1.7;margin-bottom:14px">Eleven signals measure companies today. The counts are from December 28, 2026, out of 1,042 companies.</p>
 <div class="about-card" style="margin-bottom:14px;border-left:4px solid #C49B20;padding:18px 20px"><div style="font-family:'DM Serif Display';font-size:20px;color:var(--navy)">H · Human Consciousness</div><div style="font-style:italic;color:var(--muted);font-size:13px;margin:2px 0 6px">How many people does it employ for its sales?</div>
 <div style="border-top:1px solid #EEF1F5;padding:14px 0 10px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong style="color:var(--navy);font-size:15px">Workers for its sales</strong><span style="font-size:12px;color:var(--muted)">H.1 · 985 companies</span></div><div style="font-size:14px;color:#444;line-height:1.65;margin-top:4px">Sales per worker, against the middle company in the same industry.</div><div style="font-size:13px;color:#444;line-height:1.65;margin-top:6px"><strong>Rule:</strong> 50, plus or minus 15 points for each doubling of workers per dollar of sales. Range 20 to 80.</div><div style="font-size:13px;color:var(--muted);line-height:1.65;margin-top:4px">Not measured: a company with under $10,000 in sales per worker, one that spends half its sales or more on research, or one whose SEC and Yahoo figures differ by more than 2.5 times. An industry needs 8 companies; below that, the middle of all companies is used.</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Source: SEC annual reports; worker counts from SEC data or, where that has none, Yahoo Finance</div></div>
 </div>
@@ -928,13 +811,11 @@ fetchBalancedBoardForSpotlight();
 <script>
 const API=location.hostname==='localhost'?'http://localhost:8080':'https://api.thehibalance.org';
 const GC={"Balanced Board":"#1B3A5C","HI Balanced":"#1B3A5C","scored":"#1B3A5C"};
-const DI={H:{n:"Human Consciousness",i:"🧠",d:"Measures the depth of genuine human involvement — creative agency, craft, accountability, and whether humans meaningfully shape outcomes."},U:{n:"Understanding & Empathy",i:"💙",d:"Measures whether the company demonstrates real human empathy toward workers, customers, and communities — or relies on AI-simulated empathy."},M:{n:"Moral & Ethical Conduct",i:"⚖️",d:"Measures principled action — pricing ethics, data ethics, market behavior, CEO accountability, and leadership pay equity."},A:{n:"Alive & Environmental",i:"🌍",d:"Measures true environmental cost including the hidden footprint of AI infrastructure — energy, water, land use, and hardware lifecycle."},N:{n:"Natural Transparency",i:"🔍",d:"Measures whether the company is genuinely open about AI usage, environmental impact, and labor practices — or hiding behind humanwashing."}};
 var hiT=60;function sc(s){if(s>=hiT)return"#16A34A";if(s>=42)return"#D97706";return"#DC2626"}
 function cleanSrc(s){return s==='Manual Scoring'?'Public Reporting':s==='Seed Estimate'?'Public Reporting':s}
 function cleanSrcs(arr){return(arr||[]).map(cleanSrc)}
 function hiE(size){var s=size||18;return'<span style="display:inline-flex;align-items:center;justify-content:center;width:'+s+'px;height:'+s+'px;border-radius:50%;background:linear-gradient(135deg,#C49B20,#D4AA30);flex-shrink:0;box-shadow:0 1px '+(s*0.15)+'px rgba(196,155,32,0.3);overflow:hidden"><img src="/logo-512-white.png" alt="hi." style="height:'+(s*0.7)+'px;width:auto"></span>'}
 function esc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
-const GRADES=[["HI Grade™","0-100","Every company gets a number. Higher is better. The dimensions tell you why."],["Balanced Board","All 5 dimensions ≥ 60","Companies with no weak HUMAN dimension. The data decides, not us."]];
 function getSatire(c){if(c.satire)return c.satire;var s=c.composite||0;if(c.gold||c.hi_balanced)return"Strict HUMAN Verified. All five dimensions scored 60+ with real data.";if(s>=hiT)return"Almost gold. The humans are still in charge here.";if(s>=60)return"Close to gold. Most dimensions are holding.";return"DON'T PANIC. But maybe start asking questions."}
 let stats=null,pulse=null;
 async function init(){try{var sr=await fetch(API+'/api/v1/stats');stats=await sr.json();console.log('HI. loaded:',stats.total_companies,'companies');renderHome();loadBalancedTicker();loadHuman100();loadConsciousness();loadConsciousnessExample();console.log('API loaded: '+stats.total_companies+' companies')}catch(e){console.log('HI. init error:',e);console.log('API offline')}}
@@ -1409,7 +1290,7 @@ fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'
 function submitInvestorWaitlist(){var e=document.getElementById('investorEmail').value.trim();if(!e)return;fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,type:'investor_feed_waitlist',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('investorSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}document.getElementById('investorEmail').value=''}).catch(function(){})}
 function submitReportRequest(company,ticker){fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:company,ticker:ticker,type:'report_request',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('reportSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}}).catch(function(){})}
 function startCheckout(tier){fetch(API+'/stripe/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tier:tier})}).then(function(r){return r.json()}).then(function(d){if(d.url){window.location.href=d.url}else{window.location.href=String.fromCharCode(109,97,105,108,116,111,58,104,105,64,116,104,101,104,105,98,97,108,97,110,99,101,46,111,114,103)+'?subject=HI%20API%20'+tier+'%20Access'}}).catch(function(){window.location.href=String.fromCharCode(109,97,105,108,116,111,58,104,105,64,116,104,101,104,105,98,97,108,97,110,99,101,46,111,114,103)+'?subject=HI%20API%20'+tier+'%20Access'})}
-function submitCompanyContact(){var c=document.getElementById('companyContactName').value.trim();var e=document.getElementById('companyContactEmail').value.trim();if(!c||!e)return;fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:c,email:e,type:'company_improve',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}document.getElementById('companyContactName').value='';document.getElementById('companyContactEmail').value=''}).catch(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}})}var pageHistory=['home'];var _goingBack=false;function showPage(p){if(!_goingBack&&p!=='detail'&&pageHistory[pageHistory.length-1]!==p)pageHistory.push(p);['home','detail','about','contact','extension','app','api','heartbeat','human100','arbitrage','moat','compare','contagion','watermark','consciousness','wave','decline','contracts','genome','methodology','sources','limitations'].forEach(function(pg){var el=document.getElementById('page-'+pg);if(el)el.className=pg===p?'page':'page hidden';var n=document.getElementById('nav-'+pg);if(n)n.className=pg===p?'nav-link active':'nav-link'});window.scrollTo(0,0)}
+function submitCompanyContact(){var c=document.getElementById('companyContactName').value.trim();var e=document.getElementById('companyContactEmail').value.trim();if(!c||!e)return;fetch('https://formspree.io/f/xbdzkrdj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:c,email:e,type:'company_improve',date:new Date().toISOString()})}).then(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}document.getElementById('companyContactName').value='';document.getElementById('companyContactEmail').value=''}).catch(function(){var s=document.getElementById('companyContactSuccess');if(s){s.style.display='block';setTimeout(function(){s.style.display='none'},5000)}})}var pageHistory=['home'];var _goingBack=false;function showPage(p){if(!_goingBack&&p!=='detail'&&pageHistory[pageHistory.length-1]!==p)pageHistory.push(p);['home','detail','about','contact','extension','app','api','heartbeat','human100','compare','consciousness','wave','decline','contracts','genome','methodology','sources','limitations'].forEach(function(pg){var el=document.getElementById('page-'+pg);if(el)el.className=pg===p?'page':'page hidden';var n=document.getElementById('nav-'+pg);if(n)n.className=pg===p?'nav-link active':'nav-link'});window.scrollTo(0,0)}
 function goBack(){pageHistory.pop();var prev=pageHistory.length?pageHistory[pageHistory.length-1]:'home';_goingBack=true;showPage(prev);_goingBack=false}
 document.addEventListener('click',function(e){if(!e.target.closest('.search-input')&&!e.target.closest('.search-results')){var r1=document.getElementById('searchResults');if(r1)r1.className='search-results';var r2=document.getElementById('cmpResults2');if(r2)r2.className='search-results';var r3=document.getElementById('cmpResults1');if(r3)r3.className='search-results'}});
 async function loadHuman100(){try{var r=await fetch(API+'/api/v1/human100');var d=await r.json();var meta=d.metadata||{};var list=d.constituents||[];var seen={};list=list.filter(function(c){if(!c.ticker||c.ticker.length<1||c.ticker.length>5)return false;if(seen[c.ticker])return false;seen[c.ticker]=true;return true}).map(function(c){if(c.company)c.company=c.company.replace(/\\([A-Z]{2,3})\\/g,'').replace(/\s+/g,' ').trim();return c;});var se=document.getElementById('h100Stats');if(se)se.innerHTML=[['🏆',list.length,'Constituents'],['📊',Math.round(meta.average_composite||0),'Avg Score'],['📅','Nightly','Ranked']].map(function(x){return'<div style="text-align:center"><div style="font-size:20px">'+x[0]+'</div><div style="font-size:22px;font-weight:800;color:var(--navy)">'+x[1]+'</div><div style="font-size:11px;color:var(--muted)">'+x[2]+'</div></div>'}).join('');var da=meta.dimension_averages||{};var de=document.getElementById('h100DimAvg');if(de)de.innerHTML=['H','U','M','A','N'].map(function(dm){var v=da['D_'+dm];if(!v)return'';return'<div style="text-align:center;padding:6px 12px;background:'+sc(v)+'15;border:1px solid '+sc(v)+'30;border-radius:8px"><div style="font-size:16px;font-weight:800;color:'+sc(v)+'">'+v+'</div><div style="font-size:10px;color:var(--muted)">'+dm+'</div></div>'}).join('');var le=document.getElementById('h100List');if(le){
@@ -1456,15 +1337,6 @@ async function loadHuman100(){try{var r=await fetch(API+'/api/v1/human100');var 
 
   le.innerHTML = html;
 }}catch(e){console.log('HUMAN 100 load error:',e)}}
-var arbFilter='all';
-var _arbLabelMap={'esg_washing':'HI Catches','aligned':'Both See It','hidden_gem':'Hidden Gem','double_risk':'Both Worried'};
-async function loadArbitrage(){try{var r=await fetch(API+'/api/v1/arbitrage?limit=200');var d=await r.json();var meta=d.metadata||{};var all=d.results||[];window._arbData=all;var dist=meta.arbitrage_distribution||{};var se=document.getElementById('arbStats');if(se)se.innerHTML=[['🔍',dist.esg_washing||0,'HI Catches','esg_washing'],['💎',dist.hidden_gem||0,'Hidden Gems','hidden_gem'],['🤝',dist.aligned||0,'Both See It','aligned'],['⚠',dist.double_risk||0,'Both Worried','double_risk']].map(function(x){return'<div style="text-align:center;cursor:pointer" onclick="filterArb(\''+x[3]+'\')"><div style="font-size:20px">'+x[0]+'</div><div style="font-size:22px;font-weight:800;color:var(--navy)">'+x[1]+'</div><div style="font-size:11px;color:var(--muted)">'+x[2]+'</div></div>'}).join('');var te=document.getElementById('arbTabs');if(te)te.innerHTML=['all','esg_washing','hidden_gem','aligned'].map(function(t){var labels={all:'All',esg_washing:'🔍 HI Catches',hidden_gem:'💎 Hidden Gems',aligned:'🤝 Both See It'};return'<button style="padding:6px 14px;border-radius:16px;border:1px solid '+(arbFilter===t?'var(--navy)':'#ddd')+';background:'+(arbFilter===t?'var(--navy)':'white')+';color:'+(arbFilter===t?'white':'var(--navy)')+';font-size:12px;font-weight:600;cursor:pointer" onclick="arbFilter=\''+t+'\';renderArbList()">'+labels[t]+'</button>'}).join('');renderArbList()}catch(e){console.log('Arbitrage load error:',e)}}
-function filterArb(t){arbFilter=t;renderArbList()}
-function renderArbList(){var all=window._arbData||[];var filtered=arbFilter==='all'?all:all.filter(function(r){return r.arbitrage_type===arbFilter});var le=document.getElementById('arbList');if(!le)return;le.innerHTML=filtered.slice(0,50).map(function(r){var tc={'esg_washing':'#DC2626','hidden_gem':'#16A34A','aligned':'#16A34A','double_risk':'#D97706'};var ic={'esg_washing':'🔍','hidden_gem':'💎','aligned':'🤝','double_risk':'⚠'};var c=tc[r.arbitrage_type]||'#666';return'<div class="lb-row" style="cursor:pointer" onclick="loadC(\''+esc(r.ticker||'')+'\',\''+esc(r.company)+'\')"><span style="font-size:16px;width:28px;text-align:center">'+(ic[r.arbitrage_type]||'·')+'</span><div class="lb-info" style="flex:1"><span class="lb-name">'+r.company+'</span><div style="font-size:11px;color:var(--muted)">'+((typeof _arbLabelMap!=='undefined'&&_arbLabelMap[r.arbitrage_type])||r.arbitrage_label)+' · Gap: '+(r.gap>0?'+':'')+r.gap+'</div>'+(r.gap_reasons&&r.gap_reasons.length?'<div style="font-size:10px;color:#888;margin-top:2px">'+r.gap_reasons[0]+'</div>':'')+'</div><div style="text-align:right;min-width:100px"><div style="font-size:11px;color:#666">ESG: <strong>'+r.esg_composite+'</strong></div><div style="font-size:11px;color:var(--navy)">HI: <strong>'+r.hi_composite+'</strong></div></div></div>'}).join('')||'<div style="text-align:center;color:var(--muted);padding:24px">No results in this category.</div>';document.getElementById('arbTabs').innerHTML=['all','esg_washing','hidden_gem','aligned'].map(function(t){var labels={all:'All',esg_washing:'🔍 HI Catches',hidden_gem:'💎 Hidden Gems',aligned:'🤝 Both See It'};return'<button style="padding:6px 14px;border-radius:16px;border:1px solid '+(arbFilter===t?'var(--navy)':'#ddd')+';background:'+(arbFilter===t?'var(--navy)':'white')+';color:'+(arbFilter===t?'white':'var(--navy)')+';font-size:12px;font-weight:600;cursor:pointer" onclick="arbFilter=\''+t+'\';renderArbList()">'+labels[t]+'</button>'}).join('')}
-var moatFilter='all';
-async function loadMoat(){try{var r=await fetch(API+'/api/v1/moat?limit=900');var d=await r.json();var meta=d.metadata||{};var all=d.results||[];window._moatData=all;var dist=meta.distribution||{};var se=document.getElementById('moatStats');if(se)se.innerHTML=[['🏰',dist.fortress||0,'Fortress'],['🛡',dist.strong||0,'Strong'],['⚔',(dist.developing||dist.moderate||0),'Developing'],['📄',(dist.vulnerable||dist.thin||0),'Vulnerable'],['💨',dist.none||0,'None']].map(function(x){return'<div style="text-align:center;cursor:pointer" onclick="moatFilter=\''+x[2].toLowerCase()+'\';renderMoatList()"><div style="font-size:20px">'+x[0]+'</div><div style="font-size:22px;font-weight:800;color:var(--navy)">'+x[1]+'</div><div style="font-size:11px;color:var(--muted)">'+x[2]+'</div></div>'}).join('');renderMoatList()}catch(e){console.log('Moat load error:',e)}}
-async function loadContagion(){try{var r=await fetch(API+'/api/v1/contagion?limit=100');var d=await r.json();var results=d.results||d||[];var el=document.getElementById('contagionList');if(!el||!results.length){if(el)el.innerHTML='<div style="text-align:center;color:var(--muted);padding:40px">No contagion data available yet. Run the pipeline to generate.</div>';return}el.innerHTML=results.map(function(c){var inf=c.influence_weight||0;var bar=Math.min(inf*100,100);return'<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:white;border-radius:8px;margin-bottom:8px;border:1px solid #eee;cursor:pointer" onclick="loadC(\''+esc(c.ticker||'')+'\',\''+esc(c.company||'')+'\')"><span style="font-size:24px;font-weight:900;color:'+((c.gold||c.hi_balanced)?'#C49B20':sc(c.composite||0))+';width:40px;text-align:center">'+((c.gold||c.hi_balanced)?hiE(24):(c.composite||0))+'</span><div style="flex:1"><div style="font-weight:700;color:var(--navy)">'+( c.company||'')+'</div><div style="font-size:11px;color:var(--muted)">'+((c.industry&&c.industry!=='default')?c.industry:'')+' · Influence: '+Math.round(inf*100)+'%</div><div style="height:4px;background:#EEF1F5;border-radius:2px;margin-top:4px"><div style="height:100%;width:'+bar+'%;background:var(--navy);border-radius:2px"></div></div></div><span style="font-size:11px;font-weight:600;color:'+((c.gold||c.hi_balanced)?'#C49B20':sc(c.composite||0))+'">'+c.composite+'</span></div>'}).join('')}catch(e){console.log('Contagion load error:',e)}}
-async function loadWatermark(){try{var r=await fetch(API+'/api/v1/empathy?limit=100');var d=await r.json();var results=d.results||d||[];var el=document.getElementById('watermarkList');if(!el||!results.length){if(el)el.innerHTML='<div style="text-align:center;color:var(--muted);padding:40px">No watermark data available yet. Run the pipeline to generate.</div>';return}el.innerHTML=results.map(function(c){var auth=Math.round(c.authenticity_score||0);var perf=Math.round(c.performative_score||0);var isPerf=perf>auth;return'<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:'+(isPerf?'#FEE2E2':'white')+';border-radius:8px;margin-bottom:8px;border:1px solid '+(isPerf?'#FECACA':'#eee')+';cursor:pointer" onclick="loadC(\''+esc(c.ticker||'')+'\',\''+esc(c.company||'')+'\')"><span style="font-size:20px">'+(isPerf?'🎭':'💙')+'</span><div style="flex:1"><div style="font-weight:700;color:var(--navy)">'+(c.company||'')+'</div><div style="font-size:11px;color:var(--muted)">Authenticity: '+auth+' · Performative: '+perf+(isPerf?' · <span style="color:#DC2626;font-weight:600">PERFORMATIVE</span>':'')+'</div></div><span style="font-size:11px;font-weight:600;color:'+((c.gold||c.hi_balanced)?'#C49B20':sc(c.composite||0))+'">'+(c.composite||0)+'</span></div>'}).join('')}catch(e){console.log('Watermark load error:',e)}}
 async function loadConsciousness(){try{
 // reads the nightly benchmarks (#130): graded companies only, Fama-French 30 groups with 8+ graded.
 var el=document.getElementById('consciousnessList');if(!el)return;
@@ -1489,7 +1361,6 @@ if(!companies.length){el.innerHTML='';return}
 var avg=Math.round(total/companies.length);var tier=avg>=hiT?'Highly Conscious':avg>=42?'Conscious':'Unaware';var tc={'Highly Conscious':'#16A34A','Conscious':'#D97706','Unaware':'#DC2626'};
 el.innerHTML='<div style="background:white;border-radius:14px;border:1px solid #eee;padding:24px"><div style="text-align:center;margin-bottom:20px"><div style="font-size:48px;font-weight:900;color:'+(tc[tier]||'var(--navy)')+'">'+avg+'</div><div style="font-size:14px;font-weight:700;color:'+(tc[tier]||'var(--navy)')+'">'+tier+'</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Your portfolio consciousness score</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+companies.map(function(c){return'<div style="text-align:center;padding:12px;background:#F8FAFC;border-radius:8px;min-width:100px;cursor:pointer" onclick="loadC(\''+esc(c.ticker||'')+'\',\''+esc(c.company||'')+'\')"><div style="font-size:24px;font-weight:900;color:'+((c.gold||c.hi_balanced)?'#C49B20':sc(c.composite||0))+'">'+((c.gold||c.hi_balanced)?hiE(20):c.composite)+'</div><div style="font-size:11px;font-weight:600;color:var(--navy);margin-top:2px">'+(c.company||'').split(' ')[0]+'</div><div style="font-size:10px;color:'+((c.gold||c.hi_balanced)?'#C49B20':sc(c.composite||0))+'">'+(c.composite||0)+'</div></div>'}).join('')+'</div></div>'
 }catch(e){console.log('Consciousness example error:',e)}}
-function renderMoatList(){var all=window._moatData||[];var filtered=moatFilter==='all'?all:all.filter(function(r){var ml=r.moat_level||'';return ml===moatFilter||(moatFilter==='developing'&&ml==='moderate')||(moatFilter==='vulnerable'&&ml==='thin')||(moatFilter==='moderate'&&ml==='developing')||(moatFilter==='thin'&&ml==='vulnerable')});var le=document.getElementById('moatList');if(!le)return;var te=document.getElementById('moatTabs');if(te)te.innerHTML=['all','fortress','strong','developing','vulnerable'].map(function(t){var labels={all:'All',fortress:'🏰 Fortress',strong:'🛡 Strong',developing:'⚔ Developing',vulnerable:'📄 Vulnerable'};return'<button style="padding:6px 14px;border-radius:16px;border:1px solid '+(moatFilter===t?'var(--navy)':'#ddd')+';background:'+(moatFilter===t?'var(--navy)':'white')+';color:'+(moatFilter===t?'white':'var(--navy)')+';font-size:12px;font-weight:600;cursor:pointer" onclick="moatFilter=\''+t+'\';renderMoatList()">'+(labels[t]||t)+'</button>'}).join('');var mc={'fortress':'#16A34A','strong':'#16A34A','developing':'#D97706','vulnerable':'#DC2626','none':'#DC2626'};le.innerHTML=filtered.slice(0,50).map(function(r){var c=sc(r.moat_score||0);var comp=r.components||{};var bars=['craft_depth','human_capital','empathy_moat','ethics_shield','transparency_wall','ai_resistance'];var bLabels={craft_depth:'Craft',human_capital:'People',empathy_moat:'Empathy',ethics_shield:'Ethics',transparency_wall:'Transparency',ai_resistance:'AI Resist'};var bHTML=bars.map(function(b){var v=comp[b]||0;return'<div style="flex:1;text-align:center" title="'+bLabels[b]+': '+v+'"><div style="height:4px;background:#EEF1F5;border-radius:2px;overflow:hidden"><div style="height:100%;width:'+v+'%;background:'+sc(v)+';border-radius:2px"></div></div><div style="font-size:8px;color:#999;margin-top:1px">'+bLabels[b]+'</div></div>'}).join('');return'<div class="lb-row" style="cursor:pointer" onclick="loadC(\''+esc(r.ticker||'')+'\',\''+esc(r.company)+'\')"><div style="font-size:22px;font-weight:800;color:'+c+';width:44px;text-align:center">'+Math.round(r.moat_score)+'</div><div class="lb-info" style="flex:1"><span class="lb-name">'+r.company+'</span><div style="font-size:11px;color:'+c+';font-weight:600">'+r.moat_label+'</div>'+(r.reasons&&r.reasons.length?'<div style="font-size:10px;color:#888;margin-top:2px">'+r.reasons[0]+'</div>':'')+'<div style="display:flex;gap:4px;margin-top:4px">'+bHTML+'</div></div><span class="lb-grade" style="color:'+(r.hi_balanced?'#C49B20':sc(r.composite||0))+'">'+(r.composite||0)+'</span></div>'}).join('')||'<div style="text-align:center;color:var(--muted);padding:24px">No results.</div>'}
 var cmpData={1:null,2:null};var cmpTimers={1:null,2:null};
 function cmpDoSearch(slot,q){clearTimeout(cmpTimers[slot]);var el=document.getElementById('cmpResults'+slot);if(q.length<2){el.className='search-results';return}cmpTimers[slot]=setTimeout(async function(){try{var r=await fetch(API+'/api/v1/search?q='+encodeURIComponent(q)+'&limit=6');var d=await r.json();var res=d.results||[];if(!res.length){el.className='search-results';return}el.innerHTML=res.map(function(c){var pend=!hasGrade(c);var sColor=pend?'#999':(c.gold||c.hi_balanced)?'#C49B20':sc(c.composite||0);return'<div class="search-item" onclick="cmpSelect('+slot+',\''+esc(c.ticker||'')+'\',\''+esc(c.company)+'\')"'+(pend?' style="opacity:0.6"':'')+'><span class="search-score" style="color:'+sColor+'">'+(pend?'—':(c.gold||c.hi_balanced)?hiE(20):c.composite)+'</span><div style="flex:1"><div class="search-name">'+c.company+''+'</div><div class="search-grade" style="color:'+sColor+'">'+(pend?gradeWord(c):c.composite)+'</div></div></div>'}).join('');el.className='search-results active'}catch(e){el.className='search-results'}},250)}
 async function cmpSelect(slot,ticker,name){var inputId='cmpSearch'+slot;var resultId='cmpResults'+slot;var el=document.getElementById(inputId);if(el)el.value=name;var re=document.getElementById(resultId);if(re)re.className='search-results';try{var url=ticker?API+'/api/v1/score/ticker/'+ticker:API+'/api/v1/search?q='+encodeURIComponent(name)+'&limit=1';var r=await fetch(url);var c=await r.json();if(!ticker&&c.results)c=c.results[0];cmpData[slot]=c;cmpRenderCard(slot,c);cmpRenderCompare()}catch(e){}}
@@ -1505,10 +1376,10 @@ document.addEventListener('click',function(e){if(!e.target.closest('.search-inpu
 
 // ─── DID YOU KNOW rotating consumer hook ──────────────────────────────
 var _dykFacts = [
-  {icon:'✨', text:'<strong>The Balanced Board is rare.</strong> Only a handful of companies pass — earning all five HUMAN dimensions ≥ 60 with verified public data. See the list →', shareText:'The HI Balanced Board: companies earning all five HUMAN dimensions above 60 with verified data. The bar is high on purpose. thehibalance.org', action:function(){showPage('human100')}},
+  {icon:'✨', text:'<strong>The Balanced Board is hard to make.</strong> It takes all five HUMAN dimensions measured and at 60 or higher. See the HUMAN 100 →', shareText:'The HI Balanced Board takes all five HUMAN dimensions measured and at 60 or higher. The bar is high on purpose. thehibalance.org', action:function(){showPage('human100')}},
   {icon:'\u26A0\uFE0F', text:'<strong>HUMAN Decline lists the warning signs on record.</strong> High injury rates, low worker pay, data breaches, late SEC reports, each with its source. See the list →', shareText:'HUMAN Decline: companies with warning signs on the public record, each with its source. thehibalance.org', action:function(){showPage('decline')}},
   {icon:'\u{1F4E2}', text:'<strong>What does the typical worker make?</strong> HUMAN Wave compares worker pay, CEO pay, injuries and late filings across industries. See your industry →', shareText:'HUMAN Wave: worker pay, CEO pay and injuries by industry, from public filings. thehibalance.org', action:function(){showPage('wave')}},
-  {icon:'\u{1F3C6}', text:'<strong>The Balanced Board features rare leaders.</strong> Companies that earn all five HUMAN dimensions above 60 with verified public data, every dimension grounded in real metrics. See today\'s leaders →', shareText:'The HI Balanced Board: rare leaders earning all five HUMAN dimensions above 60 with verified public data. thehibalance.org', action:function(){showPage('human100')}},
+  {icon:'\u{1F3C6}', text:'<strong>Who are the 100 highest scoring companies?</strong> Ranked every night from public records, with at least 3 measured signals each. See the HUMAN 100 →', shareText:'The HUMAN 100: the 100 highest scoring companies, ranked every night from public records. thehibalance.org', action:function(){showPage('human100')}},
   {icon:'\u23F1\uFE0F', text:'<strong>HI Grade uses ZERO AI in scoring.</strong> 16 signals from public records and simple math. The same records always give the same score. See the method →', shareText:'HI Grade: zero AI in scoring. 16 signals from public records, and every score shows its math. thehibalance.org', action:function(){showPage('methodology')}}
 ];
 var _dykIdx = 0, _dykTimer = null;
@@ -1551,12 +1422,12 @@ async function buildDynamicDYK(){
     var card0 = _dykFacts[0];
     if (card0) {
       if (n === 0) {
-        card0.text = '<strong>No companies currently pass the Balanced Board.</strong> It takes all five HUMAN dimensions above 60, each one measured, and no company has all five measured yet. See the criteria →';
+        card0.text = '<strong>No companies currently pass the Balanced Board.</strong> It takes all five HUMAN dimensions measured and at 60 or higher. See the criteria →';
         card0.shareText = 'The HI Balanced Board: zero companies currently pass. The bar is high on purpose. thehibalance.org';
       } else if (n === 1) {
         var c = list[0];
-        card0.text = '<strong>Only ' + c.company + ' passes the Balanced Board today.</strong> Out of ' + totalRounded + '+ scored, ' + c.company + ' is the only company earning all five HUMAN dimensions above 60. The bar is high on purpose. See the list →';
-        card0.shareText = 'Only ' + c.company + ' passes the HI Balanced Board today. Out of ' + totalRounded + '+ scored. All five HUMAN dimensions above 60. The bar is high on purpose. thehibalance.org';
+        card0.text = '<strong>Only ' + c.company + ' passes the Balanced Board today.</strong> Out of ' + totalRounded + '+ scored, ' + c.company + ' is the only company earning all five HUMAN dimensions at 60 or higher. The bar is high on purpose. See the list →';
+        card0.shareText = 'Only ' + c.company + ' passes the HI Balanced Board today. Out of ' + totalRounded + '+ scored. All five HUMAN dimensions at 60 or higher. The bar is high on purpose. thehibalance.org';
       } else {
         // Format names: "A and B" for 2, "A, B, and C" for 3, etc.
         var names = list.map(function(c){return c.company});
@@ -1566,8 +1437,8 @@ async function buildDynamicDYK(){
         } else {
           namesStr = names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
         }
-        card0.text = '<strong>' + n + ' companies pass the Balanced Board.</strong> Out of ' + totalRounded + '+ scored, ' + namesStr + ' earn all five HUMAN dimensions above 60. The bar is high on purpose. See the list →';
-        card0.shareText = n + ' companies pass the HI Balanced Board — ' + namesStr + '. Out of ' + totalRounded + '+ scored. All five HUMAN dimensions above 60. The bar is high on purpose. thehibalance.org';
+        card0.text = '<strong>' + n + ' companies pass the Balanced Board.</strong> Out of ' + totalRounded + '+ scored, ' + namesStr + ' earn all five HUMAN dimensions at 60 or higher. The bar is high on purpose. See the list →';
+        card0.shareText = n + ' companies pass the HI Balanced Board — ' + namesStr + '. Out of ' + totalRounded + '+ scored. All five HUMAN dimensions at 60 or higher. The bar is high on purpose. thehibalance.org';
       }
     }
 
@@ -1586,7 +1457,7 @@ async function buildDynamicDYK(){
       card4.action = (function(t, c){return function(){loadC(t, c)}})(topTicker, topCompany);
     } else if (card4 && n === 0) {
       // Fallback if no Balanced Board members
-      card4.text = '<strong>The Balanced Board is empty today.</strong> It takes all five HUMAN dimensions above 60, each one measured. No company has all five measured yet. See the HUMAN 100 →';
+      card4.text = '<strong>The Balanced Board is empty today.</strong> It takes all five HUMAN dimensions measured and at 60 or higher. No company is there today. See the HUMAN 100 →';
       card4.shareText = 'The HI Balanced Board is empty today. The bar moves with the data. thehibalance.org';
       card4.action = function(){showPage('human100')};
     }

@@ -4,7 +4,7 @@ HI. Daily Pipeline Runner — All 42 Sources
 Single command to collect data, score companies, and generate features.
 
 Usage:
-  python3 run_all.py                    # Daily run (all 42 sources)
+  python3 run_all.py                    # Daily run
   python3 run_all.py --quarterly        # Quarterly (recalculates threshold)
   python3 run_all.py --features-only    # Re-generate features from existing scores
   python3 run_all.py --skip-collect     # Skip collection, re-score from existing data
@@ -83,7 +83,7 @@ def main():
     start = time.time()
     print("╔══════════════════════════════════════════════════════════╗")
     print("║  HI. — Daily Pipeline Runner                           ║")
-    print("║  42 data sources. The answer was always 42.             ║")
+    print("║  Public records in, facts and math out.                ║")
     print("║  Think human intelligence.                              ║")
     print("╚══════════════════════════════════════════════════════════╝")
 
@@ -228,7 +228,7 @@ def main():
                       "Phase 2m: Tax credits in annual reports (shown, not scored)")
 
         run(f"python3 scoring_engine.py --output {args.data}",
-            "Phase 3: Scoring Engine v2.1 (25 sub-signals, 42 sources)")
+            "Phase 3: Scoring Engine")
 
     # ═══════════════════════════════════════════════════════════
     # PHASE 4: Post-Scoring Features
@@ -291,7 +291,7 @@ def main():
 
     # Source audit — dynamic count of active sources
     run_if_exists("source_audit.py",
-                  "Phase 5b: Source Audit (42 sources check)",
+                  "Phase 5b: Source Audit",
                   f"--data {args.output}")
 
     # ═══════════════════════════════════════════════════════════
@@ -309,7 +309,7 @@ def main():
     elapsed = round(time.time() - start, 1)
     print(f"\n{'═' * 60}")
     print(f"  ✓ Pipeline complete in {elapsed}s")
-    print(f"  42 data sources. Zero AI in scoring. Think human.")
+    print(f"  Zero AI in scoring. Think human.")
     print(f"{'═' * 60}")
 
     quarterly_flag = " --quarterly" if args.quarterly else ""

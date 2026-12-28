@@ -29,6 +29,7 @@ import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 
+RANK_MIN = 3
 MIN_GROUP = 8   # same floor as the company page's peer median (publish_coverage.PEER_MIN)
 
 
@@ -73,7 +74,11 @@ def compute_benchmarks():
             continue
         comps = [c["composite"] for c in cs]
         grades = collections.Counter(c.get("hi_grade", "?") for c in cs)
-        ranked = sorted(cs, key=lambda c: -c["composite"])
+        # Ranked lists need 3+ measured signals, as in human100_index.py; the averages use every graded company.
+        ranked = sorted((c for c in cs if len(c.get("measured_subsignals") or []) >= RANK_MIN), key=lambda c: -c["composite"])
+        if not ranked:
+            small[code] = len(cs)
+            continue
         benchmarks[code] = {
             "name": names[code],
             "avg": round(statistics.mean(comps), 1),
@@ -87,7 +92,7 @@ def compute_benchmarks():
         }
         # A "best option" only when one company leads outright: with composites this close, a tie at the top
         # would otherwise recommend whichever row happens to come first in the file.
-        tied = sum(1 for c in cs if c["composite"] == ranked[0]["composite"])
+        tied = sum(1 for c in ranked if c["composite"] == ranked[0]["composite"])
         alternatives[code] = {
             "name": names[code],
             "best_option": entry(ranked[0]) if tied == 1 else None,
@@ -108,10 +113,9 @@ def compute_benchmarks():
 
     # Consciousness tiers for consumers (product thresholds, not measurements).
     tiers = {
-        "Highly Conscious": {"min": 70, "desc": "Your portfolio average is above 70 — you actively support human-centered companies."},
-        "Conscious": {"min": 55, "desc": "Your portfolio average is 55-69 — good awareness, room to improve."},
-        "Awakening": {"min": 42, "desc": "Your portfolio average is 42-54 — starting to pay attention."},
-        "Unaware": {"min": 0, "desc": "Your portfolio average is below 42 — most companies you use are out of balance."},
+        "Highly Conscious": {"min": 60, "desc": "Your portfolio average is 60 or higher."},
+        "Conscious": {"min": 42, "desc": "Your portfolio average is 42 to 59."},
+        "Unaware": {"min": 0, "desc": "Your portfolio average is under 42."},
     }
 
     output = {

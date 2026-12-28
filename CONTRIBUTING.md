@@ -13,12 +13,12 @@ You think company X should score higher or lower than it does. This is the most 
 - Company name + ticker
 - Current composite + dimension scores (from the API or extension)
 - What you think is wrong and why
-- Specific data sources or evidence (news articles, SEC filings, court records)
+- Specific data sources or evidence (a link to the public record: SEC filings, agency data, court records)
 - What direction the score should move (up / down / much more / much less)
 
 **What we'll do:** investigate within 5 business days. If your challenge is backed by evidence we can trace, we adjust the score or (if the issue is methodology-level) add to the known-gaps backlog. Either way, we respond publicly on the issue.
 
-**What we won't do:** adjust a score because a company asks us to. HI Grade is estimated from public data; if the data supports the score, the score stays.
+**What we won't do:** adjust a score because a company asks us to. HI Grade is computed from public records; if the records support the score, the score stays.
 
 ### 2. Data source additions
 
@@ -43,11 +43,11 @@ Ping us in the PR with the proposed dimension impact.
 
 ### 3. Ladder grounding
 
-Many sub-signal scoring ladders in HI v1.1.0 are **editorial** — the data is authoritative but the tier cutoffs were chosen by the engine authors. We've flagged all of them in [`RUBRIC.md`](RUBRIC.md) as PARTIAL or UNGROUNDED.
+The records are public, but **the points are our judgment**: no outside authority publishes a scale for these signals. [`RUBRIC.md`](RUBRIC.md) gives the rule for each one.
 
-If you have an academic paper, regulatory framework, or published industry standard that would ground one of our editorial ladders, **that is the single most valuable contribution you can make**.
+If you have an academic paper, regulatory framework, or published industry standard that would support or replace one of our rules, **that is the single most valuable contribution you can make**.
 
-**Example:** our CFPB sub-signal currently uses editorial tier cutoffs (<100 complaints/$B = 85, <500 = 70, <2000 = 55). If you know of published CFPB methodology or an academic framework that assigns specific thresholds to complaint volumes, drop us a pointer.
+**Example:** complaint volume scores 85 at 30 CFPB complaints per 10,000 workers and loses 15 points for each tenfold increase. If you know of published work that sets a scale for complaint volumes, drop us a pointer.
 
 ## Less-glamorous but still useful
 

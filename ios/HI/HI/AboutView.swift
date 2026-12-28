@@ -5,19 +5,19 @@ struct AboutView: View {
     
     private var frameworkRows: [(icon: String, title: String, subtitle: String)] {
         [
-            ("brain.head.profile", "H — Human Consciousness",   "Creative agency, craft, accountability vs. AI automation"),
-            ("heart.fill",         "U — Understanding & Empathy", "Genuine care vs. simulated empathy"),
-            ("scale.3d",           "M — Moral & Ethical Conduct", "Principled action vs. optimization-at-all-costs"),
-            ("leaf.fill",          "A — Alive & Environmental",  "True ecological cost including AI infrastructure"),
-            ("eye.fill",           "N — Natural Transparency",   "Honest disclosure vs. humanwashing"),
+            ("brain.head.profile", "H — Human Consciousness",   "How many people it employs for its sales"),
+            ("heart.fill",         "U — Understanding & Empathy", "Worker pay, injuries and complaint relief"),
+            ("scale.3d",           "M — Moral & Ethical Conduct", "Taxes paid, complaints and data breaches"),
+            ("leaf.fill",          "A — Alive & Environmental",  "Greenhouse gases and toxic releases"),
+            ("eye.fill",           "N — Natural Transparency",   "Worker facts it shares and its SEC filing record"),
         ]
     }
     
     private var beforeYouRows: [(icon: String, title: String, desc: String)] {
         [
-            ("cart.fill",           "Before you buy",      "Scan or search a brand. Know if the humans behind the product are being invested in or replaced."),
-            ("briefcase.fill",      "Before you work",     "Look up the company before the interview. HI Grade™ tells you what Glassdoor can't."),
-            ("chart.line.uptrend.xyaxis", "Before you invest", "Know what you're funding. HI Grade reveals the human cost of every portfolio."),
+            ("cart.fill",           "Before you buy",      "Search a brand. See how the company treats the people behind the product."),
+            ("briefcase.fill",      "Before you work",     "Look up the company before the interview. See worker pay, injuries and what the company says about its people."),
+            ("chart.line.uptrend.xyaxis", "Before you invest", "Know what you're funding. HI Grade shows how the companies in it treat people."),
             ("person.2.fill",       "Before you recommend", "Don't vouch for a brand you haven't checked. Ask Human kind? before your reputation is on it."),
         ]
     }
@@ -46,7 +46,7 @@ struct AboutView: View {
                                 .font(.system(size: 17, weight: .bold, design: .serif))
                                 .foregroundColor(.hiNavy)
                         }
-                        Text("For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade asks what should come first — human intelligence: whether a company keeps people in the decisions that affect people.")
+                        Text("For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade asks what should come first — human intelligence: how a company treats people.")
                             .font(.system(size: 14))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)
@@ -234,7 +234,7 @@ struct AboutView: View {
                             .font(.system(size: 11)).foregroundColor(.secondary)
                         Text("Morf Innovations LLC")
                             .font(.system(size: 11)).foregroundColor(.secondary)
-                        Text("Gold HI Grade requires all 5 HUMAN dimensions ≥ 60, each verified by public data, and no critical decay (90-day Heartbeat). Spec v1.17.0.")
+                        Text("Gold HI Grade requires all 5 HUMAN dimensions measured and at 60 or higher. Spec v1.17.0.")
                             .font(.system(size: 9))
                             .foregroundColor(.secondary.opacity(0.7))
                             .multilineTextAlignment(.center)
