@@ -82,6 +82,8 @@ struct GenomeDimension: Codable {
 struct Reason: Codable, Identifiable {
     var id: String { signal }
     let signal: String
+    /// "People and AI" on the facts shown first; nil on the rest.
+    let group: String?
     let name: String
     let score: Double?
     let effect: String?

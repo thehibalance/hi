@@ -102,7 +102,12 @@ const HICard = {
     if (reasons.length) {
       card.append(this.el('div', 'hi-heading', graded ? 'Why this score' : 'What the records show'));
       const marks = { raises: ['▲', '#16A34A'], lowers: ['▼', '#DC2626'], 'not scored': ['○', '#9CA3AF'] };
+      let group = '';
       for (const r of reasons) {
+        if ((r.group || '') !== group) {
+          group = r.group || '';
+          card.append(this.el('div', 'hi-group', group || 'Signals and records'));
+        }
         const [sign, color] = marks[r.effect] || ['●', '#6B7280'];
         const box = this.el('div', 'hi-reason');
         const line = this.el('div', 'hi-row');
@@ -132,6 +137,7 @@ const HICard = {
     .hi-name { font-size: 16px; font-weight: 700; color: #1B3A5C; line-height: 1.3; overflow-wrap: anywhere; }
     .hi-sub { font-size: 12px; color: #6B7280; }
     .hi-heading { font-size: 12px; font-weight: 700; color: #1B3A5C; margin: 18px 0 8px; }
+    .hi-group { font-size: 13px; font-weight: 700; color: #1B3A5C; background: #F9FAFB; padding: 6px 8px; border-radius: 6px; margin-top: 8px; }
     .hi-row { display: flex; justify-content: space-between; gap: 12px; }
     .hi-value { font-weight: 700; white-space: nowrap; }
     .hi-muted { color: #6B7280; font-size: 12px; white-space: nowrap; }

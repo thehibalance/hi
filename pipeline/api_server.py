@@ -983,7 +983,7 @@ def extension_file():
                 rec = {k: c.get(k) for k in keep}
                 if c.get("graded") is not False:
                     rec.update({k: c.get(k) for k in scored})
-                rec["reasons"] = [{k: r.get(k) for k in ("name", "score", "effect", "text", "source", "url")} for r in c.get("reasons") or []]
+                rec["reasons"] = [{k: r.get(k) for k in ("group", "name", "score", "effect", "text", "source", "url") if k != "group" or r.get(k)} for r in c.get("reasons") or []]
                 places[id(c)] = len(companies)
                 companies.append(rec)
             domains[domain] = places[id(c)]

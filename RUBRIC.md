@@ -24,9 +24,9 @@ Company counts are from December 28, 2026, out of 1,042.
 Sales per worker, against the middle company in the same industry.
 
 - **Rule:** 50, plus or minus 15 points for each doubling of workers per dollar of sales. Range 20 to 80.
-- **Source:** SEC annual reports; worker counts from SEC data or, where that has none, Yahoo Finance
-- **Companies measured:** 985
-- **Limits:** Not measured: a company with under $10,000 in sales per worker, one that spends half its sales or more on research, or one whose SEC and Yahoo figures differ by more than 2.5 times. An industry needs 8 companies; below that, the middle of all companies is used.
+- **Source:** SEC annual reports; the worker count is the one the report states, part-time included, for about three in four companies; the others use Yahoo Finance
+- **Companies measured:** 984
+- **Limits:** Not measured: a company with under $10,000 in sales per worker, one that spends half its sales or more on research, one whose SEC and Yahoo figures differ by more than 2.5 times, or one whose report leaves out a large seasonal staff. An industry needs 8 companies; below that, the middle of all companies is used.
 
 ### U.1 Complaint relief
 
@@ -134,11 +134,13 @@ H.2 Craft, H.3 Human Decision Depth, H.4 CEO Accountability, H.5 Human Augmentat
 
 ## Shown, not scored
 
-CEO pay, federal contracts, tax credits and government support, the share of women or minorities a company reports, and EPA figures at or below the typical company.
+People and AI, first on every company page: workers this year and last, job-cut and restructuring notices (8-K, Item 2.05), what the company told the SEC about AI in its own words, and stock buybacks. No label is put on any of them.
+
+Also CEO pay, federal contracts, tax credits and government support, the share of women or minorities a company reports, and EPA figures at or below the typical company.
 
 ## Which sources may be scored
 
-A public government record, an open license, or written permission. A missing record must be distinguishable from a good one. Yahoo Finance is an exception we want to remove: it supplies worker counts where SEC data has none.
+A public government record, an open license, or written permission. A missing record must be distinguishable from a good one. Yahoo Finance is an exception we are removing: it still supplies the worker count for about one company in four.
 
 Earlier versions of this file, with the history of each signal, are in the repository's history.
 

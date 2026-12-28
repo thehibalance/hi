@@ -84,6 +84,12 @@ class Facts:
         self.gov, self.gov_read = d.get("companies") or {}, (d.get("meta") or {}).get("read")
         self.credits = _load("gov/tax_credits.json").get("companies") or {}
         self.support = _load("gov/government_support_reviewed.json").get("companies") or {}
+        self.people = _load("gov/people_ai.json").get("companies") or {}
+        d = _load("gov/job_cuts_reviewed.json")
+        self.cuts, self.said = {}, d.get("reports") or {}
+        for x in (d.get("notices") or {}).values():
+            if x.get("said"):
+                self.cuts.setdefault(x["ticker"], []).append(x)
         self.a1 = _load("gov/ghgrp_a1.json")
         self.a3 = _load("gov/tri_a3.json")
         ss = _load("subsignals/all_subsignals.json")
@@ -104,7 +110,11 @@ def _h1(t, row, f, score):
     text = f"It has {_than(med / rpe, ('more workers per dollar of sales than', 'fewer workers per dollar of sales than', 'times the workers per dollar of sales of'), _peer(code, row.get('industry_group')))}: "
     text = text.replace("It has about the same as", "Its workers per dollar of sales are about the same as")
     cik = (f.n5.get(t) or {}).get("cik")
-    return text + f"{_money(rpe)} in sales per worker, against {_money(med)}.", "SEC annual report", \
+    w = f.se._load_worker_counts().get(t) or {}
+    text += f"{_money(rpe)} in sales per worker, against {_money(med)}." + (f" Its report counts {_n(w['n'])} workers." if w.get("n") else "")
+    if w.get("url"):
+        return text, "SEC annual report", w["url"]
+    return text, "SEC annual report", \
         f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-K" if cik else "https://www.sec.gov/edgar/search/"
 
 
@@ -114,7 +124,7 @@ def _u2(t, row, f, score):
         return None
     how = _than(r["ratio"], ("above", "below", "times"), "the rate expected for its type of work and size of site")
     how = "about at the rate expected for its type of work and size of site" if how.startswith("about") else how
-    n, us, all_ = r.get("establishments") or 0, r.get("osha_us_employees") or 0, r.get("headcount") or 0
+    n, us, all_ = r.get("establishments") or 0, r.get("osha_us_employees") or 0, (f.se._load_worker_counts().get(t) or {}).get("n") or r.get("headcount") or 0
     cover = f" That covers {n:,} US site{'s' if n != 1 else ''} with {_n(us)} workers" + (f", out of {_n(all_)} worldwide." if us <= 0.9 * all_ else ".") if n and us else ""
     if r["ratio"] < 1 and score > 50:
         cover += " Low rates score 60 at most, because they can also mean injuries went unreported."
@@ -259,6 +269,56 @@ def current_support(f, t):
     return r if r and r["end"] >= str(date.today() - timedelta(days=550)) else None
 
 
+def _change(now, before, more, less):
+    pct = round(100 * (now / before - 1))
+    return f"{abs(pct)}% {more if pct > 0 else less}" if pct else "about the same"
+
+
+def _quote(s):
+    return f"\u201c{s}\u201d" + ("" if s.endswith(".") else ".")
+
+
+def people_and_ai(row, f, t):
+    """What the company did with its people, in its own filings: shown first and never scored (2026-12-28).
+    A company's claim about AI is shown word for word next to what it did. No label is put on it."""
+    out, since = [], str(date.today() - timedelta(days=730))
+    add = lambda sig, name, text, url, source: out.append({"signal": sig, "group": "People and AI", "name": name, "score": None, "effect": "not scored",
+                                                           "text": text + " Shown as a fact, not scored.", "source": source, "url": url})
+    p, w = f.people.get(t) or {}, f.se._load_worker_counts().get(t) or {}
+    b = w.get("before")
+    if w.get("n") and b and w["as_of"] >= str(date.today() - timedelta(days=550)):
+        text = f"Its annual report for the year to {_date(w['as_of'])} counts {_n(w['n'])} workers, against {_n(b['n'])} the year before ({_change(w['n'], b['n'], 'more', 'fewer')})."
+        s = p.get("sales")
+        if s and abs((date.fromisoformat(s["end"]) - date.fromisoformat(w["as_of"])).days) <= 10:
+            c = _change(s["now"], s["before"], "up", "down")
+            text += " Its sales stayed about the same." if c == "about the same" else f" Its sales went {c.split()[1]} {c.split()[0]}."
+        add("JOBS", "Workers, this year and last", text + " Buying or selling a business also changes the count.", w["url"], "SEC annual report")
+    seen = [x for x in f.cuts.get(t) or [] if x["filed"] >= since]
+    new = [x for x in p.get("new_cuts") or [] if x["filed"] >= since]
+    both = sorted(seen + new, key=lambda x: x["filed"], reverse=True)[:3]
+    if both:
+        text = " ".join(f"On {_date(x['filed'])} it told the SEC it {x['said']}." if x.get("said") else
+                        f"On {_date(x['filed'])} it filed a restructuring notice with the SEC. We have not read it by hand yet." for x in both)
+        add("CUTS", "Job cuts and restructuring", text, both[0]["url"], "SEC notice (8-K)")
+    q = next((x for x in sorted(seen, key=lambda x: x["filed"], reverse=True) if x.get("quote")), None)
+    r = f.said.get(t)
+    if q:
+        add("AIW", "What it said about AI", f"In its notice of {_date(q['filed'])} it wrote: {_quote(q['quote'])} These are its own words.", q["url"], "SEC notice (8-K)")
+    elif r and r["period"] >= str(date.today() - timedelta(days=550)):
+        add("AIW", "What it said about AI", f"In its annual report for the year to {_date(r['period'])} it wrote: {_quote(r['quote'])} These are its own words.", r["url"], "SEC annual report")
+    s = p.get("buybacks")
+    if s and s["val"] >= 1e6 and s["end"] >= str(date.today() - timedelta(days=550)):
+        spent = s["val"]
+        text = f"It spent {_big(spent)} buying back its own stock in the year to {_date(s['end'])}"
+        if w.get("n") and abs((date.fromisoformat(s["end"]) - date.fromisoformat(w["as_of"])).days) <= 10:
+            each = spent / w["n"]
+            text += f", equal to about {_money(float(f'{each:.2g}'))} for each worker"
+        cik = next((m.group(1) for m in [re.search(r"/data/(\d+)/", (w.get("url") or (f.facts.get(t) or {}).get("url") or ""))] if m), None)
+        add("BUYB", "Stock buybacks", text + ". This can include shares held back to pay the tax on workers' stock.",
+            w.get("url") or (f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-K" if cik else "https://www.sec.gov/edgar/search/"), "SEC annual report")
+    return out
+
+
 def sales_share(row, amount):
     """', equal to about 74% of its yearly sales', only where H.1 has checked the sales figure and the share is 1% or more"""
     k = row.get("key_signals") or {}
@@ -357,7 +417,7 @@ def reasons(row, f):
         out.append({"signal": "GOV", "name": "Federal contracts", "score": None, "effect": "not scored", "source": "USAspending.gov", "url": g["url"],
                     "text": f"The federal government awarded it at least {_big(g['contracts'])} in contracts in the 12 months to {_date(f.gov_read)}{sales_share(row, g['contracts'])}. "
                             "Contracts are payment for goods and services, not aid. Shown as a fact, not scored."})
-    return out
+    return people_and_ai(row, f, t) + out if out else out
 
 
 def add_reasons(rows):
