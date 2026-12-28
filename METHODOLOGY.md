@@ -57,6 +57,6 @@ The answer has the fact and source behind each signal and the arithmetic. To cor
 
 ## License
 
-Code: Apache 2.0. HI Grade™ and The HI Balance™ are trademarks of Morf Innovations LLC. Scores are computed from public records and are not financial or legal advice.
+Scoring code: AGPL-3.0. Extension, website and tools: Apache 2.0. See [LICENSE](LICENSE). HI Grade™ and The HI Balance™ are trademarks of Morf Innovations LLC. Scores are computed from public records and are not financial or legal advice.
 
 **HI Grade Methodology v1.17.0**

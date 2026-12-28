@@ -17,7 +17,7 @@ struct AboutView: View {
         [
             ("cart.fill",           "Before you buy",      "Search a brand. See how the company treats the people behind the product."),
             ("briefcase.fill",      "Before you work",     "Look up the company before the interview. See worker pay, injuries and what the company says about its people."),
-            ("chart.line.uptrend.xyaxis", "Before you invest", "Know what you're funding. HI Grade shows how the companies in it treat people."),
+            ("chart.line.uptrend.xyaxis", "Before you invest", "Know what you're funding. Look up the companies in your fund and see how they treat people."),
             ("person.2.fill",       "Before you recommend", "Don't vouch for a brand you haven't checked. Ask Human kind? before your reputation is on it."),
         ]
     }
@@ -140,6 +140,18 @@ struct AboutView: View {
                             .padding(.top, 4)
                     }.padding().background(Color.hiSystemBg).cornerRadius(16)
                     
+                    // What makes it different
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("What makes it different")
+                            .font(.system(size: 17, weight: .bold, design: .serif))
+                            .foregroundColor(.hiNavy)
+                        Text("Most company ratings are built for investors. This one is built for people. Every score shows its facts, its sources and its math. If we can't measure something, we say so. **No company can pay for a score or to change one.**")
+                            .font(.system(size: 13))
+                            .foregroundColor(.secondary)
+                            .lineSpacing(3)
+                    }.padding().frame(maxWidth: .infinity, alignment: .leading)
+                     .background(Color.hiSystemBg).cornerRadius(16)
+                    
                     // SECTION 7 — The Founder (NEW)
                     VStack(alignment: .leading, spacing: 10) {
                         Text("The Founder")
@@ -153,7 +165,7 @@ struct AboutView: View {
                             .font(.system(size: 13))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)
-                        Text("I couldn't find a tool that measured any of that. So I built one. The methodology is open source because **a transparency framework that hides its own math would be hypocritical.**")
+                        Text("I couldn't find a tool that even tried to measure that. So I started building one, beginning with what public records can prove. The methodology is open source because **a transparency framework that hides its own math would be hypocritical.**")
                             .font(.system(size: 13))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)
@@ -161,7 +173,7 @@ struct AboutView: View {
                             .font(.system(size: 16, weight: .bold, design: .serif))
                             .foregroundColor(.hiNavy)
                             .padding(.top, 6)
-                        Text("Every journey starts somewhere. The data will get better. The gates will get stricter. The companies will adapt. That's the point.")
+                        Text("Every journey starts somewhere. The data will get better. The gaps will get filled. The companies will adapt. That's the point.")
                             .font(.system(size: 13))
                             .foregroundColor(.secondary)
                             .lineSpacing(3)
