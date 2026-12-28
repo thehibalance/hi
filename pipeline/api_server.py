@@ -25,7 +25,7 @@ Run:
   python api_server.py --port 8080
 """
 
-import json, logging, os, sys, re, html as html_lib
+import gzip, json, logging, os, sys, re, html as html_lib
 from pathlib import Path
 from datetime import datetime
 
@@ -804,6 +804,14 @@ def build_index():
                         item["hi_balanced"] = False
     except Exception as e:
         print(f"  Warning: hi_balanced injection error: {e}")
+    # Websites of companies that had none on file (2026-12-28). One already claimed is left alone.
+    try:
+        with open(DATA_DIR.parent / "company_websites.json") as f:
+            for ticker, sites in json.load(f)["websites"].items():
+                for site in sites if ticker in TICKERS else []:
+                    COMPANIES.setdefault(site, TICKERS[ticker])
+    except (OSError, ValueError, KeyError) as e:
+        print(f"  company websites not loaded: {e}")
     print(f"  {len(ALL_COMPANIES)} companies | {len(COMPANIES)} domains | {len(TICKERS)} tickers")
 
 
@@ -957,6 +965,36 @@ def score_by_domain(domain):
         "message": f"No HI Grade found for {domain}.",
         "suggestion": "Submit for scoring at thehibalance.org/submit"
     }), 404
+
+
+_EXTENSION_FILE = {}      # built on the first request; a new deploy starts empty
+
+
+@app.route("/api/v1/extension")
+def extension_file():
+    """Every company with a website, in one file. The browser extension downloads it and matches websites on the
+    person's own computer, so the sites they visit are never sent here (2026-12-28)."""
+    if "raw" not in _EXTENSION_FILE:
+        keep = ("company", "ticker", "graded", "grade_status", "industry_group")
+        scored = ("composite", "coverage_label", "measured_dimensions", "D_H", "D_U", "D_M", "D_A", "D_N", "score_math")
+        companies, places, domains = [], {}, {}
+        for domain, c in COMPANIES.items():
+            if id(c) not in places:
+                rec = {k: c.get(k) for k in keep}
+                if c.get("graded") is not False:
+                    rec.update({k: c.get(k) for k in scored})
+                rec["reasons"] = [{k: r.get(k) for k in ("name", "score", "effect", "text", "source", "url")} for r in c.get("reasons") or []]
+                places[id(c)] = len(companies)
+                companies.append(rec)
+            domains[domain] = places[id(c)]
+        raw = json.dumps({"companies": companies, "domains": domains}, separators=(",", ":")).encode()
+        _EXTENSION_FILE["gz"], _EXTENSION_FILE["raw"] = gzip.compress(raw), raw
+    small = "gzip" in (request.headers.get("Accept-Encoding") or "")
+    answer = app.response_class(_EXTENSION_FILE["gz" if small else "raw"], mimetype="application/json")
+    if small:
+        answer.headers["Content-Encoding"] = "gzip"
+    answer.headers["Vary"] = "Accept-Encoding"
+    return answer
 
 
 @app.route("/api/v1/score/ticker/<ticker>")
