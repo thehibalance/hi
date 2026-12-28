@@ -6,7 +6,7 @@
 
 **Look up a company. See what the public record says about how it treats people.**
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL--3.0%20%2B%20Apache%202.0-blue.svg)](LICENSE)
 [![Spec](https://img.shields.io/badge/spec-v1.17.0-1B3A5C.svg)](https://thehibalance.org/#methodology)
 [![API](https://img.shields.io/badge/API-live-16A34A.svg)](https://api.thehibalance.org)
 [![Chrome](https://img.shields.io/badge/Chrome-Extension-C49B20.svg)](https://chromewebstore.google.com/detail/cpahbhdlmeinoaffjcpnnofgebcblkhg)
@@ -75,4 +75,4 @@ Email hi@thehibalance.org with the company, the fact and a link to the public re
 
 ## License
 
-Apache 2.0. HI Grade™ and The HI Balance™ are trademarks of Morf Innovations LLC. Patent pending. Scores are computed from public records and are not financial or legal advice.
+Two licenses, set out in [LICENSE](LICENSE): AGPL-3.0 for the scoring code (`pipeline/`) and the app (`ios/`), so anyone who runs a changed version as a service must share its source, and Apache 2.0 for the extension (`human-edge/`), the website (`docs/`) and other tools. HI Grade™ and The HI Balance™ are trademarks of Morf Innovations LLC. Patent pending. Scores are computed from public records and are not financial or legal advice.

@@ -137,9 +137,9 @@ We do not tolerate harassment, dismissiveness, or gatekeeping. Violations result
 
 ## Licensing
 
-By contributing, you agree that your contributions will be licensed under Apache 2.0 (see [LICENSE](LICENSE)).
+By contributing, you agree that your contributions will be licensed under the license that covers the part of the project you change: AGPL-3.0 for `pipeline/` and `ios/`, Apache 2.0 for the rest (see [LICENSE](LICENSE)).
 
-You retain copyright on your contribution. You grant Morf Innovations LLC the rights described in Apache 2.0 §5.
+You retain copyright on your contribution.
 
 ## Questions?
 
