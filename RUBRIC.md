@@ -11,13 +11,13 @@ The records are public. **The points are our judgment**: no outside authority pu
 - A dimension is the plain average of its measured signals. Anything not measured is left out.
 - A grade needs two measured signals. Ranked lists need three.
 - If any measured dimension is under 42, the score is capped at 50.
-- A fraction is rounded up only from .6.
+- Each dimension is rounded to a whole number first, and the cap and the average use that number. A final score is rounded up only from .6.
 
 Median coverage is **4/16**: the median company has 4 of the 16 signals measured.
 
 ## Signals that measure companies
 
-Company counts are from December 27, 2026, out of 1,042.
+Company counts are from December 28, 2026, out of 1,042.
 
 ### H.1 Workers for its sales
 
@@ -134,7 +134,7 @@ H.2 Craft, H.3 Human Decision Depth, H.4 CEO Accountability, H.5 Human Augmentat
 
 ## Shown, not scored
 
-CEO pay, federal contracts, the share of women or minorities a company reports, and EPA figures at or below the typical company.
+CEO pay, federal contracts, tax credits and government support, the share of women or minorities a company reports, and EPA figures at or below the typical company.
 
 ## Which sources may be scored
 
@@ -142,4 +142,4 @@ A public government record, an open license, or written permission. A missing re
 
 Earlier versions of this file, with the history of each signal, are in the repository's history.
 
-Last updated: December 27, 2026. Spec v1.17.0
+Last updated: December 28, 2026. Spec v1.17.0

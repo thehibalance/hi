@@ -766,6 +766,7 @@ def build_index():
             "industry": c.get("industry", ""),
             "industry_group": c.get("industry_group"),
             "hi_balanced": c.get("hi_balanced", False),
+            "measured_dimensions": c.get("measured_dimensions"),       # a D_ value outside this list is a placeholder
             "hi_grade": c.get("hi_grade", "scored"),
             "balance_floor": c.get("balance_floor", False),
             "price_tracked": bool(c.get("ticker")),
@@ -779,7 +780,7 @@ def build_index():
         dim_avgs = {}
         for dim in ["D_H", "D_U", "D_M", "D_A", "D_N"]:
             vals = [c[dim] for c in HUMAN100 if c.get(dim) is not None and dim[-1] in (c.get("measured_dimensions") or [])]
-            dim_avgs[dim] = round(sum(vals) / len(vals)) if vals else 0
+            dim_avgs[dim] = round(sum(vals) / len(vals)) if vals else None
         HUMAN100_META = {
             "average_composite": h100_avg,
             "dimension_averages": dim_avgs,
@@ -891,7 +892,7 @@ def root():
             "score_by_domain": "GET /api/v1/score/{domain}",
             "score_by_ticker": "GET /api/v1/score/ticker/{ticker}",
             "search": "GET /api/v1/search?q={query}",
-            "list_grades": "GET /api/v1/grades?page=1&per_page=50&grade=A",
+            "list_grades": "GET /api/v1/grades?page=1&per_page=50",
             "top": "GET /api/v1/grades/top?limit=10",
             "bottom": "GET /api/v1/grades/bottom?limit=10",
             "stats": "GET /api/v1/stats",
@@ -1077,6 +1078,7 @@ def list_grades():
         "company": c["company"], "ticker": c.get("ticker"),
         "composite": c["composite"], "hi_grade": c["hi_grade"], "satire": c.get("satire"),
         "D_H": c["D_H"], "D_U": c["D_U"], "D_M": c["D_M"], "D_A": c["D_A"], "D_N": c["D_N"],
+        "measured_dimensions": c.get("measured_dimensions"),
     } for c in filtered[start:start + per_page]]
 
     return jsonify({

@@ -1,7 +1,7 @@
 # Instruments
 
-**What this file is for.** HI Grade scores 1,139 companies on five dimensions (HUMAN) built
-from eighteen sub-signals. A great deal has been measured about how well it does that, and
+**What this file is for.** HI Grade scores companies on five dimensions (HUMAN) built
+from the signals in RUBRIC.md. A great deal has been measured about how well it does that, and
 almost none of those measurements live in this repository — they are in a separate project
 archive of findings. What *does* live here is the instruments that produced them, and this
 file is the map.

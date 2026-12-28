@@ -1,6 +1,6 @@
 # HI Grade™ Methodology
 
-**Document version 1.17.0 · December 27, 2026**
+**Document version 1.17.0 · December 28, 2026**
 
 HI Grade scores companies from 0 to 100 on how they treat people, from public records. 6 sources feed today's scores. There is no AI in the scoring, and no company can pay for a score or to change one.
 
@@ -18,7 +18,7 @@ We look for 16 signals. For the median company, only **4 of those 16** are measu
 
 ## The math
 
-    (H 50 + U 42 + M 49 + N 50 + 50) / 5 = 48        Coca-Cola, December 27, 2026
+    (H 50 + U 42 + M 49 + N 50 + 50) / 5 = 48        Coca-Cola, December 28, 2026
 
 Each letter is the average of that dimension's measured signals. The extra 50 keeps a score that rests on little data near the middle. If any measured dimension is under 42, the score is capped at 50. Fewer than two measured signals means no score.
 
@@ -30,7 +30,7 @@ A company makes the Balanced Board, and earns a Gold HI Grade, when all five dim
 
 | Source | Used for |
 |---|---|
-| SEC filings | Workers for its sales, worker pay, taxes paid, worker facts shared, filing record |
+| SEC filings | Workers for its sales, worker pay, taxes paid, worker facts shared, filing record. Shown, not scored: CEO pay, tax credits and government support |
 | OSHA Form 300A, 2024 | Worker injuries |
 | EPA Greenhouse Gas Reporting Program, 2023 | Greenhouse gases |
 | EPA Toxics Release Inventory, 2025 | Toxic releases |

@@ -179,9 +179,9 @@ def compute_human100():
     now = datetime.now(timezone.utc)
     metadata = {
         "name": "HUMAN 100 Index",
-        "description": "The top 100 most human-conscious public companies, ranked by HI Grade.",
+        "description": "The 100 highest scoring public companies with at least 3 measured signals.",
         "patent": "Patent Pending — Morf Innovations LLC",
-        "methodology": "HUMAN Grade Methodology Spec v1.0",
+        "methodology": "https://github.com/thehibalance/hi/blob/main/RUBRIC.md",
         "rebalance_date": now.strftime("%Y-%m-%d"),
         "rebalance_time": now.isoformat(),
         "total_eligible": len(eligible),

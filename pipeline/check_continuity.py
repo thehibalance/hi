@@ -26,7 +26,7 @@ SURFACES = [
     ("RUBRIC.md", r"Spec version: \*\*v([0-9.]+)\*\*", "RUBRIC header"),
     ("RUBRIC.md", r"Last updated:[^.]*\. Spec v([0-9.]+)", "RUBRIC footer"),
     ("docs/index.html", r"c\.spec_version \|\| '([0-9.]+)'", "site spec fallback"),
-    ("ios/HI/HI/AboutView.swift", r"Heartbeat\)\. Spec v([0-9.]+)\.", "iOS about screen"),
+    ("ios/HI/HI/AboutView.swift", r"60 or higher\. Spec v([0-9.]+)\.", "iOS about screen"),
     ("METHODOLOGY.md", r"\*\*Document version ([0-9.]+) ", "METHODOLOGY version line"),
     ("METHODOLOGY.md", r"\*\*HI Grade Methodology v([0-9.]+)\*\*", "METHODOLOGY footer"),
     # The extension states no spec version since 1.3.0: it computes nothing and shows what the API publishes.
