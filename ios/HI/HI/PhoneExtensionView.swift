@@ -147,6 +147,8 @@ struct PhoneExtensionView: View {
                     .background(Color.hiSystemBg)
                     .cornerRadius(16)
                     
+                    Disclaimer().padding(.horizontal, 8)
+                    
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal)

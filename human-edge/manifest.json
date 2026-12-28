@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "HI. \u2014 Human Intelligence Grade",
-  "version": "1.2.0",
-  "description": "See every company's HI Grade as you browse. Human vs AI balance. Zero AI. Zero tracking. Open source.",
+  "name": "HI. — Human Intelligence Grade",
+  "version": "1.3.0",
+  "description": "See a company's HI Grade as you browse, with the public records behind it. No AI in the scoring. No tracking. Open source.",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab"
   ],
   "host_permissions": [
     "https://api.thehibalance.org/*"
@@ -15,15 +16,12 @@
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "http://*/*",
+        "https://*/*"
       ],
       "js": [
-        "lib/db.js",
-        "lib/engine.js",
+        "card.js",
         "content.js"
-      ],
-      "css": [
-        "content.css"
       ],
       "run_at": "document_idle"
     }
@@ -41,16 +39,7 @@
       "128": "icons/icon-128.png",
       "32": "icons/icon-32.png"
     },
-    "default_title": "HI. \u2014 Human Intelligence Grade"
+    "default_title": "HI. — Human Intelligence Grade"
   },
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "icons/*"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
-    }
-  ]
+  "minimum_chrome_version": "102"
 }

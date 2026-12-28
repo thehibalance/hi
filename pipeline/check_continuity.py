@@ -26,14 +26,10 @@ SURFACES = [
     ("RUBRIC.md", r"Spec version: \*\*v([0-9.]+)\*\*", "RUBRIC header"),
     ("RUBRIC.md", r"Last updated:[^.]*\. Spec v([0-9.]+)", "RUBRIC footer"),
     ("docs/index.html", r"c\.spec_version \|\| '([0-9.]+)'", "site spec fallback"),
-    ("human-edge/content.js", r"Spec v([0-9.]+) &middot; 16 active", "extension badge"),
     ("ios/HI/HI/AboutView.swift", r"Heartbeat\)\. Spec v([0-9.]+)\.", "iOS about screen"),
     ("METHODOLOGY.md", r"\*\*Document version ([0-9.]+) ", "METHODOLOGY version line"),
     ("METHODOLOGY.md", r"\*\*HI Grade Methodology v([0-9.]+)\*\*", "METHODOLOGY footer"),
-    # The extension ships its own implementation of the Gold gates. Its banner claimed
-    # spec v1.2.0 for six releases because nothing checked this file.
-    ("human-edge/lib/engine.js", r"Filter Engine — v([0-9.]+)", "extension engine banner"),
-    ("human-edge/lib/engine.js", r"SPECIFICATION REFERENCE: HUMAN Methodology Spec v([0-9.]+)", "extension engine spec ref"),
+    # The extension states no spec version since 1.3.0: it computes nothing and shows what the API publishes.
     # v1.15.0: three claims about the CURRENT engine that no pattern above reached. The
     # v1.14.0 bump landed on all ten surfaces and a scan for leftover "1.13.0" then found
     # these, each asserting it described the current spec. Four other leftovers in RUBRIC.md

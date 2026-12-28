@@ -65,6 +65,7 @@ struct HomeView: View {
                         }
                     }
                     
+                    Disclaimer().padding(.horizontal, 24).padding(.top, 20)
                     Spacer(minLength: 40)
                 }
             }

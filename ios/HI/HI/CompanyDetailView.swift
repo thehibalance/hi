@@ -266,7 +266,7 @@ struct CompanyDetailView: View {
             if let s = c.data_sources, !s.isEmpty {
                 Text("Sources: " + s.joined(separator: ", "))
             }
-            Text("Scores are computed from public records. Not financial or legal advice.")
+            Disclaimer(company: c.name)
         }
         .font(.system(size: 11))
         .foregroundColor(.secondary)
@@ -277,6 +277,25 @@ struct CompanyDetailView: View {
 }
 
 // MARK: - Shared pieces
+
+/// The same words as the website and the browser extension.
+struct Disclaimer: View {
+    var company: String? = nil
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text("HI Grades are our opinion, based on public records and an open-source method. Records can be late, incomplete or wrong. Found a mistake? Email [hi@thehibalance.org](mailto:hi@thehibalance.org). Not financial, legal or investment advice.")
+            if let company {
+                Text("Not affiliated with or endorsed by \(company).")
+            }
+        }
+        .font(.system(size: 11))
+        .foregroundColor(.secondary)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+    }
+}
 
 struct ScoreBar: View {
     let value: Double

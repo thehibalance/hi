@@ -41,6 +41,7 @@ struct WatchlistView: View {
                         }.frame(maxWidth: .infinity).padding(.vertical, 40)
                     }
                 }
+                Section { Disclaimer().listRowBackground(Color.clear) }
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Watchlist")
