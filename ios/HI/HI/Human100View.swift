@@ -13,10 +13,13 @@ struct Human100View: View {
                 } else if entries.isEmpty {
                     Text("No data available.").foregroundColor(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    List(Array(entries.enumerated()), id: \.offset) { idx, entry in
-                        NavigationLink(value: companyFrom(entry)) {
-                            h100Row(rank: idx + 1, entry: entry)
+                    List {
+                        ForEach(Array(entries.enumerated()), id: \.offset) { idx, entry in
+                            NavigationLink(value: companyFrom(entry)) {
+                                h100Row(rank: idx + 1, entry: entry)
+                            }
                         }
+                        Disclaimer().padding(.vertical, 8).listRowSeparator(.hidden)
                     }.listStyle(.plain)
                 }
             }

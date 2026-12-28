@@ -973,7 +973,7 @@ SEARCH_ALIASES = {
     "windows": "microsoft", "xbox": "microsoft", "linkedin": "microsoft",
     "aws": "amazon", "alexa": "amazon", "kindle": "amazon", "prime": "amazon",
     "gmail": "alphabet", "chrome": "alphabet", "waymo": "alphabet",
-    "tesla": "tesla", "spacex": "tesla",
+    "tesla": "tesla",
     "tiktok": "bytedance",
     "snapchat": "snap",
     "uber eats": "uber",

@@ -70,6 +70,7 @@ struct NightlyPage<Page, Content: View>: View {
                         .font(.system(size: 14)).foregroundColor(.secondary)
                         .frame(maxWidth: .infinity).multilineTextAlignment(.center).padding(.vertical, 60)
                 }
+                Disclaimer().padding(.top, 8)
             }.padding()
         }
         .background(Color.hiBackground)
