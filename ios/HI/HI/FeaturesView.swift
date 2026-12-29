@@ -7,18 +7,18 @@ struct FeaturesView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("ON THE RECORD") {
+                Section {
                     NavigationLink { DeclineView() } label: {
-                        FeatureRow(icon: "exclamationmark.triangle.fill", title: "HUMAN Decline", desc: "Companies with a warning sign on record")
+                        FeatureRow(icon: "exclamationmark.triangle.fill", title: "HUMAN Decline", desc: "Companies with warning signs")
                     }
                     NavigationLink { PublicMoneyView() } label: {
-                        FeatureRow(icon: "building.columns.fill", title: "HUMAN Money", desc: "Federal contracts, tax credits and support")
-                    }
-                    NavigationLink { HeartbeatView() } label: {
-                        FeatureRow(icon: "heart.fill", title: "HUMAN Heartbeat", desc: "Late reports, corrections and score moves")
+                        FeatureRow(icon: "building.columns.fill", title: "HUMAN Money", desc: "Contracts and tax credits")
                     }
                     NavigationLink { WaveView() } label: {
-                        FeatureRow(icon: "chart.bar.xaxis", title: "HUMAN Wave", desc: "Pay, injuries and sales, by industry")
+                        FeatureRow(icon: "chart.bar.xaxis", title: "HUMAN Wave", desc: "Industries side by side")
+                    }
+                    NavigationLink { HeartbeatView() } label: {
+                        FeatureRow(icon: "heart.fill", title: "HUMAN Heartbeat", desc: "What happened, by date")
                     }
                 }
                 Section("PHONE EXTENSION") {
@@ -27,7 +27,7 @@ struct FeaturesView: View {
                     }
                 }
             }
-            .listStyle(.insetGrouped).navigationTitle("Features").navigationBarTitleDisplayMode(.large)
+            .listStyle(.insetGrouped).navigationTitle("HUMAN").navigationBarTitleDisplayMode(.large)
         }
     }
 }
@@ -103,6 +103,8 @@ struct StatRow: View {
 struct FactCard: View {
     let item: FactCompany
     let note: String
+    /// True on long lists: the facts open with a tap.
+    var folded = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -124,23 +126,37 @@ struct FactCard: View {
                 .background(Color(red: 0.929, green: 0.949, blue: 0.969))
             }
             .buttonStyle(.plain)
-            if let t = item.contract_text {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Federal contracts").font(.system(size: 13, weight: .bold)).foregroundColor(.hiNavy)
-                    Text(t).font(.system(size: 13)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-                    SourceLink(source: "USAspending.gov", url: item.url)
-                }.padding(14)
-                Divider()
-            }
-            ForEach(Array(item.facts.enumerated()), id: \.offset) { i, f in
-                if i > 0 { Divider() }
-                FactText(name: f.name, score: f.score, color: f.score.map { Color.hiScore($0) } ?? .secondary,
-                         text: f.text, source: f.source, url: f.url).padding(14)
+            if folded {
+                DisclosureGroup {
+                    facts
+                } label: {
+                    Text("See the facts").font(.system(size: 14, weight: .semibold)).foregroundColor(.hiNavy)
+                }
+                .padding(14)
+            } else {
+                facts
             }
         }
         .background(Color.hiSystemBg)
         .cornerRadius(12)
         .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
+    }
+
+    @ViewBuilder
+    private var facts: some View {
+        if let t = item.contract_text {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Federal contracts").font(.system(size: 13, weight: .bold)).foregroundColor(.hiNavy)
+                Text(t).font(.system(size: 13)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                SourceLink(source: "USAspending.gov", url: item.contract_url ?? item.url)
+            }.padding(14)
+            Divider()
+        }
+        ForEach(Array(item.facts.enumerated()), id: \.offset) { i, f in
+            if i > 0 { Divider() }
+            FactText(name: f.name, score: f.score, color: f.score.map { Color.hiScore($0) } ?? .secondary,
+                     text: f.text, source: f.source, url: f.url).padding(14)
+        }
     }
 }
 
@@ -198,45 +214,47 @@ struct DeclineView: View {
 
 struct PublicMoneyView: View {
     @Environment(APIService.self) var api
-    @State private var list = 0
+    @State private var show = "All"
 
     var body: some View {
         NightlyPage(
             title: "HUMAN Money",
-            intro: "What big companies get from the public, next to how they treat it. Nothing here is scored. State and city tax breaks and loans are not included yet, so a company not listed may still get public money.",
+            intro: "Which companies get $100 million or more a year in public money, and how they treat people. Contracts are payment for work. Tax credits lower a company's tax bill.",
             load: { await api.contracts() }
         ) { page in
-            Picker("List", selection: $list) {
-                Text("Federal contracts").tag(0)
-                Text("Tax credits and support").tag(1)
+            Picker("Show", selection: $show) {
+                ForEach(["All", "Contracts", "Tax credits", "Both"], id: \.self) { Text($0).tag($0) }
             }
             .pickerStyle(.segmented)
-            if list == 0 {
-                explain("Awarded $100 million or more in the last 12 months, and under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid.")
-                StatRow(stats: [
-                    ("\(page.companies.count)", "with a low mark"),
-                    ("\(page.checked ?? 0)", "big contractors checked"),
-                    (money(page.checked_total ?? 0), "their contracts, 12 months"),
-                ])
-                ForEach(page.companies) { c in
-                    FactCard(item: c, note: money(c.contracts ?? 0) + " in federal contracts")
-                }
-            } else {
-                explain("Companies whose own annual report shows $100 million or more a year, next to the income tax they paid.")
-                if let credits = page.credits, !credits.isEmpty {
-                    ForEach(credits) { c in
-                        FactCard(item: c, note: money(c.amount ?? 0) + " in a year")
-                    }
-                } else {
-                    explain("This list is written by the nightly update and is not available right now.")
-                }
+            let list = shown(page.money ?? [])
+            Text("\(list.count) companies").font(.system(size: 13)).foregroundColor(.secondary)
+            ForEach(list) { c in
+                FactCard(item: c, note: amounts(c), folded: true)
             }
+            Text("Nothing here is scored. We do not have state and city tax breaks, loans, or credits a company does not break out, so a company that is not listed may still get public money.")
+                .font(.system(size: 12)).foregroundColor(.secondary).lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    private func explain(_ text: String) -> some View {
-        Text(text).font(.system(size: 13)).foregroundColor(.secondary).lineSpacing(2)
-            .fixedSize(horizontal: false, vertical: true)
+    private func shown(_ all: [FactCompany]) -> [FactCompany] {
+        switch show {
+        case "Contracts":
+            return all.filter { ($0.contracts ?? 0) > 0 }.sorted { ($0.contracts ?? 0) > ($1.contracts ?? 0) }
+        case "Tax credits":
+            return all.filter { ($0.credits ?? 0) > 0 }.sorted { ($0.credits ?? 0) > ($1.credits ?? 0) }
+        case "Both":
+            return all.filter { ($0.contracts ?? 0) > 0 && ($0.credits ?? 0) > 0 }
+        default:
+            return all
+        }
+    }
+
+    private func amounts(_ c: FactCompany) -> String {
+        var parts: [String] = []
+        if let v = c.contracts, v > 0 { parts.append(money(v) + " in federal contracts") }
+        if let v = c.credits, v > 0 { parts.append(money(v) + " in tax credits and support") }
+        return parts.joined(separator: " · ")
     }
 
     private func money(_ v: Double) -> String {
