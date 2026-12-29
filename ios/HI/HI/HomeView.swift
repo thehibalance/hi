@@ -22,11 +22,6 @@ struct HomeView: View {
                             .foregroundColor(.hiNavy)
                             .multilineTextAlignment(.center)
                             .accessibilityAddTraits(.isHeader)
-                        Text("The first check before every decision.")
-                            .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(.top, 2)
                         
                         if let stats = api.stats {
                             Text("\(stats.graded_companies ?? 0) companies graded from public records")
