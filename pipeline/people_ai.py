@@ -115,7 +115,8 @@ def main():
     else:
         sec = json.load(open(HERE / "data/sec/all_companies.json"))
         m = {str(r.get("ticker")).upper(): r.get("m_signals") or {} for r in (sec.get("companies", []) if isinstance(sec, dict) else sec) if isinstance(r, dict)}
-        tags = {BUYBACK} | {x["revenue_concept"] for x in m.values() if x.get("revenue_concept") and x.get("revenue_source") == "SEC" and x.get("revenue_currency") == "USD"}
+        # Plain US-GAAP names only: "ifrs-full:Revenue" or "Revenues (10-K filed ...)" is not a frame, and one bad address stopped them all (2026-12-29).
+        tags = {BUYBACK} | {x["revenue_concept"] for x in m.values() if re.fullmatch(r"[A-Za-z]+", x.get("revenue_concept") or "") and x.get("revenue_source") == "SEC" and x.get("revenue_currency") == "USD"}
         rows, whose = {}, {}
         for t, c in ciks.items():
             whose.setdefault(c, []).append(t)
