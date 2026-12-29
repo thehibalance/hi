@@ -75,31 +75,36 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 .app-teaser{text-align:center;padding:40px;background:linear-gradient(135deg,var(--dark),#1a2a4a);border-radius:16px;margin-bottom:32px;color:var(--white)}.app-teaser h2{font-family:'DM Serif Display';font-size:28px;margin-bottom:8px}.app-teaser p{color:#8899AA;font-size:14px;margin-bottom:20px;line-height:1.6}
 .app-features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}.app-feat{text-align:center;padding:20px;background:var(--white);border-radius:12px;border:1px solid var(--light)}.app-feat-icon{font-size:36px;margin-bottom:10px}.app-feat-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}.app-feat-desc{font-size:12px;color:#666}
 @media(max-width:768px){.feature-grid,.price-grid,.app-features{grid-template-columns:1fr}.nav-links{gap:8px;flex-wrap:wrap}}
+.nav-dd-trigger,.nav-dd-item{background:none;border:0;font-family:inherit;text-align:left}.nav-dd-trigger{border-bottom:2px solid transparent}.nav-dropdown:focus-within .nav-dd-menu{display:block}.nav-links{gap:26px}.nav-link,.nav-dd-trigger{font-size:14px!important;font-weight:500!important;color:#B4C0CE!important}.nav-link.active,.nav-link:hover,.nav-dropdown:hover .nav-dd-trigger{color:#fff!important}.nav-dd-item{width:100%;padding:10px 20px;font-size:14px;font-weight:600;color:#fff}.nav-dd-item small,.mobile-menu small{display:block;font-size:13px;font-weight:400;color:#9FB0C3;margin-top:2px}.nav-links .nav-dd-menu{left:-20px;transform:none;min-width:260px}
+.seg{display:flex;justify-content:center;gap:6px;margin:0 auto 16px;padding:6px;background:#EEF2F6;border-radius:14px;max-width:560px}.seg button{flex:1;border:0;background:none;border-radius:10px;padding:13px 10px;font:inherit;font-size:15px;font-weight:600;color:#374151;cursor:pointer}.seg button span{font-weight:500;color:#5B6675;margin-left:3px}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}.seg button[aria-pressed=true] span{color:#C9D6E2}
+.money-row{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:6px}.money-amt{font-size:14px;color:#4B5563}.money-amt strong{font-size:17px;color:var(--navy)}.money-facts summary{padding:12px 20px;font-size:14px;font-weight:600;color:#2563A8;cursor:pointer}.money-facts[open] summary{border-bottom:1px solid #F1F3F6}.money-more{margin:28px auto 0;max-width:760px;font-size:14px;color:#4B5563;line-height:1.7}.money-more summary{cursor:pointer;font-weight:600;color:var(--navy)}
+@media(max-width:640px){.seg{flex-wrap:wrap}.seg button{flex:1 0 45%;padding:12px 8px}}
 .nav-burger{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;gap:5px}.nav-burger span{display:block;height:2px;width:24px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-burger.open span:nth-child(2){opacity:0}.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mobile-menu{display:none}.mobile-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:500 17px/1.3 inherit;font-family:inherit;font-size:17px;padding:12px 24px;cursor:pointer}.mobile-menu hr{border:0;border-top:1px solid #2a3f5f;margin:8px 24px}
+.mobile-menu{display:none}.mobile-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:500 17px/1.3 inherit;font-family:inherit;font-size:17px;padding:9px 24px;cursor:pointer}.mobile-menu hr{border:0;border-top:1px solid #2a3f5f;margin:8px 24px}
 @media(max-width:768px){nav{padding:8px 0}nav .nav-links{display:none}.nav-burger{display:flex}.nav-dropdown:hover .nav-dd-menu{display:none}.mobile-menu.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--dark);padding:10px 0 18px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;box-shadow:0 16px 32px rgba(0,0,0,.3)}}
 </style></head><body>
-<nav><div class="nav-inner"><div style="display:flex;align-items:center;gap:24px"><div class="nav-dropdown" style="padding:0"><span class="nav-brand" onclick="showPage('home')" style="position:relative;display:flex;align-items:center;gap:8px"><img src="/logo-512.png" alt="hi." style="height:32px;width:32px;border-radius:50%;object-fit:cover;background:white;padding:2px"></span><div class="nav-dd-menu" style="left:0;transform:none"><span class="nav-dd-item" onclick="showPage('app')">📱 App</span><span class="nav-dd-item" onclick="showPage('extension')">🌐 Extension</span><span class="nav-dd-item" onclick="showPage('api')">⚡ API</span></div></div><div class="nav-links">
-<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ HUMAN Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span><span class="nav-dd-item" onclick="showPage('compare')">⚖️ Compare two companies</span></div></div>
-<span class="nav-link" id="nav-methodology" onclick="showPage('methodology')">Methodology</span>
+<nav><div class="nav-inner"><div style="display:flex;align-items:center;gap:28px"><span class="nav-brand" onclick="showPage('home')" style="display:flex;align-items:center"><img src="/logo-512.png" alt="hi. home" style="height:32px;width:32px;border-radius:50%;object-fit:cover;background:white;padding:2px"></span><div class="nav-links">
+<div class="nav-dropdown"><button type="button" class="nav-dd-trigger" aria-haspopup="true">HUMAN ▾</button><div class="nav-dd-menu"><button type="button" class="nav-dd-item" onclick="showPage('human100')">HUMAN 100<small>The highest scoring companies</small></button><button type="button" class="nav-dd-item" onclick="showPage('decline')">HUMAN Decline<small>Companies with warning signs</small></button><button type="button" class="nav-dd-item" onclick="showPage('contracts')">HUMAN Money<small>Contracts and tax credits</small></button><button type="button" class="nav-dd-item" onclick="showPage('wave')">HUMAN Wave<small>Industries side by side</small></button><button type="button" class="nav-dd-item" onclick="showPage('heartbeat')">HUMAN Heartbeat<small>What happened, by date</small></button><button type="button" class="nav-dd-item" onclick="showPage('compare')">Compare<small>Two companies side by side</small></button></div></div>
+<div class="nav-dropdown"><button type="button" class="nav-dd-trigger" aria-haspopup="true">Get HI Grade ▾</button><div class="nav-dd-menu"><button type="button" class="nav-dd-item" onclick="showPage('app')">iPhone app<small>Look up a company anywhere</small></button><button type="button" class="nav-dd-item" onclick="showPage('extension')">Browser extension<small>See the grade as you browse</small></button><button type="button" class="nav-dd-item" onclick="showPage('api')">For developers<small>Free data for your own project</small></button></div></div>
+<span class="nav-link" id="nav-methodology" onclick="showPage('methodology')">How it works</span>
 <span class="nav-link" id="nav-sources" onclick="showPage('sources')">Sources</span>
-
 <span class="nav-link" id="nav-about" onclick="showPage('about')">About</span>
 <span class="nav-link" id="nav-contact" onclick="showPage('contact')">Say hi</span>
 </div></div><span class="nav-tagline">HUMAN KIND?</span><button type="button" id="navBurger" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
 <div id="mobileMenu" class="mobile-menu">
-<button type="button" onclick="showPage('human100')">HUMAN 100</button><button type="button" onclick="showPage('decline')">HUMAN Decline</button><button type="button" onclick="showPage('heartbeat')">HUMAN Heartbeat</button><button type="button" onclick="showPage('genome')">HUMAN Genome</button><button type="button" onclick="showPage('wave')">HUMAN Wave</button><button type="button" onclick="showPage('contracts')">HUMAN Money</button><button type="button" onclick="showPage('consciousness')">HUMAN Consciousness</button><button type="button" onclick="showPage('compare')">Compare two companies</button>
+<button type="button" onclick="showPage('human100')">HUMAN 100<small>The highest scoring companies</small></button><button type="button" onclick="showPage('decline')">HUMAN Decline<small>Companies with warning signs</small></button><button type="button" onclick="showPage('contracts')">HUMAN Money<small>Contracts and tax credits</small></button><button type="button" onclick="showPage('wave')">HUMAN Wave<small>Industries side by side</small></button><button type="button" onclick="showPage('heartbeat')">HUMAN Heartbeat<small>What happened, by date</small></button><button type="button" onclick="showPage('compare')">Compare<small>Two companies side by side</small></button>
 <hr>
-<button type="button" onclick="showPage('methodology')">Methodology</button><button type="button" onclick="showPage('sources')">Sources</button><button type="button" onclick="showPage('about')">About</button><button type="button" onclick="showPage('contact')">Say hi</button>
+<button type="button" onclick="showPage('app')">iPhone app</button><button type="button" onclick="showPage('extension')">Browser extension</button><button type="button" onclick="showPage('api')">For developers</button>
 <hr>
-<button type="button" onclick="showPage('app')">iPhone app</button><button type="button" onclick="showPage('extension')">Browser extension</button><button type="button" onclick="showPage('api')">API</button>
+<button type="button" onclick="showPage('methodology')">How it works</button><button type="button" onclick="showPage('sources')">Sources</button><button type="button" onclick="showPage('about')">About</button><button type="button" onclick="showPage('contact')">Say hi</button>
 </div></nav>
 <script>
-// One menu button on phones (2026-12-29). The hover menus above do not open on a touch screen.
+// One menu button on phones (2026-12-29). The menus above open on hover, and with a click or the keyboard.
+document.querySelectorAll('.nav-dd-item').forEach(function(x){x.addEventListener('click',function(){x.blur();var m=x.parentNode;m.style.display='none';setTimeout(function(){m.style.display=''},300)})});
 (function(){var b=document.getElementById('navBurger'),m=document.getElementById('mobileMenu');
 function set(o){m.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
 b.addEventListener('click',function(){set(!m.classList.contains('open'))});
-m.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')set(false)});
+m.addEventListener('click',function(e){if(e.target.closest('button'))set(false)});
 document.addEventListener('click',function(e){if(!e.target.closest('nav'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
 })();
@@ -436,16 +441,11 @@ body:has(#page-home:not(.hidden)) .newsletter-signup{display:none}
 <div id="page-contracts" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
 <div class="subpage">
 <h1 class="section-title" style="font-size:36px">🏛️ HUMAN Money</h1>
-<p class="subpage-sub">What big companies get from the public, next to how they treat it.</p>
-<div class="about-card" style="border-left:4px solid #C49B20;padding:20px;margin-bottom:24px">
-<p style="color:#444;line-height:1.7;margin:0"><strong>Federal contracts</strong> lists companies awarded $100 million or more in the last 12 months that score under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid. Contracts are payment for goods and services, not aid. <strong>Tax credits and support</strong> lists companies whose own annual report shows $100 million or more a year, next to the income tax they paid. Nothing here is scored, and a low mark covers the whole company. Missing so far: state and city tax breaks, loans, and credits a company does not break out, so a company not listed may still get public money.</p>
-</div>
-<div id="moneyTabs" style="display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap;justify-content:center"></div>
-<div id="moneyContracts">
-<div id="contractsStats" style="display:flex;gap:16px;margin:20px 0;flex-wrap:wrap;justify-content:center"></div>
-<div id="contractsList" style="margin-top:24px"><div style="text-align:center;color:var(--muted);padding:40px">Loading...</div></div>
-</div>
-<div id="moneyCredits" class="hidden"></div>
+<p class="subpage-sub">Which companies get $100 million or more a year in public money, and how they treat people.</p>
+<div id="moneyTabs" class="seg" role="group" aria-label="Show"></div>
+<div id="moneyLine" style="text-align:center;font-size:14px;color:#4B5563;line-height:1.6;max-width:640px;margin:0 auto 24px"></div>
+<div id="contractsList"><div style="text-align:center;color:var(--muted);padding:40px">Loading...</div></div>
+<details class="money-more"><summary>What this list shows and leaves out</summary><p>Contracts are the federal awards on USAspending.gov in the last 12 months. Tax credits and support come from the company’s own annual report. Nothing here is scored. A number next to a fact is that signal’s score, and it covers the whole company. We do not have state and city tax breaks, loans, or credits a company does not break out, so a company that is not listed may still get public money.</p></details>
 </div>
 </div>
 <div id="page-genome" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
@@ -1474,28 +1474,31 @@ window.addEventListener('hashchange', _hashRoute);
   async function contracts() {
     try {
       var P = await get('contracts'), B = function (v) { return v >= 1e9 ? '$' + (v / 1e9).toFixed(1) + 'B' : '$' + Math.round(v / 1e6) + 'M'; };
-      el('contractsStats').innerHTML = stat(P.companies.length, 'With a low mark') + stat(P.checked, 'Big contractors checked') + stat(B(P.checked_total), 'Their federal contracts, 12 months');
-      el('contractsList').innerHTML = P.companies.map(function (c) {
-        return '<div class="dc"><div ' + open(c).replace('hp-co', 'hp-co dc-head') + '><div style="flex:1;min-width:0"><div class="dc-name">' + X(c.company) + '</div>' +
-          '<div class="dc-sub">' + (c.industry_group ? X(c.industry_group) + ' · ' : '') + '<strong style="color:var(--navy)">' + B(c.contracts) + ' in federal contracts</strong></div></div>' +
-          '<div class="dc-score" style="color:' + sc(c.composite) + '">' + c.composite + '<span>HI GRADE</span></div></div>' +
-          '<div class="dc-row"><div class="dc-sig">Federal contracts</div><div class="dc-fact">' + X(c.contract_text) + ' <span style="font-size:11px;white-space:nowrap">' + link(c.url, 'USAspending.gov') + '</span></div></div>' +
-          c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig"><span class="dc-num">' + Math.round(f.score) + '</span>' + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</div>';
-      }).join('') || note('No company matches right now.');
-      var CR = P.credits || [], tab = function (k) {
-        el('moneyTabs').innerHTML = btn('hp-mt', 'contracts', 'Federal contracts ' + P.companies.length, k === 'contracts') + btn('hp-mt', 'credits', 'Tax credits and support ' + CR.length, k === 'credits');
-        el('moneyContracts').className = k === 'contracts' ? '' : 'hidden'; el('moneyCredits').className = k === 'credits' ? '' : 'hidden';
+      var M = P.money || [], F = 'all', N = 25;
+      if (!M.length) throw new Error('no list');
+      var KIND = {
+        all: ['All', function () { return true; }, 'Contracts are payment for work. Tax credits lower a company\u2019s tax bill.'],
+        contracts: ['Contracts', function (c) { return c.contracts; }, 'The government pays these companies for goods and services. This is not aid.'],
+        credits: ['Tax credits', function (c) { return c.credits; }, 'These lower a company\u2019s tax bill, or are government support it reports.'],
+        both: ['Both', function (c) { return c.contracts && c.credits; }, 'These companies get large contracts and large tax credits.']
       };
-      if (CR.length) {
-        el('moneyCredits').innerHTML = CR.map(function (c) {
+      var draw = function () {
+        var list = M.filter(KIND[F][1]).sort(function (a, b) { return F === 'credits' ? b.credits - a.credits : F === 'contracts' ? b.contracts - a.contracts : (b.contracts + b.credits) - (a.contracts + a.credits); });
+        el('moneyTabs').innerHTML = Object.keys(KIND).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === F) + '">' + KIND[k][0] + ' <span>' + M.filter(KIND[k][1]).length + '</span></button>'; }).join('');
+        el('moneyLine').textContent = KIND[F][2];
+        el('contractsList').innerHTML = list.slice(0, N).map(function (c) {
+          var amt = function (v, l) { return v ? '<div class="money-amt"><strong>' + B(v) + '</strong> ' + l + '</div>' : ''; };
           return '<div class="dc"><div ' + open(c).replace('hp-co', 'hp-co dc-head') + '><div style="flex:1;min-width:0"><div class="dc-name">' + X(c.company) + '</div>' +
-            '<div class="dc-sub">' + (c.industry_group ? X(c.industry_group) + ' · ' : '') + '<strong style="color:var(--navy)">' + B(c.amount) + ' in a year</strong></div></div>' +
+            '<div class="money-row">' + amt(c.contracts, 'in federal contracts') + amt(c.credits, 'in tax credits and support') + '</div></div>' +
             '<div class="dc-score" style="color:' + sc(c.composite) + '">' + c.composite + '<span>HI GRADE</span></div></div>' +
-            c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig">' + (f.score == null ? '' : '<span class="dc-num" style="background:#EEF1F5;color:' + sc(f.score) + '">' + Math.round(f.score) + '</span>') + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</div>';
-        }).join('');
-        tab('contracts');
-        el('moneyTabs').addEventListener('click', function (e) { var t = e.target.closest('.hp-mt'); if (t) tab(t.getAttribute('data-k')); });
-      }
+            '<details class="money-facts"><summary>See the facts</summary>' +
+            (c.contract_text ? '<div class="dc-row"><div class="dc-sig">Federal contracts</div><div class="dc-fact">' + X(c.contract_text) + ' <span style="font-size:11px;white-space:nowrap">' + link(c.contract_url, 'USAspending.gov') + '</span></div></div>' : '') +
+            c.facts.map(function (f) { return '<div class="dc-row"><div class="dc-sig">' + (f.score == null ? '' : '<span class="dc-num" style="background:#EEF1F5;color:' + sc(f.score) + '">' + Math.round(f.score) + '</span>') + X(f.name) + '</div><div class="dc-fact">' + X(f.text) + ' <span style="font-size:11px;white-space:nowrap">' + link(f.url, f.source) + '</span></div></div>'; }).join('') + '</details></div>';
+        }).join('') + (list.length > N ? '<div style="text-align:center;margin-top:16px"><button type="button" id="moneyMore" style="padding:12px 24px;border:1px solid #ddd;border-radius:8px;background:white;font-weight:600;font-size:14px;cursor:pointer">Show more (' + (list.length - N) + ')</button></div>' : '');
+      };
+      el('moneyTabs').addEventListener('click', function (e) { var t = e.target.closest('button'); if (t) { F = t.getAttribute('data-k'); N = 25; draw(); } });
+      el('contractsList').addEventListener('click', function (e) { if (e.target.id === 'moneyMore') { N += 25; draw(); } });
+      draw();
     } catch (e) { el('contractsList').innerHTML = note('This list is written by the nightly update and is not available right now.'); }
   }
 
