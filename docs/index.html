@@ -80,7 +80,7 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 @media(max-width:768px){nav{padding:8px 0}nav .nav-links{display:none}.nav-burger{display:flex}.nav-dropdown:hover .nav-dd-menu{display:none}.mobile-menu.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--dark);padding:10px 0 18px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;box-shadow:0 16px 32px rgba(0,0,0,.3)}}
 </style></head><body>
 <nav><div class="nav-inner"><div style="display:flex;align-items:center;gap:24px"><div class="nav-dropdown" style="padding:0"><span class="nav-brand" onclick="showPage('home')" style="position:relative;display:flex;align-items:center;gap:8px"><img src="/logo-512.png" alt="hi." style="height:32px;width:32px;border-radius:50%;object-fit:cover;background:white;padding:2px"></span><div class="nav-dd-menu" style="left:0;transform:none"><span class="nav-dd-item" onclick="showPage('app')">📱 App</span><span class="nav-dd-item" onclick="showPage('extension')">🌐 Extension</span><span class="nav-dd-item" onclick="showPage('api')">⚡ API</span></div></div><div class="nav-links">
-<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ HUMAN Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span></div></div>
+<span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ HUMAN Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span><span class="nav-dd-item" onclick="showPage('compare')">⚖️ Compare two companies</span></div></div>
 <span class="nav-link" id="nav-methodology" onclick="showPage('methodology')">Methodology</span>
 <span class="nav-link" id="nav-sources" onclick="showPage('sources')">Sources</span>
 
@@ -88,7 +88,7 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 <span class="nav-link" id="nav-contact" onclick="showPage('contact')">Say hi</span>
 </div></div><span class="nav-tagline">HUMAN KIND?</span><button type="button" id="navBurger" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
 <div id="mobileMenu" class="mobile-menu">
-<button type="button" onclick="showPage('human100')">HUMAN 100</button><button type="button" onclick="showPage('decline')">HUMAN Decline</button><button type="button" onclick="showPage('heartbeat')">HUMAN Heartbeat</button><button type="button" onclick="showPage('genome')">HUMAN Genome</button><button type="button" onclick="showPage('wave')">HUMAN Wave</button><button type="button" onclick="showPage('contracts')">HUMAN Money</button><button type="button" onclick="showPage('consciousness')">HUMAN Consciousness</button>
+<button type="button" onclick="showPage('human100')">HUMAN 100</button><button type="button" onclick="showPage('decline')">HUMAN Decline</button><button type="button" onclick="showPage('heartbeat')">HUMAN Heartbeat</button><button type="button" onclick="showPage('genome')">HUMAN Genome</button><button type="button" onclick="showPage('wave')">HUMAN Wave</button><button type="button" onclick="showPage('contracts')">HUMAN Money</button><button type="button" onclick="showPage('consciousness')">HUMAN Consciousness</button><button type="button" onclick="showPage('compare')">Compare two companies</button>
 <hr>
 <button type="button" onclick="showPage('methodology')">Methodology</button><button type="button" onclick="showPage('sources')">Sources</button><button type="button" onclick="showPage('about')">About</button><button type="button" onclick="showPage('contact')">Say hi</button>
 <hr>
@@ -106,78 +106,48 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 </script>
 <div id="page-home" class="page" style="max-width:960px;margin:0 auto;padding:0 24px">
 
-<!-- Hero 2026-12-29: logo, what it does, search. The stats row, the countdown and the rotating card are gone. -->
+<!-- Home 2026-12-29: one screen. Logo, what it does, search, when to use it, where else to get it. -->
 <style>
-.home-hero{text-align:center;padding:56px 0 32px}
-.home-logo{display:block;height:330px;width:330px;margin:-57px auto -81px;pointer-events:none}
-.home-hero h1{font-family:'DM Serif Display';font-weight:400;font-size:46px;line-height:1.15;letter-spacing:-0.5px;color:var(--navy);margin:36px auto 0;max-width:680px}
-.home-note{text-align:center;font-size:14px;color:var(--muted);margin:22px 0 0;min-height:21px}
-.ex-pill{display:inline-block;padding:8px 16px;margin:4px;font-size:14px;color:var(--navy);background:#F1F4F8;border-radius:20px;cursor:pointer;font-weight:600;transition:all .15s}.ex-pill:hover{background:var(--navy);color:#fff}
-@media(max-width:768px){.home-hero{padding:36px 0 24px}.home-logo{height:250px;width:250px;margin:-43px auto -61px}.home-hero h1{font-size:34px}}
+#page-home{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 63px);min-height:calc(100dvh - 63px);padding-top:20px!important;padding-bottom:24px!important}#page-home.hidden{display:none}
+.home-logo{display:block;height:250px;width:250px;margin:-43px auto -61px;pointer-events:none}
+#page-home h1{font-family:'DM Serif Display';font-weight:400;font-size:44px;line-height:1.15;letter-spacing:-0.5px;color:var(--navy);margin:26px auto 24px;max-width:680px;text-align:center;text-wrap:balance}
+.home-search{width:100%;max-width:640px;margin:0 auto;position:relative}
+.home-try{text-align:center;margin:14px auto 0;font-size:14px;color:#4B5563}
+.ex-pill{display:inline-block;padding:7px 14px;margin:3px;font-size:14px;color:var(--navy);background:#F1F4F8;border-radius:20px;cursor:pointer;font-weight:600;transition:all .15s}.ex-pill:hover{background:var(--navy);color:#fff}
+.home-note{text-align:center;font-size:14px;color:#4B5563;margin:14px 0 0;min-height:21px}
+.home-uses{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:34px 0 0;padding:26px 0;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB}
+.home-uses h2{font-size:16px;font-weight:700;color:var(--navy);margin:0 0 4px}.home-uses p{font-size:14px;line-height:1.5;color:#4B5563;margin:0}
+.home-get{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;margin:18px 0 0}
+.home-link{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:#2563A8;cursor:pointer;text-decoration:none}.home-link:hover{text-decoration:underline}
+@media(min-width:769px) and (max-height:740px){.home-logo{height:200px;width:200px;margin:-34px auto -49px}#page-home h1{font-size:38px;margin:18px auto 18px}.home-uses{margin-top:22px;padding:18px 0}.home-get{margin-top:12px}}
+body:has(#page-home:not(.hidden)) .newsletter-signup{display:none}
+@media(max-width:768px){#page-home{justify-content:flex-start;padding-top:18px!important}.home-logo{height:170px;width:170px;margin:-29px auto -42px}#page-home h1{font-size:29px;margin:16px auto 16px}#page-home .search-input{padding:16px 20px!important}.home-uses{grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:20px;padding:18px 0}.home-uses h2{font-size:15px}.home-get{margin-top:10px;gap:0 22px}.ex-pill.wide{display:none}}
 </style>
-<div class="home-hero"><img class="home-logo" src="/logo-512.png" alt="hi."><h1>See how a company treats people.</h1></div>
-
-<!-- Search -->
-<div style="max-width:640px;margin:0 auto 16px;position:relative">
-<input class="search-input" id="searchInput" placeholder="Search any company" aria-label="Search any company" oninput="doSearch(this.value)" style="padding:22px 28px;font-size:18px;border-radius:18px">
+<img class="home-logo" src="/logo-512.png" alt="hi.">
+<h1>See how a company treats people.</h1>
+<div class="home-search">
+<input class="search-input" id="searchInput" placeholder="Search any company" aria-label="Search any company" oninput="doSearch(this.value)" style="padding:20px 26px;font-size:18px;border-radius:18px">
 <div class="search-results" id="searchResults"></div>
 </div>
-<div style="text-align:center;max-width:700px;margin:0 auto">
+<div class="home-try">Try
 <span class="ex-pill" onclick="loadC('KO','Coca-Cola Company')">Coca-Cola</span>
 <span class="ex-pill" onclick="loadC('COST','Costco Wholesale Corporation')">Costco</span>
-<span class="ex-pill" onclick="loadC('JNJ','Johnson &amp; Johnson')">J&amp;J</span>
-<span class="ex-pill" onclick="loadC('META','Meta Platforms, Inc.')">Meta</span>
 <span class="ex-pill" onclick="loadC('SBUX','Starbucks Corporation')">Starbucks</span>
+<span class="ex-pill wide" onclick="loadC('JNJ','Johnson &amp; Johnson')">J&amp;J</span>
+<span class="ex-pill wide" onclick="loadC('META','Meta Platforms, Inc.')">Meta</span>
 </div>
-<p class="home-note" id="homeNote">Graded from public records. Updated daily.</p>
-
-<!-- Compare prompts -->
-<div style="text-align:center;max-width:700px;margin:56px auto 72px;padding:0 20px">
-<div style="font-size:15px;color:#4B5563;margin-bottom:8px">Or compare two companies</div>
-<!-- 2026-10-30: every side of a pill must be public, in the index, and Strong. The two
-     pills removed here each passed '' as a ticker: Patagonia (Balanced Board's sole member,
-     Strong 14/18 but its U dimension and both H scores come from hand-authored dicts) and
-     Samsung Electronics (a seed row still labelled "Estimated from public reporting", a
-     vocabulary v1.15.0 retired). Both rendered as comparable. Nike keeps no pill because the
-     index holds no Strong apparel peer — VFC is Partial 4, LULU/COLM/DECK Limited 2. -->
-<span class="cmp-pill" onclick="quickCompare('AAPL','Apple Inc.','MSFT','Microsoft Corporation')">Apple vs Microsoft</span>
-<span class="cmp-pill" onclick="quickCompare('COST','Costco Wholesale Corporation','WMT','Walmart Inc.')">Costco vs Walmart</span>
-<span class="cmp-pill" onclick="quickCompare('KO','Coca-Cola Company','PEP','PepsiCo, Inc.')">Coke vs Pepsi</span>
-<span class="cmp-pill" onclick="showPage('compare')">Pick your own</span>
+<p class="home-note"><span id="homeNote">Companies graded 0 to 100 from public records.</span> <button type="button" class="home-link" onclick="showPage('methodology')">How it works</button></p>
+<div class="home-uses">
+<div><h2>Before you buy</h2><p>See how the company treats the people behind the product.</p></div>
+<div><h2>Before you work</h2><p>Check pay, injuries and job cuts before the interview.</p></div>
+<div><h2>Before you invest</h2><p>Know what your money is supporting.</p></div>
+<div><h2>Before you recommend</h2><p>Check the facts before you vouch for a brand.</p></div>
 </div>
-<style>.cmp-pill{display:inline-block;padding:8px 16px;margin:4px;font-size:14px;color:#4B5563;background:transparent;border:1px solid #E0E0E0;border-radius:20px;cursor:pointer;font-weight:500;transition:all .15s}.cmp-pill:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-1px)}</style>
-
-<!-- Gold ticker -->
-<div id="goldLabel" style="text-align:center;margin-bottom:10px"><div style="font-size:13px;font-weight:800;color:var(--navy);letter-spacing:3px;font-family:SFMono-Regular,Menlo,Consolas,monospace;margin-bottom:2px">BALANCED BOARD™</div><div style="font-size:9px;font-weight:500;color:var(--muted);letter-spacing:2px;text-transform:uppercase">All 5 HUMAN dimensions ≥ 60</div></div>
-<div id="hiBalancedTicker" style="overflow:hidden;white-space:nowrap;padding:14px 0;margin-bottom:80px;border-top:1px solid #1B3A5C;border-bottom:1px solid #1B3A5C;background:#FAFBFC"><div id="tickerContent" style="display:inline-block;animation:ticker 60s linear infinite"></div></div>
-<style>@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style>
-
-
-<!-- HUMAN dimensions teaser -->
-<div class="about-card" style="margin-bottom:24px"><h3 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:12px">💡 The First Check</h3><p style="font-size:15px;color:#444;line-height:1.7;margin-bottom:10px">For centuries, we've made decisions through four filters: cost, time, convenience, risk. HI Grade adds the missing one — <strong>human intelligence</strong>: how a company treats people. Measured in public data, with the coverage shown.</p><p style="font-style:italic;color:var(--navy);font-weight:600;margin-bottom:0">Human kind? Now you can find out.</p></div>
-
-<div class="about-card" style="margin-bottom:32px"><h3 style="font-family:'DM Serif Display';font-size:24px;color:var(--navy);margin-bottom:16px">What HI Grade does for you</h3><div style="display:flex;flex-direction:column;gap:16px;margin-top:8px"><div><strong style="color:var(--navy)">🛒 Before you buy.</strong> <span style="color:#444;font-size:14px">Search a brand. See how the company treats the people behind the product.</span></div><div><strong style="color:var(--navy)">💼 Before you work.</strong> <span style="color:#444;font-size:14px">Look up the company before the interview. See worker pay, injuries and what the company says about its people.</span></div><div><strong style="color:var(--navy)">📈 Before you invest.</strong> <span style="color:#444;font-size:14px">Know what you're funding. Look up the companies in your fund and see how they treat people.</span></div><div><strong style="color:var(--navy)">🤝 Before you recommend.</strong> <span style="color:#444;font-size:14px">Don't vouch for a brand you haven't checked. Ask <em>Human kind?</em> before your reputation is on it.</span></div></div></div>
-
-
-
-
-
-
-
-<div style="text-align:center;margin-bottom:80px"><span onclick="showPage('methodology')" style="font-size:13px;color:var(--sky);font-weight:600;cursor:pointer">How does HI Grade work? →</span></div>
-
-<!-- Apps row -->
-<div style="text-align:center;margin-bottom:16px"><div style="font-size:10px;font-weight:600;color:var(--muted);letter-spacing:3px;text-transform:uppercase">Take HI Grade Anywhere</div></div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:80px">
-<div style="padding:24px 16px;text-align:center;background:var(--white);border:1px solid var(--light);border-radius:14px;cursor:pointer;transition:all .2s" onclick="showPage('extension')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.06)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'"><div style="font-size:32px;margin-bottom:8px">🌐</div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Browser Extension</div><div style="font-size:11px;color:var(--muted)">Chrome & Edge — See HI Grades</div></div>
-<div style="padding:24px 16px;text-align:center;background:var(--white);border:1px solid var(--light);border-radius:14px;cursor:pointer;transition:all .2s" onclick="window.open('https://apps.apple.com/app/hi/id6761270596','_blank')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.06)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'"><div style="font-size:32px;margin-bottom:8px">🍎</div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">iOS App</div><div style="font-size:11px;color:var(--muted)">HI Grade in your pocket</div></div>
-<div style="padding:24px 16px;text-align:center;background:var(--white);border:1px solid var(--light);border-radius:14px;cursor:pointer;transition:all .2s" onclick="showPage('api')" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.06)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'"><div style="font-size:32px;margin-bottom:8px">⚡</div><div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">Free API</div><div style="font-size:11px;color:var(--muted)">Build with HI Grade</div></div>
+<div class="home-get">
+<button type="button" class="home-link" onclick="showPage('app')">Get the iPhone app</button>
+<button type="button" class="home-link" onclick="showPage('extension')">Add it to your browser</button>
+<button type="button" class="home-link" onclick="showPage('api')">For developers</button>
 </div>
-
-
-
-
-
 </div>
 <div id="page-detail" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px"><div class="detail" id="detailContent"></div></div>
 <div id="page-extension" class="page hidden" style="max-width:1100px;margin:0 auto;padding:0 24px">
@@ -671,7 +641,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 <!-- KNOWN GAPS PAGE -->
 
 <!-- NEWSLETTER SIGNUP -->
-<section style="background:var(--light);padding:60px 24px;text-align:center">
+<section class="newsletter-signup" style="background:var(--light);padding:60px 24px;text-align:center">
   <div style="max-width:640px;margin:0 auto">
     <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
     <form action="https://app.kit.com/forms/9629576/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9629576" data-uid="69fdc3a00c" data-format="inline" data-version="5" style="background-color:transparent;border-radius:0px" min-width="400 500 600 700 800">
@@ -714,9 +684,8 @@ function hiE(size){var s=size||18;return'<span style="display:inline-flex;align-
 function esc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
 function getSatire(c){if(c.satire)return c.satire;var s=c.composite||0;if(c.gold||c.hi_balanced)return"Strict HUMAN Verified. All five dimensions scored 60+ with real data.";if(s>=hiT)return"Almost gold. The humans are still in charge here.";if(s>=60)return"Close to gold. Most dimensions are holding.";return"DON'T PANIC. But maybe start asking questions."}
 let stats=null,pulse=null;
-async function init(){try{var sr=await fetch(API+'/api/v1/stats');stats=await sr.json();console.log('HI. loaded:',stats.total_companies,'companies');renderHome();loadBalancedTicker();loadHuman100();loadConsciousness();loadConsciousnessExample();console.log('API loaded: '+stats.total_companies+' companies')}catch(e){console.log('HI. init error:',e);console.log('API offline')}}
-async function loadBalancedTicker(){try{var r=await fetch(API+'/api/v1/grades/top?limit=100');var d=await r.json();var list=(d.results||d).filter(function(c){return (c.gold||c.hi_balanced)});if(!list.length||list.length<1){document.getElementById('hiBalancedTicker').style.display='none';var gl=document.getElementById('goldLabel');if(gl)gl.style.display='none';return}var seen={};list=list.filter(function(c){if(seen[c.company])return false;seen[c.company]=true;return true});var items=list.map(function(c){var sym=(c.ticker||c.company.split(' ')[0]).toUpperCase().substring(0,5);return'<span style="display:inline-flex;align-items:center;gap:8px;margin:0 28px;cursor:pointer;font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.5px" onclick="loadC(\''+esc(c.ticker||'')+'\',\''+esc(c.company)+'\')"><span style="color:var(--muted);font-weight:600">'+sym+'</span><span style="color:var(--navy);font-weight:800">'+Math.round(c.composite)+'</span><span style="color:#16A34A;font-size:10px">\u25b4</span></span>'}).join('');var reps=Math.max(2,Math.ceil(8/list.length));var all='';for(var i=0;i<reps;i++)all+=items;document.getElementById('tickerContent').innerHTML=all}catch(e){console.log('Ticker error:',e)}}
-function renderHome(){if(stats){if(stats.hi_balanced_threshold)hiT=stats.hi_balanced_threshold;var hn=document.getElementById('homeNote');if(hn&&stats.graded_companies)hn.textContent=stats.graded_companies+' companies graded from public records. Updated daily.';var td=document.getElementById('thresholdDisplay');if(td&&stats.hi_balanced_threshold)td.textContent=Math.round(stats.hi_balanced_threshold);var tb=document.getElementById('homeThresholdBig');if(tb&&stats.hi_balanced_threshold)tb.textContent=Math.round(stats.hi_balanced_threshold)}}
+async function init(){try{var sr=await fetch(API+'/api/v1/stats');stats=await sr.json();console.log('HI. loaded:',stats.total_companies,'companies');renderHome();loadHuman100();loadConsciousness();loadConsciousnessExample();console.log('API loaded: '+stats.total_companies+' companies')}catch(e){console.log('HI. init error:',e);console.log('API offline')}}
+function renderHome(){if(stats){if(stats.hi_balanced_threshold)hiT=stats.hi_balanced_threshold;var hn=document.getElementById('homeNote');if(hn&&stats.graded_companies)hn.textContent=stats.graded_companies+' companies graded 0 to 100 from public records.';var td=document.getElementById('thresholdDisplay');if(td&&stats.hi_balanced_threshold)td.textContent=Math.round(stats.hi_balanced_threshold);var tb=document.getElementById('homeThresholdBig');if(tb&&stats.hi_balanced_threshold)tb.textContent=Math.round(stats.hi_balanced_threshold)}}
 // An ungraded company shows its status, never a number (2026-12-25).
 function hasGrade(c){return c.composite!=null&&(c.grade_status||'graded')==='graded'}
 function gradeWord(c){return c.grade_status==='not_yet_graded'?'Not yet graded':'Not enough data yet'}
