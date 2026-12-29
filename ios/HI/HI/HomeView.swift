@@ -15,19 +15,21 @@ struct HomeView: View {
                         Image("hi-logo")
                             .resizable()
                             .scaledToFit()
-                            .frame(height: 80)
+                            .frame(height: 120)
                         
-                        Text("Human kind?")
-                            .font(.system(size: 15, weight: .medium))
-                            .foregroundColor(.hiGold)
+                        Text("See how a company treats people.")
+                            .font(.system(size: 22, weight: .regular, design: .serif))
+                            .foregroundColor(.hiNavy)
+                            .multilineTextAlignment(.center)
+                            .accessibilityAddTraits(.isHeader)
                         Text("The first check before every decision.")
-                            .font(.system(size: 12, weight: .regular))
+                            .font(.system(size: 14, weight: .regular))
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.top, 2)
                         
                         if let stats = api.stats {
-                            Text("\(stats.graded_companies ?? 0) companies graded · updated every night")
+                            Text("\(stats.graded_companies ?? 0) companies graded from public records")
                                 .font(HIFont.caption()).foregroundColor(.secondary).padding(.top, 2)
                         }
                     }.padding(.top, 20).padding(.bottom, 16)

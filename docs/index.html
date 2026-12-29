@@ -75,6 +75,9 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 .app-teaser{text-align:center;padding:40px;background:linear-gradient(135deg,var(--dark),#1a2a4a);border-radius:16px;margin-bottom:32px;color:var(--white)}.app-teaser h2{font-family:'DM Serif Display';font-size:28px;margin-bottom:8px}.app-teaser p{color:#8899AA;font-size:14px;margin-bottom:20px;line-height:1.6}
 .app-features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}.app-feat{text-align:center;padding:20px;background:var(--white);border-radius:12px;border:1px solid var(--light)}.app-feat-icon{font-size:36px;margin-bottom:10px}.app-feat-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}.app-feat-desc{font-size:12px;color:#666}
 @media(max-width:768px){.feature-grid,.price-grid,.app-features{grid-template-columns:1fr}.nav-links{gap:8px;flex-wrap:wrap}}
+.nav-burger{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer;width:44px;height:44px;flex-direction:column;justify-content:center;gap:5px}.nav-burger span{display:block;height:2px;width:24px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-burger.open span:nth-child(2){opacity:0}.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none}.mobile-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font:500 17px/1.3 inherit;font-family:inherit;font-size:17px;padding:12px 24px;cursor:pointer}.mobile-menu hr{border:0;border-top:1px solid #2a3f5f;margin:8px 24px}
+@media(max-width:768px){nav{padding:8px 0}nav .nav-links{display:none}.nav-burger{display:flex}.nav-dropdown:hover .nav-dd-menu{display:none}.mobile-menu.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--dark);padding:10px 0 18px;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;box-shadow:0 16px 32px rgba(0,0,0,.3)}}
 </style></head><body>
 <nav><div class="nav-inner"><div style="display:flex;align-items:center;gap:24px"><div class="nav-dropdown" style="padding:0"><span class="nav-brand" onclick="showPage('home')" style="position:relative;display:flex;align-items:center;gap:8px"><img src="/logo-512.png" alt="hi." style="height:32px;width:32px;border-radius:50%;object-fit:cover;background:white;padding:2px"></span><div class="nav-dd-menu" style="left:0;transform:none"><span class="nav-dd-item" onclick="showPage('app')">📱 App</span><span class="nav-dd-item" onclick="showPage('extension')">🌐 Extension</span><span class="nav-dd-item" onclick="showPage('api')">⚡ API</span></div></div><div class="nav-links">
 <span class="nav-link" onclick="showPage('human100')" style="font-weight:600;margin-right:16px">🏆 HUMAN 100</span><span class="nav-link" onclick="showPage('decline')" style="font-weight:600;margin-right:16px">💀 HUMAN Decline</span><div class="nav-dropdown"><span class="nav-dd-trigger">HUMAN ▾</span><div class="nav-dd-menu"><span class="nav-dd-item" onclick="showPage('heartbeat')">♥ HUMAN Heartbeat</span><span class="nav-dd-item" onclick="showPage('genome')">🧬 HUMAN Genome</span><span class="nav-dd-item" onclick="showPage('wave')">📢 HUMAN Wave</span><span class="nav-dd-item" onclick="showPage('contracts')">🏛️ HUMAN Money</span><span class="nav-dd-item" onclick="showPage('consciousness')">📊 HUMAN Consciousness</span></div></div>
@@ -83,165 +86,55 @@ footer{background:var(--dark);padding:32px 24px;margin-top:40px;text-align:cente
 
 <span class="nav-link" id="nav-about" onclick="showPage('about')">About</span>
 <span class="nav-link" id="nav-contact" onclick="showPage('contact')">Say hi</span>
-</div></div><span class="nav-tagline">HUMAN KIND?</span></div></nav>
+</div></div><span class="nav-tagline">HUMAN KIND?</span><button type="button" id="navBurger" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
+<div id="mobileMenu" class="mobile-menu">
+<button type="button" onclick="showPage('human100')">HUMAN 100</button><button type="button" onclick="showPage('decline')">HUMAN Decline</button><button type="button" onclick="showPage('heartbeat')">HUMAN Heartbeat</button><button type="button" onclick="showPage('genome')">HUMAN Genome</button><button type="button" onclick="showPage('wave')">HUMAN Wave</button><button type="button" onclick="showPage('contracts')">HUMAN Money</button><button type="button" onclick="showPage('consciousness')">HUMAN Consciousness</button>
+<hr>
+<button type="button" onclick="showPage('methodology')">Methodology</button><button type="button" onclick="showPage('sources')">Sources</button><button type="button" onclick="showPage('about')">About</button><button type="button" onclick="showPage('contact')">Say hi</button>
+<hr>
+<button type="button" onclick="showPage('app')">iPhone app</button><button type="button" onclick="showPage('extension')">Browser extension</button><button type="button" onclick="showPage('api')">API</button>
+</div></nav>
+<script>
+// One menu button on phones (2026-12-29). The hover menus above do not open on a touch screen.
+(function(){var b=document.getElementById('navBurger'),m=document.getElementById('mobileMenu');
+function set(o){m.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+m.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('nav'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+})();
+</script>
 <div id="page-home" class="page" style="max-width:960px;margin:0 auto;padding:0 24px">
 
-<!-- Hero -->
-<div class="hero" style="padding:80px 0 40px"><img src="/logo-512.png" alt="hi." style="height:140px;width:auto;margin-bottom:20px"><p style="font-size:22px;color:var(--navy);font-weight:600;margin:0">Human kind?</p><p style="font-size:15px;color:var(--muted);margin-top:10px;font-weight:400;letter-spacing:0.3px">The first check before every decision.</p>
-<div style="margin-top:18px"><span style="display:inline-flex;align-items:center;gap:10px;font-family:'DM Mono',monospace;font-size:11px;color:var(--navy);background:#F3F0E8;padding:8px 16px;border-radius:20px;letter-spacing:1.5px;font-weight:700">SCORED 0–100 · HIGHER = MORE HUMAN · ZERO AI</span></div>
-</div>
-
-<!-- Stats -->
-<div class="stats" id="statsRow" style="margin-bottom:36px"></div>
-<div id="hiCountdown" style="text-align:center;padding:0 0 50px;display:flex;align-items:center;justify-content:center;gap:6px"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#16A34A"></span><span id="hiCountdownText" style="font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);letter-spacing:0.4px">Connected · API live</span></div>
+<!-- Hero 2026-12-29: logo, what it does, search. The stats row, the countdown and the rotating card are gone. -->
+<style>
+.home-hero{text-align:center;padding:56px 0 32px}
+.home-logo{display:block;height:330px;width:330px;margin:-57px auto -81px;pointer-events:none}
+.home-hero h1{font-family:'DM Serif Display';font-weight:400;font-size:46px;line-height:1.15;letter-spacing:-0.5px;color:var(--navy);margin:36px auto 0;max-width:680px}
+.home-hero p{font-size:18px;line-height:1.5;color:#4B5563;margin:14px 0 0}
+.home-note{text-align:center;font-size:14px;color:var(--muted);margin:22px 0 0;min-height:21px}
+.ex-pill{display:inline-block;padding:8px 16px;margin:4px;font-size:14px;color:var(--navy);background:#F1F4F8;border-radius:20px;cursor:pointer;font-weight:600;transition:all .15s}.ex-pill:hover{background:var(--navy);color:#fff}
+@media(max-width:768px){.home-hero{padding:36px 0 24px}.home-logo{height:250px;width:250px;margin:-43px auto -61px}.home-hero h1{font-size:34px}.home-hero p{font-size:16px}}
+</style>
+<div class="home-hero"><img class="home-logo" src="/logo-512.png" alt="hi."><h1>See how a company treats people.</h1><p>The first check before every decision.</p></div>
 
 <!-- Search -->
-<div style="max-width:600px;margin:0 auto 12px;position:relative">
-<input class="search-input" id="searchInput" placeholder="Search any company..." oninput="doSearch(this.value)" style="padding:20px 26px;font-size:17px;border-radius:18px">
+<div style="max-width:640px;margin:0 auto 16px;position:relative">
+<input class="search-input" id="searchInput" placeholder="Search any company" aria-label="Search any company" oninput="doSearch(this.value)" style="padding:22px 28px;font-size:18px;border-radius:18px">
 <div class="search-results" id="searchResults"></div>
 </div>
-
-<!-- Example pills -->
-<div style="text-align:center;max-width:700px;margin:0 auto 22px;padding:0 20px">
-<span style="font-size:10px;color:var(--muted);margin-right:6px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Try:</span>
+<div style="text-align:center;max-width:700px;margin:0 auto">
 <span class="ex-pill" onclick="loadC('KO','Coca-Cola Company')">Coca-Cola</span>
 <span class="ex-pill" onclick="loadC('COST','Costco Wholesale Corporation')">Costco</span>
 <span class="ex-pill" onclick="loadC('JNJ','Johnson &amp; Johnson')">J&amp;J</span>
 <span class="ex-pill" onclick="loadC('META','Meta Platforms, Inc.')">Meta</span>
 <span class="ex-pill" onclick="loadC('SBUX','Starbucks Corporation')">Starbucks</span>
 </div>
-<style>.ex-pill{display:inline-block;padding:5px 12px;margin:3px 4px;font-size:12px;color:var(--navy);background:#F5F7FA;border-radius:20px;cursor:pointer;font-weight:600;transition:all .15s}.ex-pill:hover{background:var(--navy);color:#fff;transform:translateY(-1px)}</style>
-
-<!-- HUMAN Spotlight: rotating editorial card -->
-<div id="humanSpotlightCard" style="max-width:680px;margin:0 auto 22px;background:linear-gradient(135deg,var(--navy) 0%,#2a4570 100%);color:#fff;border-radius:14px;padding:22px 26px;border:1px solid #C49B20;box-shadow:0 4px 16px rgba(28,58,92,.10);position:relative">
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-<div style="display:inline-block;padding:3px 11px;background:#C49B20;color:var(--navy);border-radius:11px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">💡 HUMAN Spotlight</div>
-<span id="spotlightCounter" style="font-size:10px;opacity:0.55;font-family:'DM Mono',monospace;letter-spacing:0.5px"></span>
-</div>
-<div id="spotlightContent" style="font-size:15px;line-height:1.55;min-height:84px"></div>
-<div style="display:flex;justify-content:flex-end;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)">
-<button id="spotlightNext" style="background:transparent;color:#C49B20;border:1px solid #C49B20;border-radius:8px;padding:6px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s" onmouseover="this.style.background='#C49B20';this.style.color='var(--navy)'" onmouseout="this.style.background='transparent';this.style.color='#C49B20'">Next →</button>
-</div>
-</div>
-<script>
-(function(){
-// SPOTLIGHTS: card 0 ONLY is refreshed at run time, by fetchBalancedBoardForSpotlight().
-// Cards 1 and 2 are static by design and deliberately contain no figure that can go stale.
-// 2026-10-30: this list held ten cards and one assignment. Seven were deleted — two
-// re-published the source count this project retired, one promised a release thirteen
-// versions in the past, and two claimed the engine detected 2022-2025 events as they
-// happened, which it cannot have: it did not exist. See
-// claude/FINDING-the-homepage-spotlights-carry-a-retired-number-and-two-unsupportable-claims.md
-// If you add a card, it must either be assigned by a fetch or contain no number at all.
-const SPOTLIGHTS = [
-  {title:"The Balanced Board.",body:"Our Balanced Board\u2122 requires every HUMAN dimension at 60 or higher, each one measured from public data."},
-  {title:"Every score shows its reasons.",body:"Open a company and see the facts behind each number \u2014 worker pay, injuries, breaches, late filings \u2014 with the source and the math. Where there is no data, we say so."},
-  {title:"A composite of 50 with four 90s.",body:"Our floor rule caps composite at 50 if any HUMAN dimension falls below 42. Strength in other areas doesn't excuse failure in one. The bar is 42 \u2014 Douglas Adams said so."}
-];
-
-let spotIdx = 0;
-try { spotIdx = parseInt(sessionStorage.getItem('spotIdx') || '0'); } catch(e) {}
-if (isNaN(spotIdx) || spotIdx < 0 || spotIdx >= SPOTLIGHTS.length) spotIdx = 0;
-
-let autoRotateTimer = null;
-
-function renderSpot() {
-  const s = SPOTLIGHTS[spotIdx];
-  const el = document.getElementById('spotlightContent');
-  if (!el) return;
-  el.innerHTML =
-    '<div style="font-weight:700;font-size:17px;color:#C49B20;margin-bottom:10px;font-family:\'DM Serif Display\', serif;letter-spacing:0.2px">' + s.title + '</div>' +
-    '<div>' + s.body + '</div>';
-  const c = document.getElementById('spotlightCounter');
-  if (c) c.textContent = (spotIdx + 1) + ' of ' + SPOTLIGHTS.length;
-}
-
-function advanceSpot() {
-  spotIdx = (spotIdx + 1) % SPOTLIGHTS.length;
-  try { sessionStorage.setItem('spotIdx', spotIdx); } catch(e) {}
-  renderSpot();
-}
-
-function startAutoRotate() {
-  if (autoRotateTimer) clearInterval(autoRotateTimer);
-  autoRotateTimer = setInterval(advanceSpot, 10000);
-}
-
-function resetAutoRotate() {
-  startAutoRotate();
-}
-
-// Fetch live Balanced Board data and update card 0 with real members
-async function fetchBalancedBoardForSpotlight() {
-  try {
-    const API_URL = (location.hostname === 'localhost') ? 'http://localhost:8080' : 'https://api.thehibalance.org';
-    const r = await fetch(API_URL + '/api/v1/grades/top?limit=100');
-    const d = await r.json();
-    let list = (d.results || d || []).filter(function(c){return (c.gold || c.hi_balanced)});
-    // Dedup by company name
-    const seen = {};
-    list = list.filter(function(c){
-      if (seen[c.company]) return false;
-      seen[c.company] = true;
-      return true;
-    });
-    // Sort by composite descending
-    list.sort(function(a,b){return (b.composite || 0) - (a.composite || 0)});
-
-    // 2026-10-30: the fallback was 730, roughly 30% low against 1,045 engine-scored rows,
-    // and a second fallback at line ~1920 says 740. Two constants for one quantity means
-    // nobody owns either. When /api/v1/stats is unavailable this now says less rather than
-    // publishing a number no check can reach.
-    const totalScored = (typeof stats !== 'undefined' && stats && stats.total_companies) ? stats.total_companies : null;
-    const scope = totalScored ? (Math.floor(totalScored / 10) * 10) + '+ companies' : 'every company we score';
-    const n = list.length;
-
-    let title, body;
-    if (n === 0) {
-      title = "The Balanced Board is empty today.";
-      body = "It takes all five HUMAN dimensions measured and at 60 or higher. No company is there today.";
-    } else if (n === 1) {
-      title = "Only " + list[0].company + " passes the Balanced Board.";
-      body = "Of " + scope + " scored, only " + list[0].company + " currently earns all five HUMAN dimensions at 60 or higher with verified public data. The bar is high on purpose.";
-    } else {
-      const names = list.map(function(c){return c.company});
-      let namesStr;
-      if (names.length === 2) {
-        namesStr = names[0] + " and " + names[1];
-      } else {
-        namesStr = names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
-      }
-      title = totalScored ? (n + " of " + scope + " pass.") : (n + " companies pass.");
-      body = "Our Balanced Board\u2122 requires every HUMAN dimension at 60 or higher, with verified evidence and healthy momentum. " + namesStr + " earn it. Most companies haven\u0027t \u2014 and the data shows why.";
-    }
-
-    // Update spotlight card 0
-    SPOTLIGHTS[0] = {title: title, body: body};
-
-    // If card 0 is currently displayed, re-render
-    if (spotIdx === 0) renderSpot();
-  } catch(e) {
-    console.log('Spotlight dynamic fetch error (using static fallback):', e);
-  }
-}
-
-const nextBtn = document.getElementById('spotlightNext');
-if (nextBtn) {
-  nextBtn.addEventListener('click', function() {
-    advanceSpot();
-    resetAutoRotate();  // reset auto-rotate timer when user clicks Next
-  });
-}
-
-renderSpot();
-startAutoRotate();
-fetchBalancedBoardForSpotlight();
-})();
-</script>
+<p class="home-note" id="homeNote">Graded from public records. Updated daily.</p>
 
 <!-- Compare prompts -->
-<div style="text-align:center;max-width:700px;margin:0 auto 60px;padding:0 20px">
-<span style="font-size:10px;color:var(--muted);margin-right:6px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Or compare:</span>
+<div style="text-align:center;max-width:700px;margin:56px auto 72px;padding:0 20px">
+<div style="font-size:15px;color:#4B5563;margin-bottom:8px">Or compare two companies</div>
 <!-- 2026-10-30: every side of a pill must be public, in the index, and Strong. The two
      pills removed here each passed '' as a ticker: Patagonia (Balanced Board's sole member,
      Strong 14/18 but its U dimension and both H scores come from hand-authored dicts) and
@@ -251,9 +144,9 @@ fetchBalancedBoardForSpotlight();
 <span class="cmp-pill" onclick="quickCompare('AAPL','Apple Inc.','MSFT','Microsoft Corporation')">Apple vs Microsoft</span>
 <span class="cmp-pill" onclick="quickCompare('COST','Costco Wholesale Corporation','WMT','Walmart Inc.')">Costco vs Walmart</span>
 <span class="cmp-pill" onclick="quickCompare('KO','Coca-Cola Company','PEP','PepsiCo, Inc.')">Coke vs Pepsi</span>
-<span class="cmp-pill" onclick="showPage('compare')">+ Custom compare</span>
+<span class="cmp-pill" onclick="showPage('compare')">Pick your own</span>
 </div>
-<style>.cmp-pill{display:inline-block;padding:5px 12px;margin:3px 4px;font-size:12px;color:var(--muted);background:transparent;border:1px solid #E0E0E0;border-radius:20px;cursor:pointer;font-weight:500;transition:all .15s}.cmp-pill:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-1px)}</style>
+<style>.cmp-pill{display:inline-block;padding:8px 16px;margin:4px;font-size:14px;color:#4B5563;background:transparent;border:1px solid #E0E0E0;border-radius:20px;cursor:pointer;font-weight:500;transition:all .15s}.cmp-pill:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-1px)}</style>
 
 <!-- Gold ticker -->
 <div id="goldLabel" style="text-align:center;margin-bottom:10px"><div style="font-size:13px;font-weight:800;color:var(--navy);letter-spacing:3px;font-family:SFMono-Regular,Menlo,Consolas,monospace;margin-bottom:2px">BALANCED BOARD™</div><div style="font-size:9px;font-weight:500;color:var(--muted);letter-spacing:2px;text-transform:uppercase">All 5 HUMAN dimensions ≥ 60</div></div>
@@ -824,8 +717,7 @@ function getSatire(c){if(c.satire)return c.satire;var s=c.composite||0;if(c.gold
 let stats=null,pulse=null;
 async function init(){try{var sr=await fetch(API+'/api/v1/stats');stats=await sr.json();console.log('HI. loaded:',stats.total_companies,'companies');renderHome();loadBalancedTicker();loadHuman100();loadConsciousness();loadConsciousnessExample();console.log('API loaded: '+stats.total_companies+' companies')}catch(e){console.log('HI. init error:',e);console.log('API offline')}}
 async function loadBalancedTicker(){try{var r=await fetch(API+'/api/v1/grades/top?limit=100');var d=await r.json();var list=(d.results||d).filter(function(c){return (c.gold||c.hi_balanced)});if(!list.length||list.length<1){document.getElementById('hiBalancedTicker').style.display='none';var gl=document.getElementById('goldLabel');if(gl)gl.style.display='none';return}var seen={};list=list.filter(function(c){if(seen[c.company])return false;seen[c.company]=true;return true});var items=list.map(function(c){var sym=(c.ticker||c.company.split(' ')[0]).toUpperCase().substring(0,5);return'<span style="display:inline-flex;align-items:center;gap:8px;margin:0 28px;cursor:pointer;font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.5px" onclick="loadC(\''+esc(c.ticker||'')+'\',\''+esc(c.company)+'\')"><span style="color:var(--muted);font-weight:600">'+sym+'</span><span style="color:var(--navy);font-weight:800">'+Math.round(c.composite)+'</span><span style="color:#16A34A;font-size:10px">\u25b4</span></span>'}).join('');var reps=Math.max(2,Math.ceil(8/list.length));var all='';for(var i=0;i<reps;i++)all+=items;document.getElementById('tickerContent').innerHTML=all}catch(e){console.log('Ticker error:',e)}}
-function renderHome(){if(stats){if(stats.hi_balanced_threshold)hiT=stats.hi_balanced_threshold;document.getElementById('statsRow').innerHTML=[[stats.total_companies,'Companies'],[stats.data_sources||'6','Public Data Sources'],[stats.graded_companies||'—','Graded Today'],['16','HUMAN Sub-Signals']].map(([v,l])=>'<div style="text-align:center"><div class="stat-num">'+v+'</div><div class="stat-label">'+l+'</div></div>').join('');var td=document.getElementById('thresholdDisplay');if(td&&stats.hi_balanced_threshold)td.textContent=Math.round(stats.hi_balanced_threshold);var tb=document.getElementById('homeThresholdBig');if(tb&&stats.hi_balanced_threshold)tb.textContent=Math.round(stats.hi_balanced_threshold);startCountdown()}}
-function startCountdown(){var el=document.getElementById('hiCountdownText');if(!el)return;function tick(){var now=new Date();var cst=new Date(now.toLocaleString('en-US',{timeZone:'America/Chicago'}));var tom=new Date(cst);tom.setDate(tom.getDate()+1);tom.setHours(0,0,0,0);var diff=Math.max(0,Math.floor((tom-cst)/1000));var h=String(Math.floor(diff/3600)).padStart(2,'0');var m=String(Math.floor((diff%3600)/60)).padStart(2,'0');var s=String(diff%60).padStart(2,'0');el.textContent=diff>0?'Connected · API live · Next update: '+h+':'+m+':'+s:'Connected · Updating now...'}tick();setInterval(tick,1000)}
+function renderHome(){if(stats){if(stats.hi_balanced_threshold)hiT=stats.hi_balanced_threshold;var hn=document.getElementById('homeNote');if(hn&&stats.graded_companies)hn.textContent=stats.graded_companies+' companies graded from public records. Updated daily.';var td=document.getElementById('thresholdDisplay');if(td&&stats.hi_balanced_threshold)td.textContent=Math.round(stats.hi_balanced_threshold);var tb=document.getElementById('homeThresholdBig');if(tb&&stats.hi_balanced_threshold)tb.textContent=Math.round(stats.hi_balanced_threshold)}}
 // An ungraded company shows its status, never a number (2026-12-25).
 function hasGrade(c){return c.composite!=null&&(c.grade_status||'graded')==='graded'}
 function gradeWord(c){return c.grade_status==='not_yet_graded'?'Not yet graded':'Not enough data yet'}
