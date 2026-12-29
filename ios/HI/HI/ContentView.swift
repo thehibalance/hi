@@ -15,7 +15,7 @@ struct ContentView: View {
                 .tabItem { Label("HUMAN 100", systemImage: "chart.bar.fill") }
                 .tag(2)
             FeaturesView()
-                .tabItem { Label("Features", systemImage: "apps.iphone") }
+                .tabItem { Label("HUMAN", systemImage: "person.2.fill") }
                 .tag(3)
             AboutView()
                 .tabItem { Label("About", systemImage: "info.circle.fill") }
