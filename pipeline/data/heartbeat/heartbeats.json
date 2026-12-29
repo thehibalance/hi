@@ -35,7 +35,7 @@
     "company": "Amazon.com, Inc.",
     "ticker": "AMZN",
     "hi_grade": "scored",
-    "composite": 47,
+    "composite": 45,
     "decay_index": 92,
     "decay_level": "critical",
     "factors": [
@@ -130,7 +130,7 @@
     "company": "Atlassian Corp",
     "ticker": "TEAM",
     "hi_grade": "scored",
-    "composite": 43,
+    "composite": 44,
     "decay_index": 76,
     "decay_level": "critical",
     "factors": [
@@ -382,7 +382,7 @@
     "company": "Uber",
     "ticker": "UBER",
     "hi_grade": "scored",
-    "composite": 40,
+    "composite": 39,
     "decay_index": 66,
     "decay_level": "critical",
     "factors": [
@@ -597,7 +597,7 @@
     "company": "Netflix",
     "ticker": "NFLX",
     "hi_grade": "scored",
-    "composite": 49,
+    "composite": 48,
     "decay_index": 58,
     "decay_level": "critical",
     "factors": [
@@ -655,6 +655,37 @@
     }
   },
   {
+    "company": "Snap Inc",
+    "ticker": "SNAP",
+    "hi_grade": "scored",
+    "composite": 40,
+    "decay_index": 58,
+    "decay_level": "critical",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics/legal issues (6 articles)",
+      "2 humanwashing flag(s)",
+      "Ethics scrutiny in media (3 articles)",
+      "CEO accountability low (40.0/100)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 6,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 2,
+      "media_layoffs": 0,
+      "media_ethics": 3,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 40.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Alibaba Group Holding Limited",
     "ticker": "BABA",
     "hi_grade": "scored",
@@ -682,37 +713,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Snap Inc",
-    "ticker": "SNAP",
-    "hi_grade": "scored",
-    "composite": 39,
-    "decay_index": 58,
-    "decay_level": "critical",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics/legal issues (6 articles)",
-      "2 humanwashing flag(s)",
-      "Ethics scrutiny in media (3 articles)",
-      "CEO accountability low (40.0/100)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 6,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 2,
-      "media_layoffs": 0,
-      "media_ethics": 3,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 40.0,
       "warn_displaced": 0
     }
   },
@@ -782,7 +782,7 @@
     "company": "Albertsons Companies, Inc.",
     "ticker": "ACI",
     "hi_grade": "scored",
-    "composite": 54,
+    "composite": 52,
     "decay_index": 55,
     "decay_level": "critical",
     "factors": [
@@ -1083,7 +1083,7 @@
     "company": "Macy's, Inc.",
     "ticker": "M",
     "hi_grade": "scored",
-    "composite": 50,
+    "composite": 49,
     "decay_index": 53,
     "decay_level": "critical",
     "factors": [
@@ -1386,7 +1386,7 @@
     "company": "WELLS FARGO & COMPANY/MN",
     "ticker": "WFC",
     "hi_grade": "scored",
-    "composite": 51,
+    "composite": 52,
     "decay_index": 50,
     "decay_level": "critical",
     "factors": [
@@ -1445,7 +1445,7 @@
     "company": "GARTNER INC",
     "ticker": "IT",
     "hi_grade": "scored",
-    "composite": 49,
+    "composite": 50,
     "decay_index": 50,
     "decay_level": "critical",
     "factors": [
@@ -1830,7 +1830,7 @@
     "company": "FEDEX CORP",
     "ticker": "FDX",
     "hi_grade": "scored",
-    "composite": 48,
+    "composite": 50,
     "decay_index": 43,
     "decay_level": "warning",
     "factors": [
@@ -2092,35 +2092,6 @@
     }
   },
   {
-    "company": "CrowdStrike Holdings, Inc.",
-    "ticker": "CRWD",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 40,
-    "decay_level": "warning",
-    "factors": [
-      "Aggressive AI pivot (10 articles)",
-      "High 8-K activity (20 filings)",
-      "AI pivot in media (3 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 10,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 3,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 55.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "EXELIXIS, INC.",
     "ticker": "EXEL",
     "hi_grade": "scored",
@@ -2150,10 +2121,39 @@
     }
   },
   {
+    "company": "CrowdStrike Holdings, Inc.",
+    "ticker": "CRWD",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 40,
+    "decay_level": "warning",
+    "factors": [
+      "Aggressive AI pivot (10 articles)",
+      "High 8-K activity (20 filings)",
+      "AI pivot in media (3 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 10,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 3,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 55.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Booking Holdings Inc.",
     "ticker": "BKNG",
     "hi_grade": "scored",
-    "composite": 49,
+    "composite": 48,
     "decay_index": 40,
     "decay_level": "warning",
     "factors": [
@@ -2266,6 +2266,35 @@
     }
   },
   {
+    "company": "AVIS BUDGET GROUP, INC.",
+    "ticker": "CAR",
+    "hi_grade": "scored",
+    "composite": 44,
+    "decay_index": 40,
+    "decay_level": "warning",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics/legal issues (10 articles)",
+      "Ethics scrutiny in media (13 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 10,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 13,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Phillips 66",
     "ticker": "PSX",
     "hi_grade": "scored",
@@ -2295,39 +2324,10 @@
     }
   },
   {
-    "company": "AVIS BUDGET GROUP, INC.",
-    "ticker": "CAR",
-    "hi_grade": "scored",
-    "composite": 42,
-    "decay_index": 40,
-    "decay_level": "warning",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics/legal issues (10 articles)",
-      "Ethics scrutiny in media (13 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 10,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 13,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Target Corporation",
     "ticker": "TGT",
     "hi_grade": "scored",
-    "composite": 48,
+    "composite": 47,
     "decay_index": 39,
     "decay_level": "warning",
     "factors": [
@@ -2383,7 +2383,7 @@
     "company": "LOWES COMPANIES INC",
     "ticker": "LOW",
     "hi_grade": "scored",
-    "composite": 56,
+    "composite": 54,
     "decay_index": 38,
     "decay_level": "warning",
     "factors": [
@@ -2412,7 +2412,7 @@
     "company": "Walmart Inc.",
     "ticker": "WMT",
     "hi_grade": "scored",
-    "composite": 52,
+    "composite": 50,
     "decay_index": 38,
     "decay_level": "warning",
     "factors": [
@@ -3019,34 +3019,6 @@
     }
   },
   {
-    "company": "Keysight Technologies, Inc.",
-    "ticker": "KEYS",
-    "hi_grade": "scored",
-    "composite": 52,
-    "decay_index": 34,
-    "decay_level": "warning",
-    "factors": [
-      "Aggressive AI pivot (12 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 12,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 55.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Baker Hughes Co",
     "ticker": "BKR",
     "hi_grade": "scored",
@@ -3099,6 +3071,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 65.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Keysight Technologies, Inc.",
+    "ticker": "KEYS",
+    "hi_grade": "scored",
+    "composite": 51,
+    "decay_index": 34,
+    "decay_level": "warning",
+    "factors": [
+      "Aggressive AI pivot (12 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 12,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 55.0,
       "warn_displaced": 0
     }
   },
@@ -3594,7 +3594,7 @@
     "company": "Sprouts Farmers Market, Inc.",
     "ticker": "SFM",
     "hi_grade": "scored",
-    "composite": 55,
+    "composite": 53,
     "decay_index": 30,
     "decay_level": "warning",
     "factors": [
@@ -3638,63 +3638,6 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Nike, Inc.",
-    "ticker": "NKE",
-    "hi_grade": "scored",
-    "composite": 52,
-    "decay_index": 30,
-    "decay_level": "warning",
-    "factors": [
-      "Heavy layoff coverage (16 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 16,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 50.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "L3HARRIS TECHNOLOGIES, INC. /DE/",
-    "ticker": "LHX",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 30,
-    "decay_level": "warning",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "1 humanwashing flag(s)",
-      "Ethics scrutiny in media (3 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 1,
-      "media_layoffs": 0,
-      "media_ethics": 3,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -3788,6 +3731,63 @@
     }
   },
   {
+    "company": "L3HARRIS TECHNOLOGIES, INC. /DE/",
+    "ticker": "LHX",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 30,
+    "decay_level": "warning",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "1 humanwashing flag(s)",
+      "Ethics scrutiny in media (3 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 1,
+      "media_layoffs": 0,
+      "media_ethics": 3,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Nike, Inc.",
+    "ticker": "NKE",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 30,
+    "decay_level": "warning",
+    "factors": [
+      "Heavy layoff coverage (16 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 16,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 50.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "UNITED THERAPEUTICS Corp",
     "ticker": "UTHR",
     "hi_grade": "scored",
@@ -3872,25 +3872,25 @@
     }
   },
   {
-    "company": "Costco Wholesale Corporation",
-    "ticker": "COST",
+    "company": "Live Nation Entertainment, Inc.",
+    "ticker": "LYV",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 30,
     "decay_level": "warning",
     "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics/legal issues (15 articles)"
+      "Ethics/legal issues (29 articles)",
+      "Ethics scrutiny in media (10 articles)"
     ],
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 1,
-      "ethics_news_90d": 15,
+      "ethics_news_90d": 29,
       "total_displaced": 0,
-      "material_events_180d": 20,
+      "material_events_180d": 0,
       "humanwashing_flags": 0,
       "media_layoffs": 0,
-      "media_ethics": 1,
+      "media_ethics": 10,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -3924,6 +3924,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Costco Wholesale Corporation",
+    "ticker": "COST",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 30,
+    "decay_level": "warning",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics/legal issues (15 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 15,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -4003,34 +4031,6 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 2,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Live Nation Entertainment, Inc.",
-    "ticker": "LYV",
-    "hi_grade": "scored",
-    "composite": 46,
-    "decay_index": 30,
-    "decay_level": "warning",
-    "factors": [
-      "Ethics/legal issues (29 articles)",
-      "Ethics scrutiny in media (10 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 29,
-      "total_displaced": 0,
-      "material_events_180d": 0,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 10,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -4124,34 +4124,6 @@
     }
   },
   {
-    "company": "TEXAS INSTRUMENTS INC",
-    "ticker": "TXN",
-    "hi_grade": "scored",
-    "composite": 44,
-    "decay_index": 30,
-    "decay_level": "warning",
-    "factors": [
-      "Aggressive AI pivot (11 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 11,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 55.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Toll Brothers, Inc.",
     "ticker": "TOL",
     "hi_grade": "scored",
@@ -4204,6 +4176,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "TEXAS INSTRUMENTS INC",
+    "ticker": "TXN",
+    "hi_grade": "scored",
+    "composite": 43,
+    "decay_index": 30,
+    "decay_level": "warning",
+    "factors": [
+      "Aggressive AI pivot (11 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 11,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 55.0,
       "warn_displaced": 0
     }
   },
@@ -4463,7 +4463,7 @@
     "company": "O REILLY AUTOMOTIVE INC",
     "ticker": "ORLY",
     "hi_grade": "scored",
-    "composite": 57,
+    "composite": 56,
     "decay_index": 28,
     "decay_level": "watch",
     "factors": [
@@ -4550,7 +4550,7 @@
     "company": "DOLLAR TREE, INC.",
     "ticker": "DLTR",
     "hi_grade": "scored",
-    "composite": 51,
+    "composite": 50,
     "decay_index": 28,
     "decay_level": "watch",
     "factors": [
@@ -4605,30 +4605,31 @@
     }
   },
   {
-    "company": "HUBBELL INC",
-    "ticker": "HUBB",
+    "company": "STANLEY BLACK & DECKER, INC.",
+    "ticker": "SWK",
     "hi_grade": "scored",
     "composite": 49,
     "decay_index": 28,
     "decay_level": "watch",
     "factors": [
-      "AI acceleration (6 articles)",
-      "High 8-K activity (20 filings)"
+      "Layoff mentions (3 articles)",
+      "High 8-K activity (20 filings)",
+      "CEO accountability low (40.0/100)"
     ],
     "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 6,
-      "ethics_news_90d": 1,
+      "layoff_news_90d": 3,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 3,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
-      "media_layoffs": 1,
-      "media_ethics": 1,
+      "media_layoffs": 0,
+      "media_ethics": 0,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 40.0,
       "warn_displaced": 0
     }
   },
@@ -4662,31 +4663,30 @@
     }
   },
   {
-    "company": "STANLEY BLACK & DECKER, INC.",
-    "ticker": "SWK",
+    "company": "HUBBELL INC",
+    "ticker": "HUBB",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 28,
     "decay_level": "watch",
     "factors": [
-      "Layoff mentions (3 articles)",
-      "High 8-K activity (20 filings)",
-      "CEO accountability low (40.0/100)"
+      "AI acceleration (6 articles)",
+      "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 3,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 3,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 6,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
+      "media_layoffs": 1,
+      "media_ethics": 1,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 40.0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -5002,20 +5002,20 @@
     }
   },
   {
-    "company": "KROGER CO",
-    "ticker": "KR",
+    "company": "KEYCORP /NEW/",
+    "ticker": "KEY",
     "hi_grade": "scored",
     "composite": 53,
     "decay_index": 25,
     "decay_level": "watch",
     "factors": [
       "High 8-K activity (20 filings)",
-      "Ethics/legal issues (7 articles)"
+      "Ethics/legal issues (6 articles)"
     ],
     "signals": {
       "layoff_news_90d": 1,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 7,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 6,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -5170,30 +5170,30 @@
     }
   },
   {
-    "company": "KEYCORP /NEW/",
-    "ticker": "KEY",
+    "company": "MANHATTAN ASSOCIATES INC",
+    "ticker": "MANH",
     "hi_grade": "scored",
     "composite": 52,
     "decay_index": 25,
     "decay_level": "watch",
     "factors": [
       "High 8-K activity (20 filings)",
-      "Ethics/legal issues (6 articles)"
+      "Ethics scrutiny in media (6 articles)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 6,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
       "media_layoffs": 0,
-      "media_ethics": 0,
+      "media_ethics": 6,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -5282,34 +5282,6 @@
     }
   },
   {
-    "company": "FIFTH THIRD BANCORP",
-    "ticker": "FITB",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (5 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 4,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 5,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "FIRSTENERGY CORP",
     "ticker": "FE",
     "hi_grade": "scored",
@@ -5338,30 +5310,30 @@
     }
   },
   {
-    "company": "MANHATTAN ASSOCIATES INC",
-    "ticker": "MANH",
+    "company": "KROGER CO",
+    "ticker": "KR",
     "hi_grade": "scored",
     "composite": 51,
     "decay_index": 25,
     "decay_level": "watch",
     "factors": [
       "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (6 articles)"
+      "Ethics/legal issues (7 articles)"
     ],
     "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
+      "layoff_news_90d": 1,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 7,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
       "media_layoffs": 0,
-      "media_ethics": 6,
+      "media_ethics": 0,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 75.0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -5385,6 +5357,62 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "AMC ENTERTAINMENT HOLDINGS, INC.",
+    "ticker": "AMC",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics scrutiny in media (10 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 10,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Bath & Body Works, Inc.",
+    "ticker": "BBWI",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics scrutiny in media (7 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 4,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 7,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -5478,25 +5506,25 @@
     }
   },
   {
-    "company": "SHERWIN WILLIAMS CO",
-    "ticker": "SHW",
+    "company": "FIFTH THIRD BANCORP",
+    "ticker": "FITB",
     "hi_grade": "scored",
     "composite": 50,
     "decay_index": 25,
     "decay_level": "watch",
     "factors": [
       "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (3 articles)"
+      "Ethics scrutiny in media (5 articles)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 4,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
       "media_layoffs": 0,
-      "media_ethics": 3,
+      "media_ethics": 5,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -5534,6 +5562,34 @@
     }
   },
   {
+    "company": "Teladoc Health, Inc.",
+    "ticker": "TDOC",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics scrutiny in media (4 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 4,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "TRUIST FINANCIAL CORP",
     "ticker": "TFC",
     "hi_grade": "scored",
@@ -5558,6 +5614,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "PEGASYSTEMS INC",
+    "ticker": "PEGA",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "Aggressive AI pivot (24 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 24,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 65.0,
       "warn_displaced": 0
     }
   },
@@ -5618,25 +5702,25 @@
     }
   },
   {
-    "company": "Teladoc Health, Inc.",
-    "ticker": "TDOC",
+    "company": "SHERWIN WILLIAMS CO",
+    "ticker": "SHW",
     "hi_grade": "scored",
     "composite": 49,
     "decay_index": 25,
     "decay_level": "watch",
     "factors": [
       "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (4 articles)"
+      "Ethics scrutiny in media (3 articles)"
     ],
     "signals": {
-      "layoff_news_90d": 0,
+      "layoff_news_90d": 1,
       "ai_news_90d": 0,
-      "ethics_news_90d": 0,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
       "media_layoffs": 0,
-      "media_ethics": 4,
+      "media_ethics": 3,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -5870,62 +5954,6 @@
     }
   },
   {
-    "company": "PEGASYSTEMS INC",
-    "ticker": "PEGA",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "Aggressive AI pivot (24 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 24,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 65.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Planet Fitness, Inc.",
-    "ticker": "PLNT",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (12 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 12,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "BILL Holdings, Inc.",
     "ticker": "BILL",
     "hi_grade": "scored",
@@ -5950,62 +5978,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 55.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "C. H. ROBINSON WORLDWIDE, INC.",
-    "ticker": "CHRW",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "Aggressive AI pivot (15 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 15,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 55.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "DOLLAR GENERAL CORP",
-    "ticker": "DG",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics/legal issues (7 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 7,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -6062,6 +6034,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Planet Fitness, Inc.",
+    "ticker": "PLNT",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics scrutiny in media (12 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 12,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -6150,6 +6150,34 @@
     }
   },
   {
+    "company": "C. H. ROBINSON WORLDWIDE, INC.",
+    "ticker": "CHRW",
+    "hi_grade": "scored",
+    "composite": 46,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "Aggressive AI pivot (15 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 15,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 55.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "CareTrust REIT, Inc.",
     "ticker": "CTRE",
     "hi_grade": "scored",
@@ -6174,6 +6202,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "DOLLAR GENERAL CORP",
+    "ticker": "DG",
+    "hi_grade": "scored",
+    "composite": 46,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "Ethics/legal issues (7 articles)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 7,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -6486,34 +6542,6 @@
     }
   },
   {
-    "company": "Bath & Body Works, Inc.",
-    "ticker": "BBWI",
-    "hi_grade": "scored",
-    "composite": 44,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (7 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 4,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 7,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Chord Energy Corp",
     "ticker": "CHRD",
     "hi_grade": "scored",
@@ -6626,34 +6654,6 @@
     }
   },
   {
-    "company": "INTEL CORP",
-    "ticker": "INTC",
-    "hi_grade": "scored",
-    "composite": 44,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "Aggressive AI pivot (27 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 27,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 65.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Kinsale Capital Group, Inc.",
     "ticker": "KNSL",
     "hi_grade": "scored",
@@ -6762,6 +6762,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "INTEL CORP",
+    "ticker": "INTC",
+    "hi_grade": "scored",
+    "composite": 43,
+    "decay_index": 25,
+    "decay_level": "watch",
+    "factors": [
+      "Aggressive AI pivot (27 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 27,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 65.0,
       "warn_displaced": 0
     }
   },
@@ -6902,34 +6930,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "AMC ENTERTAINMENT HOLDINGS, INC.",
-    "ticker": "AMC",
-    "hi_grade": "scored",
-    "composite": 41,
-    "decay_index": 25,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "Ethics scrutiny in media (10 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 10,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -7132,7 +7132,7 @@
     "company": "Sony Group Corporation",
     "ticker": "SONY",
     "hi_grade": "scored",
-    "composite": 51,
+    "composite": 50,
     "decay_index": 24,
     "decay_level": "watch",
     "factors": [
@@ -7579,7 +7579,7 @@
     "company": "LITHIA MOTORS INC",
     "ticker": "LAD",
     "hi_grade": "scored",
-    "composite": 45,
+    "composite": 44,
     "decay_index": 23,
     "decay_level": "watch",
     "factors": [
@@ -7772,34 +7772,6 @@
     }
   },
   {
-    "company": "Home Depot, Inc.",
-    "ticker": "HD",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 22,
-    "decay_level": "watch",
-    "factors": [
-      "AI acceleration (5 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 5,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "PRUDENTIAL FINANCIAL INC",
     "ticker": "PRU",
     "hi_grade": "scored",
@@ -7884,6 +7856,34 @@
     }
   },
   {
+    "company": "Home Depot, Inc.",
+    "ticker": "HD",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 22,
+    "decay_level": "watch",
+    "factors": [
+      "AI acceleration (5 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 5,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Marvell Technology, Inc.",
     "ticker": "MRVL",
     "hi_grade": "scored",
@@ -7898,6 +7898,34 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 5,
       "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "TWILIO INC",
+    "ticker": "TWLO",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 22,
+    "decay_level": "watch",
+    "factors": [
+      "AI acceleration (8 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 8,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -7933,34 +7961,6 @@
       "media_ethics": 0,
       "media_ai_pivot": 0,
       "media_ceo": 1,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "TWILIO INC",
-    "ticker": "TWLO",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 22,
-    "decay_level": "watch",
-    "factors": [
-      "AI acceleration (8 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 8,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
@@ -8163,6 +8163,34 @@
     }
   },
   {
+    "company": "Medtronic plc",
+    "ticker": "MDT",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 20,
+    "decay_level": "watch",
+    "factors": [
+      "Layoff mentions (2 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 2,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 4,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "RTX Corp",
     "ticker": "RTX",
     "hi_grade": "scored",
@@ -8191,30 +8219,30 @@
     }
   },
   {
-    "company": "Medtronic plc",
-    "ticker": "MDT",
+    "company": "HCA Healthcare, Inc.",
+    "ticker": "HCA",
     "hi_grade": "scored",
     "composite": 51,
     "decay_index": 20,
     "decay_level": "watch",
     "factors": [
-      "Layoff mentions (2 articles)",
-      "High 8-K activity (20 filings)"
+      "High 8-K activity (20 filings)",
+      "AI pivot in media (4 articles)"
     ],
     "signals": {
-      "layoff_news_90d": 2,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 4,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 0,
-      "media_ai_pivot": 0,
+      "media_ai_pivot": 4,
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -8328,34 +8356,6 @@
     }
   },
   {
-    "company": "HCA Healthcare, Inc.",
-    "ticker": "HCA",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 20,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "AI pivot in media (4 articles)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 4,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "MIDDLEBY Corp",
     "ticker": "MIDD",
     "hi_grade": "scored",
@@ -8380,33 +8380,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "RH",
-    "ticker": "RH",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 20,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 1,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -8546,6 +8519,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "RH",
+    "ticker": "RH",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 20,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 1,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -8768,6 +8768,33 @@
     }
   },
   {
+    "company": "DOMINOS PIZZA INC",
+    "ticker": "DPZ",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 19,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 3,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "US BANCORP \\DE\\",
     "ticker": "USB",
     "hi_grade": "scored",
@@ -8813,33 +8840,6 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 2,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "DOMINOS PIZZA INC",
-    "ticker": "DPZ",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 19,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 3,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
       "media_ai_pivot": 1,
       "media_ceo": 0,
       "media_employee": 0,
@@ -9053,34 +9053,6 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 40.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Evercore Inc.",
-    "ticker": "EVR",
-    "hi_grade": "scored",
-    "composite": 54,
-    "decay_index": 18,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "CEO accountability low (40.0/100)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 2,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -9320,6 +9292,34 @@
     }
   },
   {
+    "company": "Evercore Inc.",
+    "ticker": "EVR",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 18,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "CEO accountability low (40.0/100)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 40.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "HALLIBURTON CO",
     "ticker": "HAL",
     "hi_grade": "scored",
@@ -9404,34 +9404,6 @@
     }
   },
   {
-    "company": "PENSKE AUTOMOTIVE GROUP, INC.",
-    "ticker": "PAG",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 18,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "CEO accountability low (40.0/100)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 40.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "TRAVELERS COMPANIES, INC.",
     "ticker": "TRV",
     "hi_grade": "scored",
@@ -9456,34 +9428,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "AUTONATION, INC.",
-    "ticker": "AN",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 18,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "CEO accountability low (40.0/100)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 40.0,
       "warn_displaced": 0
     }
   },
@@ -9824,6 +9768,34 @@
     }
   },
   {
+    "company": "PENSKE AUTOMOTIVE GROUP, INC.",
+    "ticker": "PAG",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 18,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "CEO accountability low (40.0/100)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 40.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Performance Food Group Co",
     "ticker": "PFGC",
     "hi_grade": "scored",
@@ -9950,6 +9922,34 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 40.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "AUTONATION, INC.",
+    "ticker": "AN",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 18,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "CEO accountability low (40.0/100)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -10132,6 +10132,34 @@
     }
   },
   {
+    "company": "CNO Financial Group, Inc.",
+    "ticker": "CNO",
+    "hi_grade": "scored",
+    "composite": 46,
+    "decay_index": 18,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)",
+      "CEO accountability low (40.0/100)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 40.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "e.l.f. Beauty, Inc.",
     "ticker": "ELF",
     "hi_grade": "scored",
@@ -10272,38 +10300,10 @@
     }
   },
   {
-    "company": "ARROW ELECTRONICS, INC.",
-    "ticker": "ARW",
+    "company": "Unum Group",
+    "ticker": "UNM",
     "hi_grade": "scored",
-    "composite": 45,
-    "decay_index": 18,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)",
-      "CEO accountability low (40.0/100)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 40.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "CNO Financial Group, Inc.",
-    "ticker": "CNO",
-    "hi_grade": "scored",
-    "composite": 45,
+    "composite": 46,
     "decay_index": 18,
     "decay_level": "watch",
     "factors": [
@@ -10313,7 +10313,7 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -10384,10 +10384,10 @@
     }
   },
   {
-    "company": "Unum Group",
-    "ticker": "UNM",
+    "company": "ARROW ELECTRONICS, INC.",
+    "ticker": "ARW",
     "hi_grade": "scored",
-    "composite": 45,
+    "composite": 44,
     "decay_index": 18,
     "decay_level": "watch",
     "factors": [
@@ -10396,8 +10396,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -10468,34 +10468,6 @@
     }
   },
   {
-    "company": "Seagate Technology Holdings plc",
-    "ticker": "STX",
-    "hi_grade": "scored",
-    "composite": 43,
-    "decay_index": 18,
-    "decay_level": "watch",
-    "factors": [
-      "AI acceleration (6 articles)",
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 6,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Murphy USA Inc.",
     "ticker": "MUSA",
     "hi_grade": "scored",
@@ -10520,6 +10492,34 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 40.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Seagate Technology Holdings plc",
+    "ticker": "STX",
+    "hi_grade": "scored",
+    "composite": 42,
+    "decay_index": 18,
+    "decay_level": "watch",
+    "factors": [
+      "AI acceleration (6 articles)",
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 6,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -10746,7 +10746,7 @@
     "company": "XPO, Inc.",
     "ticker": "XPO",
     "hi_grade": "scored",
-    "composite": 57,
+    "composite": 56,
     "decay_index": 15,
     "decay_level": "watch",
     "factors": [
@@ -10797,87 +10797,6 @@
     }
   },
   {
-    "company": "Keurig Dr Pepper Inc.",
-    "ticker": "KDP",
-    "hi_grade": "scored",
-    "composite": 55,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 3,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "KOHLS Corp",
-    "ticker": "KSS",
-    "hi_grade": "scored",
-    "composite": 55,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "CINTAS CORP",
-    "ticker": "CTAS",
-    "hi_grade": "scored",
-    "composite": 54,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 1,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Crane Co",
     "ticker": "CR",
     "hi_grade": "scored",
@@ -10901,6 +10820,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "KOHLS Corp",
+    "ticker": "KSS",
+    "hi_grade": "scored",
+    "composite": 53,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -10959,6 +10905,33 @@
     }
   },
   {
+    "company": "URBAN OUTFITTERS INC",
+    "ticker": "URBN",
+    "hi_grade": "scored",
+    "composite": 53,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "ALBEMARLE CORP",
     "ticker": "ALB",
     "hi_grade": "scored",
@@ -10977,6 +10950,33 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 2,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "CINTAS CORP",
+    "ticker": "CTAS",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 1,
+      "media_ethics": 0,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -11063,6 +11063,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Keurig Dr Pepper Inc.",
+    "ticker": "KDP",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 3,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -11688,33 +11715,6 @@
     }
   },
   {
-    "company": "SCOTTS MIRACLE-GRO CO",
-    "ticker": "SMG",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "SoFi Technologies, Inc.",
     "ticker": "SOFI",
     "hi_grade": "scored",
@@ -11824,33 +11824,6 @@
     }
   },
   {
-    "company": "URBAN OUTFITTERS INC",
-    "ticker": "URBN",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Woodward, Inc.",
     "ticker": "WWD",
     "hi_grade": "scored",
@@ -11905,60 +11878,6 @@
     }
   },
   {
-    "company": "Crocs, Inc.",
-    "ticker": "CROX",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "CURTISS WRIGHT CORP",
-    "ticker": "CW",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "DELTA AIR LINES, INC.",
     "ticker": "DAL",
     "hi_grade": "scored",
@@ -11972,33 +11891,6 @@
       "layoff_news_90d": 1,
       "ai_news_90d": 1,
       "ethics_news_90d": 3,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "DraftKings Inc.",
-    "ticker": "DKNG",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 4,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -12150,6 +12042,33 @@
     }
   },
   {
+    "company": "SCOTTS MIRACLE-GRO CO",
+    "ticker": "SMG",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "STATE STREET CORP",
     "ticker": "STT",
     "hi_grade": "scored",
@@ -12168,33 +12087,6 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "WEIS MARKETS INC",
-    "ticker": "WMK",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 2,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -12281,6 +12173,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 20.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "CURTISS WRIGHT CORP",
+    "ticker": "CW",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -12447,33 +12366,6 @@
     }
   },
   {
-    "company": "Norwegian Cruise Line Holdings Ltd.",
-    "ticker": "NCLH",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 1,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "SYNAPTICS Inc",
     "ticker": "SYNA",
     "hi_grade": "scored",
@@ -12609,6 +12501,33 @@
     }
   },
   {
+    "company": "Crocs, Inc.",
+    "ticker": "CROX",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "DigitalOcean Holdings, Inc.",
     "ticker": "DOCN",
     "hi_grade": "scored",
@@ -12622,6 +12541,33 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 4,
       "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "DraftKings Inc.",
+    "ticker": "DKNG",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 4,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -12654,6 +12600,33 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 1,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Norwegian Cruise Line Holdings Ltd.",
+    "ticker": "NCLH",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 1,
+      "media_ethics": 0,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -12740,6 +12713,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "WEIS MARKETS INC",
+    "ticker": "WMK",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 2,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -13015,33 +13015,6 @@
     }
   },
   {
-    "company": "NORFOLK SOUTHERN CORP",
-    "ticker": "NSC",
-    "hi_grade": "scored",
-    "composite": 45,
-    "decay_index": 15,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 2,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "PACCAR INC",
     "ticker": "PCAR",
     "hi_grade": "scored",
@@ -13141,6 +13114,33 @@
       "humanwashing_flags": 0,
       "media_layoffs": 1,
       "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "NORFOLK SOUTHERN CORP",
+    "ticker": "NSC",
+    "hi_grade": "scored",
+    "composite": 44,
+    "decay_index": 15,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 2,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -13499,33 +13499,6 @@
     }
   },
   {
-    "company": "Stitch Fix, Inc.",
-    "ticker": "SFIX",
-    "hi_grade": "scored",
-    "composite": 53,
-    "decay_index": 14,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "BRUKER CORP",
     "ticker": "BRKR",
     "hi_grade": "scored",
@@ -13661,6 +13634,33 @@
     }
   },
   {
+    "company": "Stitch Fix, Inc.",
+    "ticker": "SFIX",
+    "hi_grade": "scored",
+    "composite": 51,
+    "decay_index": 14,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Tenable Holdings, Inc.",
     "ticker": "TENB",
     "hi_grade": "scored",
@@ -13707,6 +13707,33 @@
       "media_layoffs": 0,
       "media_ethics": 0,
       "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "AMERICAN EAGLE OUTFITTERS INC",
+    "ticker": "AEO",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 14,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 2,
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
@@ -13904,33 +13931,6 @@
     }
   },
   {
-    "company": "STERLING INFRASTRUCTURE, INC.",
-    "ticker": "STRL",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 14,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "TIMKEN CO",
     "ticker": "TKR",
     "hi_grade": "scored",
@@ -13981,6 +13981,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 85.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Warby Parker Inc.",
+    "ticker": "WRBY",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 14,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -14066,6 +14093,33 @@
     }
   },
   {
+    "company": "STERLING INFRASTRUCTURE, INC.",
+    "ticker": "STRL",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 14,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 1,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "UNITED RENTALS, INC.",
     "ticker": "URI",
     "hi_grade": "scored",
@@ -14106,33 +14160,6 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 1,
       "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 2,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "AMERICAN EAGLE OUTFITTERS INC",
-    "ticker": "AEO",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 14,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -14212,33 +14239,6 @@
     ],
     "signals": {
       "layoff_news_90d": 1,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 1,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Warby Parker Inc.",
-    "ticker": "WRBY",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 14,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
       "ai_news_90d": 2,
       "ethics_news_90d": 1,
       "total_displaced": 0,
@@ -14661,7 +14661,7 @@
     "company": "NOKIA CORP",
     "ticker": "NOK",
     "hi_grade": "scored",
-    "composite": 57,
+    "composite": 56,
     "decay_index": 12,
     "decay_level": "watch",
     "factors": [
@@ -14766,33 +14766,6 @@
     }
   },
   {
-    "company": "ROYAL CARIBBEAN CRUISES LTD",
-    "ticker": "RCL",
-    "hi_grade": "scored",
-    "composite": 60,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Crinetics Pharmaceuticals, Inc.",
     "ticker": "CRNX",
     "hi_grade": "scored",
@@ -14843,6 +14816,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 85.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "ROYAL CARIBBEAN CRUISES LTD",
+    "ticker": "RCL",
+    "hi_grade": "scored",
+    "composite": 59,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -15090,33 +15090,6 @@
     }
   },
   {
-    "company": "Axsome Therapeutics, Inc.",
-    "ticker": "AXSM",
-    "hi_grade": "scored",
-    "composite": 57,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "MAXIMUS, INC.",
     "ticker": "MMS",
     "hi_grade": "scored",
@@ -15279,6 +15252,33 @@
     }
   },
   {
+    "company": "M&T BANK CORP",
+    "ticker": "MTB",
+    "hi_grade": "scored",
+    "composite": 56,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "MKS INC",
     "ticker": "MKSI",
     "hi_grade": "scored",
@@ -15414,8 +15414,8 @@
     }
   },
   {
-    "company": "M&T BANK CORP",
-    "ticker": "MTB",
+    "company": "Coca-Cola Consolidated, Inc.",
+    "ticker": "COKE",
     "hi_grade": "scored",
     "composite": 55,
     "decay_index": 10,
@@ -15426,7 +15426,7 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -15436,7 +15436,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -15495,6 +15495,33 @@
     }
   },
   {
+    "company": "SEI INVESTMENTS CO",
+    "ticker": "SEIC",
+    "hi_grade": "scored",
+    "composite": 55,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "UNIVERSAL HEALTH SERVICES INC",
     "ticker": "UHS",
     "hi_grade": "scored",
@@ -15524,33 +15551,6 @@
   {
     "company": "Axalta Coating Systems Ltd.",
     "ticker": "AXTA",
-    "hi_grade": "scored",
-    "composite": 54,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Coca-Cola Consolidated, Inc.",
-    "ticker": "COKE",
     "hi_grade": "scored",
     "composite": 54,
     "decay_index": 10,
@@ -15738,60 +15738,6 @@
     }
   },
   {
-    "company": "Rent the Runway, Inc.",
-    "ticker": "RENT",
-    "hi_grade": "scored",
-    "composite": 54,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "SEI INVESTMENTS CO",
-    "ticker": "SEIC",
-    "hi_grade": "scored",
-    "composite": 54,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "VALLEY NATIONAL BANCORP",
     "ticker": "VLY",
     "hi_grade": "scored",
@@ -15900,33 +15846,6 @@
     }
   },
   {
-    "company": "COPART INC",
-    "ticker": "CPRT",
-    "hi_grade": "scored",
-    "composite": 53,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Knight-Swift Transportation Holdings Inc.",
     "ticker": "KNX",
     "hi_grade": "scored",
@@ -15981,8 +15900,8 @@
     }
   },
   {
-    "company": "NEWS CORP",
-    "ticker": "NWSA",
+    "company": "OLD DOMINION FREIGHT LINE, INC.",
+    "ticker": "ODFL",
     "hi_grade": "scored",
     "composite": 53,
     "decay_index": 10,
@@ -15992,8 +15911,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 4,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -16008,8 +15927,8 @@
     }
   },
   {
-    "company": "OLD DOMINION FREIGHT LINE, INC.",
-    "ticker": "ODFL",
+    "company": "Ollie's Bargain Outlet Holdings, Inc.",
+    "ticker": "OLLI",
     "hi_grade": "scored",
     "composite": 53,
     "decay_index": 10,
@@ -16019,8 +15938,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 1,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -16467,6 +16386,33 @@
     }
   },
   {
+    "company": "FIVE BELOW, INC",
+    "ticker": "FIVE",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 3,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Floor & Decor Holdings, Inc.",
     "ticker": "FND",
     "hi_grade": "scored",
@@ -16575,33 +16521,6 @@
     }
   },
   {
-    "company": "HARLEY-DAVIDSON, INC.",
-    "ticker": "HOG",
-    "hi_grade": "scored",
-    "composite": 52,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Hilton Grand Vacations Inc.",
     "ticker": "HGV",
     "hi_grade": "scored",
@@ -16683,6 +16602,33 @@
     }
   },
   {
+    "company": "JACOBS SOLUTIONS INC.",
+    "ticker": "J",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "JETBLUE AIRWAYS CORP",
     "ticker": "JBLU",
     "hi_grade": "scored",
@@ -16696,6 +16642,33 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "NEWS CORP",
+    "ticker": "NWSA",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 4,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -16793,6 +16766,33 @@
   {
     "company": "RB GLOBAL INC.",
     "ticker": "RBA",
+    "hi_grade": "scored",
+    "composite": 52,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Rent the Runway, Inc.",
+    "ticker": "RENT",
     "hi_grade": "scored",
     "composite": 52,
     "decay_index": 10,
@@ -16980,33 +16980,6 @@
     }
   },
   {
-    "company": "YETI Holdings, Inc.",
-    "ticker": "YETI",
-    "hi_grade": "scored",
-    "composite": 52,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Allison Transmission Holdings Inc",
     "ticker": "ALSN",
     "hi_grade": "scored",
@@ -17073,33 +17046,6 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 4,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Builders FirstSource, Inc.",
-    "ticker": "BLDR",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
       "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -17196,33 +17142,6 @@
     }
   },
   {
-    "company": "COLUMBIA SPORTSWEAR CO",
-    "ticker": "COLM",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Essential Utilities, Inc.",
     "ticker": "WTRG",
     "hi_grade": "scored",
@@ -17304,8 +17223,8 @@
     }
   },
   {
-    "company": "FASTENAL CO",
-    "ticker": "FAST",
+    "company": "EXPONENT INC",
+    "ticker": "EXPO",
     "hi_grade": "scored",
     "composite": 51,
     "decay_index": 10,
@@ -17314,9 +17233,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -17439,6 +17358,33 @@
     }
   },
   {
+    "company": "HARLEY-DAVIDSON, INC.",
+    "ticker": "HOG",
+    "hi_grade": "scored",
+    "composite": 51,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "HUBSPOT INC",
     "ticker": "HUBS",
     "hi_grade": "scored",
@@ -17478,60 +17424,6 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 2,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "JACOBS SOLUTIONS INC.",
-    "ticker": "J",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "KIRBY CORP",
-    "ticker": "KEX",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -17655,33 +17547,6 @@
     }
   },
   {
-    "company": "Ollie's Bargain Outlet Holdings, Inc.",
-    "ticker": "OLLI",
-    "hi_grade": "scored",
-    "composite": 51,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "ONTO INNOVATION INC.",
     "ticker": "ONTO",
     "hi_grade": "scored",
@@ -17709,8 +17574,8 @@
     }
   },
   {
-    "company": "PELOTON INTERACTIVE, INC.",
-    "ticker": "PTON",
+    "company": "PLUG POWER INC",
+    "ticker": "PLUG",
     "hi_grade": "scored",
     "composite": 51,
     "decay_index": 10,
@@ -17719,9 +17584,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
+      "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 0,
+      "ethics_news_90d": 3,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -17840,6 +17705,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "V F CORP",
+    "ticker": "VFC",
+    "hi_grade": "scored",
+    "composite": 51,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -17965,6 +17857,33 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "ABERCROMBIE & FITCH CO /DE/",
+    "ticker": "ANF",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 4,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -18181,6 +18100,60 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Axsome Therapeutics, Inc.",
+    "ticker": "AXSM",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Builders FirstSource, Inc.",
+    "ticker": "BLDR",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -18600,6 +18573,33 @@
     }
   },
   {
+    "company": "DICK'S SPORTING GOODS, INC.",
+    "ticker": "DKS",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 4,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Dutch Bros Inc.",
     "ticker": "BROS",
     "hi_grade": "scored",
@@ -18762,8 +18762,8 @@
     }
   },
   {
-    "company": "EXPONENT INC",
-    "ticker": "EXPO",
+    "company": "FASTENAL CO",
+    "ticker": "FAST",
     "hi_grade": "scored",
     "composite": 50,
     "decay_index": 10,
@@ -18772,9 +18772,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
+      "layoff_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -18828,33 +18828,6 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Flywire Corp",
-    "ticker": "FLYW",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -19167,6 +19140,33 @@
     }
   },
   {
+    "company": "KIRBY CORP",
+    "ticker": "KEX",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "KLA CORP",
     "ticker": "KLAC",
     "hi_grade": "scored",
@@ -19383,8 +19383,8 @@
     }
   },
   {
-    "company": "PLUG POWER INC",
-    "ticker": "PLUG",
+    "company": "PELOTON INTERACTIVE, INC.",
+    "ticker": "PTON",
     "hi_grade": "scored",
     "composite": 50,
     "decay_index": 10,
@@ -19393,9 +19393,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 0,
+      "layoff_news_90d": 1,
       "ai_news_90d": 0,
-      "ethics_news_90d": 3,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -19626,33 +19626,6 @@
     }
   },
   {
-    "company": "Rush Street Interactive, Inc.",
-    "ticker": "RSI",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "SEMTECH CORP",
     "ticker": "SMTC",
     "hi_grade": "scored",
@@ -19682,6 +19655,33 @@
   {
     "company": "SILGAN HOLDINGS INC",
     "ticker": "SLGN",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Simpson Manufacturing Co., Inc.",
+    "ticker": "SSD",
     "hi_grade": "scored",
     "composite": 50,
     "decay_index": 10,
@@ -19842,33 +19842,6 @@
     }
   },
   {
-    "company": "TRACTOR SUPPLY CO /DE/",
-    "ticker": "TSCO",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "UDR, Inc.",
     "ticker": "UDR",
     "hi_grade": "scored",
@@ -19923,6 +19896,33 @@
     }
   },
   {
+    "company": "Ulta Beauty, Inc.",
+    "ticker": "ULTA",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "UNITED BANKSHARES INC/WV",
     "ticker": "UBSI",
     "hi_grade": "scored",
@@ -19946,33 +19946,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "V F CORP",
-    "ticker": "VFC",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -20220,6 +20193,33 @@
     }
   },
   {
+    "company": "WEST PHARMACEUTICAL SERVICES INC",
+    "ticker": "WST",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP",
     "ticker": "WAB",
     "hi_grade": "scored",
@@ -20286,6 +20286,33 @@
     "signals": {
       "layoff_news_90d": 1,
       "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "YETI Holdings, Inc.",
+    "ticker": "YETI",
+    "hi_grade": "scored",
+    "composite": 50,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -20409,60 +20436,6 @@
     }
   },
   {
-    "company": "B&G Foods, Inc.",
-    "ticker": "BGS",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "BEST BUY CO INC",
-    "ticker": "BBY",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 4,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "BIO-RAD LABORATORIES, INC.",
     "ticker": "BIO",
     "hi_grade": "scored",
@@ -20544,33 +20517,6 @@
     }
   },
   {
-    "company": "CANADIAN PACIFIC KANSAS CITY LTD/CN",
-    "ticker": "CP",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "CARLISLE COMPANIES INC",
     "ticker": "CSL",
     "hi_grade": "scored",
@@ -20611,33 +20557,6 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Chewy, Inc.",
-    "ticker": "CHWY",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 4,
-      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -20706,6 +20625,60 @@
     }
   },
   {
+    "company": "COLUMBIA SPORTSWEAR CO",
+    "ticker": "COLM",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "COPART INC",
+    "ticker": "CPRT",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "CUMMINS INC",
     "ticker": "CMI",
     "hi_grade": "scored",
@@ -20733,8 +20706,8 @@
     }
   },
   {
-    "company": "DECKERS OUTDOOR CORP",
-    "ticker": "DECK",
+    "company": "EXELON CORP",
+    "ticker": "EXC",
     "hi_grade": "scored",
     "composite": 49,
     "decay_index": 10,
@@ -20744,8 +20717,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 3,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -20760,35 +20733,8 @@
     }
   },
   {
-    "company": "EURONET WORLDWIDE, INC.",
-    "ticker": "EEFT",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "EXELON CORP",
-    "ticker": "EXC",
+    "company": "Flywire Corp",
+    "ticker": "FLYW",
     "hi_grade": "scored",
     "composite": 49,
     "decay_index": 10,
@@ -20854,33 +20800,6 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "HUNT J B TRANSPORT SERVICES INC",
-    "ticker": "JBHT",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -21084,6 +21003,33 @@
     }
   },
   {
+    "company": "Monster Beverage Corp",
+    "ticker": "MNST",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "NATIONAL FUEL GAS CO",
     "ticker": "NFG",
     "hi_grade": "scored",
@@ -21246,6 +21192,33 @@
     }
   },
   {
+    "company": "SERVICE CORP INTERNATIONAL",
+    "ticker": "SCI",
+    "hi_grade": "scored",
+    "composite": 49,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 85.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Simply Good Foods Co",
     "ticker": "SMPL",
     "hi_grade": "scored",
@@ -21273,33 +21246,6 @@
     }
   },
   {
-    "company": "Simpson Manufacturing Co., Inc.",
-    "ticker": "SSD",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Texas Roadhouse, Inc.",
     "ticker": "TXRH",
     "hi_grade": "scored",
@@ -21313,60 +21259,6 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "TJX COMPANIES INC /DE/",
-    "ticker": "TJX",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Ulta Beauty, Inc.",
-    "ticker": "ULTA",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 2,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -21458,33 +21350,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "WEST PHARMACEUTICAL SERVICES INC",
-    "ticker": "WST",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -21597,6 +21462,60 @@
     }
   },
   {
+    "company": "AVALONBAY COMMUNITIES INC",
+    "ticker": "AVB",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "B&G Foods, Inc.",
+    "ticker": "BGS",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Banzai International, Inc.",
     "ticker": "PARA",
     "hi_grade": "scored",
@@ -21637,6 +21556,33 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "BEST BUY CO INC",
+    "ticker": "BBY",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 4,
+      "ethics_news_90d": 2,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -21705,8 +21651,8 @@
     }
   },
   {
-    "company": "CARNIVAL CORP",
-    "ticker": "CCL",
+    "company": "CANADIAN PACIFIC KANSAS CITY LTD/CN",
+    "ticker": "CP",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 10,
@@ -21715,9 +21661,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
+      "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 4,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -21727,7 +21673,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 75.0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -21840,8 +21786,8 @@
     }
   },
   {
-    "company": "FIVE BELOW, INC",
-    "ticker": "FIVE",
+    "company": "EURONET WORLDWIDE, INC.",
+    "ticker": "EEFT",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 10,
@@ -21852,7 +21798,7 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 3,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -21862,7 +21808,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -21880,6 +21826,33 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "HUNT J B TRANSPORT SERVICES INC",
+    "ticker": "JBHT",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -21944,6 +21917,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "INTERNATIONAL BANCSHARES CORP",
+    "ticker": "IBOC",
+    "hi_grade": "scored",
+    "composite": 48,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -22110,60 +22110,6 @@
     }
   },
   {
-    "company": "Medpace Holdings, Inc.",
-    "ticker": "MEDP",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Monster Beverage Corp",
-    "ticker": "MNST",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "NUCOR CORP",
     "ticker": "NUE",
     "hi_grade": "scored",
@@ -22214,33 +22160,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "PRICESMART INC",
-    "ticker": "PSMT",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -22299,8 +22218,8 @@
     }
   },
   {
-    "company": "SERVICE CORP INTERNATIONAL",
-    "ticker": "SCI",
+    "company": "Rush Street Interactive, Inc.",
+    "ticker": "RSI",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 10,
@@ -22311,7 +22230,7 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 2,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -22321,7 +22240,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 85.0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -22434,8 +22353,8 @@
     }
   },
   {
-    "company": "TransDigm Group INC",
-    "ticker": "TDG",
+    "company": "TRACTOR SUPPLY CO /DE/",
+    "ticker": "TSCO",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 10,
@@ -22461,8 +22380,8 @@
     }
   },
   {
-    "company": "United Airlines Holdings, Inc.",
-    "ticker": "UAL",
+    "company": "TransDigm Group INC",
+    "ticker": "TDG",
     "hi_grade": "scored",
     "composite": 48,
     "decay_index": 10,
@@ -22471,9 +22390,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 3,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -22596,33 +22515,6 @@
     }
   },
   {
-    "company": "ABERCROMBIE & FITCH CO /DE/",
-    "ticker": "ANF",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 4,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Air Products & Chemicals, Inc.",
     "ticker": "APD",
     "hi_grade": "scored",
@@ -22677,89 +22569,8 @@
     }
   },
   {
-    "company": "American Airlines Group Inc.",
-    "ticker": "AAL",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "ATMOS ENERGY CORP",
     "ticker": "ATO",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "AVALONBAY COMMUNITIES INC",
-    "ticker": "AVB",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "BJ's Wholesale Club Holdings, Inc.",
-    "ticker": "BJ",
     "hi_grade": "scored",
     "composite": 47,
     "decay_index": 10,
@@ -22812,6 +22623,60 @@
     }
   },
   {
+    "company": "Burlington Stores, Inc.",
+    "ticker": "BURL",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "CARNIVAL CORP",
+    "ticker": "CCL",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 4,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "ChargePoint Holdings, Inc.",
     "ticker": "CHPT",
     "hi_grade": "scored",
@@ -22825,6 +22690,33 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Chewy, Inc.",
+    "ticker": "CHWY",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 4,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -22893,8 +22785,8 @@
     }
   },
   {
-    "company": "DICK'S SPORTING GOODS, INC.",
-    "ticker": "DKS",
+    "company": "DECKERS OUTDOOR CORP",
+    "ticker": "DECK",
     "hi_grade": "scored",
     "composite": 47,
     "decay_index": 10,
@@ -22903,9 +22795,9 @@
       "High 8-K activity (20 filings)"
     ],
     "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 4,
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 3,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -23055,6 +22947,33 @@
     }
   },
   {
+    "company": "GameStop Corp.",
+    "ticker": "GME",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "HALOZYME THERAPEUTICS, INC.",
     "ticker": "HALO",
     "hi_grade": "scored",
@@ -23109,33 +23028,6 @@
     }
   },
   {
-    "company": "INTERNATIONAL BANCSHARES CORP",
-    "ticker": "IBOC",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "LINCOLN ELECTRIC HOLDINGS INC",
     "ticker": "LECO",
     "hi_grade": "scored",
@@ -23186,6 +23078,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Medpace Holdings, Inc.",
+    "ticker": "MEDP",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -23298,6 +23217,33 @@
     }
   },
   {
+    "company": "PRICESMART INC",
+    "ticker": "PSMT",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Prologis, Inc.",
     "ticker": "PLD",
     "hi_grade": "scored",
@@ -23352,8 +23298,8 @@
     }
   },
   {
-    "company": "ROSS STORES, INC.",
-    "ticker": "ROST",
+    "company": "SANMINA CORP",
+    "ticker": "SANM",
     "hi_grade": "scored",
     "composite": 47,
     "decay_index": 10,
@@ -23363,34 +23309,7 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Shake Shack Inc.",
-    "ticker": "SHAK",
-    "hi_grade": "scored",
-    "composite": 47,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
+      "ai_news_90d": 3,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -23401,7 +23320,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -23446,6 +23365,60 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "TJX COMPANIES INC /DE/",
+    "ticker": "TJX",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "United Airlines Holdings, Inc.",
+    "ticker": "UAL",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 3,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -23510,6 +23483,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 85.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "American Airlines Group Inc.",
+    "ticker": "AAL",
+    "hi_grade": "scored",
+    "composite": 46,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 1,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 75.0,
       "warn_displaced": 0
     }
   },
@@ -23973,33 +23973,6 @@
     }
   },
   {
-    "company": "Limoneira CO",
-    "ticker": "LMNR",
-    "hi_grade": "scored",
-    "composite": 46,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "LOUISIANA-PACIFIC CORP",
     "ticker": "LPX",
     "hi_grade": "scored",
@@ -24162,8 +24135,8 @@
     }
   },
   {
-    "company": "SANMINA CORP",
-    "ticker": "SANM",
+    "company": "ROSS STORES, INC.",
+    "ticker": "ROST",
     "hi_grade": "scored",
     "composite": 46,
     "decay_index": 10,
@@ -24173,7 +24146,34 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 3,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Shake Shack Inc.",
+    "ticker": "SHAK",
+    "hi_grade": "scored",
+    "composite": 46,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -24184,7 +24184,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 75.0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -24266,33 +24266,6 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Wayfair Inc.",
-    "ticker": "W",
-    "hi_grade": "scored",
-    "composite": 46,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 3,
-      "ethics_news_90d": 1,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -24428,6 +24401,33 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "BJ's Wholesale Club Holdings, Inc.",
+    "ticker": "BJ",
+    "hi_grade": "scored",
+    "composite": 45,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 2,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -24621,8 +24621,8 @@
     }
   },
   {
-    "company": "LAM RESEARCH CORP",
-    "ticker": "LRCX",
+    "company": "Limoneira CO",
+    "ticker": "LMNR",
     "hi_grade": "scored",
     "composite": 45,
     "decay_index": 10,
@@ -24632,8 +24632,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 1,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -24660,6 +24660,33 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 2,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "SIMON PROPERTY GROUP INC.",
+    "ticker": "SPG",
+    "hi_grade": "scored",
+    "composite": 45,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -24999,8 +25026,8 @@
     }
   },
   {
-    "company": "GATX CORP",
-    "ticker": "GATX",
+    "company": "LAM RESEARCH CORP",
+    "ticker": "LRCX",
     "hi_grade": "scored",
     "composite": 44,
     "decay_index": 10,
@@ -25010,8 +25037,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -25107,6 +25134,33 @@
     }
   },
   {
+    "company": "Option Care Health, Inc.",
+    "ticker": "OPCH",
+    "hi_grade": "scored",
+    "composite": 44,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "PULTEGROUP INC/MI/",
     "ticker": "PHM",
     "hi_grade": "scored",
@@ -25136,33 +25190,6 @@
   {
     "company": "Riot Platforms, Inc.",
     "ticker": "RIOT",
-    "hi_grade": "scored",
-    "composite": 44,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "SIMON PROPERTY GROUP INC.",
-    "ticker": "SPG",
     "hi_grade": "scored",
     "composite": 44,
     "decay_index": 10,
@@ -25255,6 +25282,33 @@
       "layoff_news_90d": 1,
       "ai_news_90d": 0,
       "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Wayfair Inc.",
+    "ticker": "W",
+    "hi_grade": "scored",
+    "composite": 44,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 3,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -25404,6 +25458,33 @@
     }
   },
   {
+    "company": "GATX CORP",
+    "ticker": "GATX",
+    "hi_grade": "scored",
+    "composite": 43,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "LANDSTAR SYSTEM INC",
     "ticker": "LSTR",
     "hi_grade": "scored",
@@ -25444,33 +25525,6 @@
       "layoff_news_90d": 0,
       "ai_news_90d": 1,
       "ethics_news_90d": 3,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Option Care Health, Inc.",
-    "ticker": "OPCH",
-    "hi_grade": "scored",
-    "composite": 43,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -25620,33 +25674,6 @@
     }
   },
   {
-    "company": "Burlington Stores, Inc.",
-    "ticker": "BURL",
-    "hi_grade": "scored",
-    "composite": 42,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 1,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "CAMDEN PROPERTY TRUST",
     "ticker": "CPT",
     "hi_grade": "scored",
@@ -25728,6 +25755,33 @@
     }
   },
   {
+    "company": "Toast, Inc.",
+    "ticker": "TOST",
+    "hi_grade": "scored",
+    "composite": 42,
+    "decay_index": 10,
+    "decay_level": "watch",
+    "factors": [
+      "High 8-K activity (20 filings)"
+    ],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 20,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "EAGLE MATERIALS INC",
     "ticker": "EXP",
     "hi_grade": "scored",
@@ -25782,33 +25836,6 @@
     }
   },
   {
-    "company": "GameStop Corp.",
-    "ticker": "GME",
-    "hi_grade": "scored",
-    "composite": 41,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 2,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "GLOBE LIFE INC.",
     "ticker": "GL",
     "hi_grade": "scored",
@@ -25848,33 +25875,6 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 20,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Toast, Inc.",
-    "ticker": "TOST",
-    "hi_grade": "scored",
-    "composite": 41,
-    "decay_index": 10,
-    "decay_level": "watch",
-    "factors": [
-      "High 8-K activity (20 filings)"
-    ],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 2,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
@@ -25971,8 +25971,8 @@
     }
   },
   {
-    "company": "TG THERAPEUTICS, INC.",
-    "ticker": "TGTX",
+    "company": "H&R BLOCK INC",
+    "ticker": "HRB",
     "hi_grade": "scored",
     "composite": 39,
     "decay_index": 10,
@@ -25982,8 +25982,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -25998,10 +25998,10 @@
     }
   },
   {
-    "company": "H&R BLOCK INC",
-    "ticker": "HRB",
+    "company": "TG THERAPEUTICS, INC.",
+    "ticker": "TGTX",
     "hi_grade": "scored",
-    "composite": 38,
+    "composite": 39,
     "decay_index": 10,
     "decay_level": "watch",
     "factors": [
@@ -26009,8 +26009,8 @@
     ],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 1,
-      "ethics_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
       "total_displaced": 0,
       "material_events_180d": 20,
       "humanwashing_flags": 0,
@@ -26520,6 +26520,31 @@
     }
   },
   {
+    "company": "Toronto-Dominion Bank",
+    "ticker": "TD",
+    "hi_grade": "scored",
+    "composite": 58,
+    "decay_index": 5,
+    "decay_level": "stable",
+    "factors": [],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 3,
+      "total_displaced": 0,
+      "material_events_180d": 2,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 2,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "Sea Ltd",
     "ticker": "SE",
     "hi_grade": "scored",
@@ -26536,31 +26561,6 @@
       "humanwashing_flags": 0,
       "media_layoffs": 0,
       "media_ethics": 1,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
-    "company": "Toronto-Dominion Bank",
-    "ticker": "TD",
-    "hi_grade": "scored",
-    "composite": 57,
-    "decay_index": 5,
-    "decay_level": "stable",
-    "factors": [],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 3,
-      "total_displaced": 0,
-      "material_events_180d": 2,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 2,
       "media_ai_pivot": 0,
       "media_ceo": 0,
       "media_employee": 0,
@@ -28170,31 +28170,6 @@
     }
   },
   {
-    "company": "JD.com, Inc.",
-    "ticker": "JD",
-    "hi_grade": "scored",
-    "composite": 55,
-    "decay_index": 0,
-    "decay_level": "stable",
-    "factors": [],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 0,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "KONINKLIJKE PHILIPS NV",
     "ticker": "PHG",
     "hi_grade": "scored",
@@ -28266,6 +28241,31 @@
       "media_employee": 0,
       "media_environment": 0,
       "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "JD.com, Inc.",
+    "ticker": "JD",
+    "hi_grade": "scored",
+    "composite": 53,
+    "decay_index": 0,
+    "decay_level": "stable",
+    "factors": [],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 0,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -28570,31 +28570,6 @@
     }
   },
   {
-    "company": "Fortive Corp",
-    "ticker": "FTV",
-    "hi_grade": "scored",
-    "composite": 50,
-    "decay_index": 0,
-    "decay_level": "stable",
-    "factors": [],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 0,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "Itau Unibanco Holding S.A.",
     "ticker": "ITUB",
     "hi_grade": "scored",
@@ -28870,31 +28845,6 @@
     }
   },
   {
-    "company": "CANADIAN NATIONAL RAILWAY CO",
-    "ticker": "CNI",
-    "hi_grade": "scored",
-    "composite": 49,
-    "decay_index": 0,
-    "decay_level": "stable",
-    "factors": [],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 0,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "GE HealthCare Technologies Inc.",
     "ticker": "GEHC",
     "hi_grade": "scored",
@@ -29070,31 +29020,6 @@
     }
   },
   {
-    "company": "Solo Brands, Inc.",
-    "ticker": "SBDS",
-    "hi_grade": "scored",
-    "composite": 48,
-    "decay_index": 0,
-    "decay_level": "stable",
-    "factors": [],
-    "signals": {
-      "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 0,
-      "total_displaced": 0,
-      "material_events_180d": 0,
-      "humanwashing_flags": 0,
-      "media_layoffs": 0,
-      "media_ethics": 0,
-      "media_ai_pivot": 0,
-      "media_ceo": 0,
-      "media_employee": 0,
-      "media_environment": 0,
-      "ceo_score": 60.0,
-      "warn_displaced": 0
-    }
-  },
-  {
     "company": "SOMNIGROUP INTERNATIONAL INC.",
     "ticker": "SGI",
     "hi_grade": "scored",
@@ -29195,6 +29120,31 @@
     }
   },
   {
+    "company": "CANADIAN NATIONAL RAILWAY CO",
+    "ticker": "CNI",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 0,
+    "decay_level": "stable",
+    "factors": [],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 0,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
     "company": "CAVA GROUP, INC.",
     "ticker": "CAVA",
     "hi_grade": "scored",
@@ -29230,6 +29180,31 @@
     "signals": {
       "layoff_news_90d": 0,
       "ai_news_90d": 1,
+      "ethics_news_90d": 0,
+      "total_displaced": 0,
+      "material_events_180d": 0,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "Fortive Corp",
+    "ticker": "FTV",
+    "hi_grade": "scored",
+    "composite": 47,
+    "decay_index": 0,
+    "decay_level": "stable",
+    "factors": [],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 2,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 0,
@@ -29320,17 +29295,17 @@
     }
   },
   {
-    "company": "GAP INC",
-    "ticker": "GAP",
+    "company": "ZoomInfo Technologies Inc.",
+    "ticker": "GTM",
     "hi_grade": "scored",
-    "composite": 46,
+    "composite": 47,
     "decay_index": 0,
     "decay_level": "stable",
     "factors": [],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 2,
-      "ethics_news_90d": 2,
+      "ai_news_90d": 1,
+      "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 0,
       "humanwashing_flags": 0,
@@ -29340,7 +29315,32 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 85.0,
+      "ceo_score": 75.0,
+      "warn_displaced": 0
+    }
+  },
+  {
+    "company": "CASEYS GENERAL STORES INC",
+    "ticker": "CASY",
+    "hi_grade": "scored",
+    "composite": 46,
+    "decay_index": 0,
+    "decay_level": "stable",
+    "factors": [],
+    "signals": {
+      "layoff_news_90d": 0,
+      "ai_news_90d": 0,
+      "ethics_news_90d": 1,
+      "total_displaced": 0,
+      "material_events_180d": 0,
+      "humanwashing_flags": 0,
+      "media_layoffs": 0,
+      "media_ethics": 0,
+      "media_ai_pivot": 0,
+      "media_ceo": 0,
+      "media_employee": 0,
+      "media_environment": 0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -29370,8 +29370,8 @@
     }
   },
   {
-    "company": "ZoomInfo Technologies Inc.",
-    "ticker": "GTM",
+    "company": "Solo Brands, Inc.",
+    "ticker": "SBDS",
     "hi_grade": "scored",
     "composite": 46,
     "decay_index": 0,
@@ -29379,7 +29379,7 @@
     "factors": [],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 1,
+      "ai_news_90d": 0,
       "ethics_news_90d": 0,
       "total_displaced": 0,
       "material_events_180d": 0,
@@ -29390,7 +29390,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 75.0,
+      "ceo_score": 60.0,
       "warn_displaced": 0
     }
   },
@@ -29470,8 +29470,8 @@
     }
   },
   {
-    "company": "CASEYS GENERAL STORES INC",
-    "ticker": "CASY",
+    "company": "GAP INC",
+    "ticker": "GAP",
     "hi_grade": "scored",
     "composite": 44,
     "decay_index": 0,
@@ -29479,8 +29479,8 @@
     "factors": [],
     "signals": {
       "layoff_news_90d": 0,
-      "ai_news_90d": 0,
-      "ethics_news_90d": 1,
+      "ai_news_90d": 2,
+      "ethics_news_90d": 2,
       "total_displaced": 0,
       "material_events_180d": 0,
       "humanwashing_flags": 0,
@@ -29490,7 +29490,7 @@
       "media_ceo": 0,
       "media_employee": 0,
       "media_environment": 0,
-      "ceo_score": 60.0,
+      "ceo_score": 85.0,
       "warn_displaced": 0
     }
   },
