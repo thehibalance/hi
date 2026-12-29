@@ -77,6 +77,27 @@ def credits(rows):
     return out
 
 
+def money(rows, gov):
+    """HUMAN Money as one list (2026-12-29): every graded company with $100 million or more a year in federal contracts, or in tax credits
+    and support. The two amounts stay apart: a contract is payment for work, a credit lowers a tax bill. Largest first."""
+    by, cr = gov.get("companies") or {}, {x["ticker"]: x for x in credits(rows)}
+    keep, out = ("signal", "name", "score", "text", "source", "url"), []
+    for r in rows:
+        why = {x["signal"]: x for x in r.get("reasons") or []}
+        c = (by.get(r.get("ticker")) or {}).get("contracts", 0)
+        c = c if c >= CONTRACT_MIN and "GOV" in why else 0
+        t = cr.get(r.get("ticker"))
+        if not (c or t):
+            continue
+        got = [why[k] for k in ("SUPP", "TAXC", "M.3") if t and k in why]
+        got += [why[k] for k in ("U.2", "U.6", "A.1", "A.3", "M.3") if k in why and why[k]["score"] < 47.5 and why[k] not in got]
+        out.append({"company": r["company"], "ticker": r["ticker"], "composite": r["composite"], "industry_group": r.get("industry_group"),
+                    "contracts": c, "contract_text": why["GOV"]["text"].split(" Contracts are payment")[0] if c else None, "contract_url": why["GOV"]["url"] if c else None,
+                    "credits": t["amount"] if t else 0, "facts": [{k: x[k] for k in keep} for x in got]})
+    out.sort(key=lambda x: -(x["contracts"] + x["credits"]))
+    return out
+
+
 def contracts(rows, gov):
     by, of = gov.get("companies") or {}, {"U.2", "U.6", "A.1", "A.3", "M.3"}
     checked = [r for r in rows if (by.get(r.get("ticker")) or {}).get("contracts", 0) >= CONTRACT_MIN]
@@ -88,7 +109,7 @@ def contracts(rows, gov):
             out.append({"company": r["company"], "ticker": r["ticker"], "composite": r["composite"], "industry_group": r.get("industry_group"), "contracts": by[r["ticker"]]["contracts"],
                         "contract_text": g["text"].split(" Contracts are payment")[0], "url": g["url"], "facts": [{k: x[k] for k in ("signal", "name", "score", "text", "source", "url")} for x in low]})
     out.sort(key=lambda x: -x["contracts"])
-    return {"credits": credits(rows), "rule": f"Graded companies awarded ${CONTRACT_MIN // 10**6} million or more in federal contracts in 12 months, with a measured signal under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid.",
+    return {"money": money(rows, gov), "credits": credits(rows), "rule": f"Graded companies awarded ${CONTRACT_MIN // 10**6} million or more in federal contracts in 12 months, with a measured signal under 47.5 on injuries, worker pay, greenhouse gases, toxic releases or taxes paid.",
             "read": (gov.get("meta") or {}).get("read"), "checked": len(checked), "checked_total": sum(by[r["ticker"]]["contracts"] for r in checked), "companies": out}
 
 
