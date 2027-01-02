@@ -1,12 +1,12 @@
 {
  "rule": "A measured signal at 35 or lower, or a late SEC report or restatement in the last three years. How much a company says about its workers (N.3) is not one.",
  "graded": 963,
- "with_signs": 353,
+ "with_signs": 360,
  "by_signs": {
   "4": 1,
   "3": 6,
-  "2": 29,
-  "1": 317
+  "2": 31,
+  "1": 322
  },
  "companies": [
   {
@@ -71,7 +71,7 @@
      "signal": "M.1",
      "name": "Complaint volume",
      "score": 31,
-     "text": "The CFPB received 68,154 complaints about it since January 2, 2024, or 66,785 for every 10,000 workers.",
+     "text": "The CFPB received 68,189 complaints about it since January 3, 2024, or 66,819 for every 10,000 workers.",
      "source": "CFPB complaint database",
      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=Block%2C+Inc."
     },
@@ -190,7 +190,7 @@
   {
    "company": "HF Sinclair Corp",
    "ticker": "DINO",
-   "composite": 44,
+   "composite": 45,
    "industry_group": "Transportation",
    "signs": 3,
    "measured": 6,
@@ -352,8 +352,8 @@
     {
      "signal": "M.3",
      "name": "Taxes paid",
-     "score": 32.5,
-     "text": "From 2022 to 2026 it paid $3.2 billion in income tax on $114.5 billion of profit: $3 of every $100. The typical company in its industry (Technology Equipment) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "score": 32.2,
+     "text": "From 2022 to 2026 it paid $3.2 billion in income tax on $114.5 billion of profit: $3 of every $100. The typical company in its industry (Technology Equipment) pays $21, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=723125&type=10-K"
     }
@@ -412,32 +412,6 @@
    ]
   },
   {
-   "company": "EAGLE MATERIALS INC",
-   "ticker": "EXP",
-   "composite": 41,
-   "industry_group": "Construction and Building Materials",
-   "signs": 2,
-   "measured": 6,
-   "facts": [
-    {
-     "signal": "A.1",
-     "name": "Greenhouse gases",
-     "score": 20.0,
-     "text": "14 US sites reported 5,508,638 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 27.0 times the typical reporting company we measure.",
-     "source": "EPA Greenhouse Gas Reporting Program",
-     "url": "https://www.epa.gov/ghgreporting/data-sets"
-    },
-    {
-     "signal": "A.3",
-     "name": "Toxic releases",
-     "score": 21.1,
-     "text": "24 US sites reported 455,356 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 83.8 times the typical reporting company in its industry.",
-     "source": "EPA Toxics Release Inventory",
-     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
-    }
-   ]
-  },
-  {
    "company": "3M CO",
    "ticker": "MMM",
    "composite": 42,
@@ -458,6 +432,32 @@
      "name": "Toxic releases",
      "score": 20.0,
      "text": "39 US sites reported 1,729,879 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 226 times the typical reporting company in its industry.",
+     "source": "EPA Toxics Release Inventory",
+     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+    }
+   ]
+  },
+  {
+   "company": "EAGLE MATERIALS INC",
+   "ticker": "EXP",
+   "composite": 42,
+   "industry_group": "Construction and Building Materials",
+   "signs": 2,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "A.1",
+     "name": "Greenhouse gases",
+     "score": 20.0,
+     "text": "14 US sites reported 5,508,638 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 27.0 times the typical reporting company we measure.",
+     "source": "EPA Greenhouse Gas Reporting Program",
+     "url": "https://www.epa.gov/ghgreporting/data-sets"
+    },
+    {
+     "signal": "A.3",
+     "name": "Toxic releases",
+     "score": 21.1,
+     "text": "24 US sites reported 455,356 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 83.8 times the typical reporting company in its industry.",
      "source": "EPA Toxics Release Inventory",
      "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
     }
@@ -508,10 +508,36 @@
     {
      "signal": "M.3",
      "name": "Taxes paid",
-     "score": 31.9,
-     "text": "From 2021 to 2026, in the 5 years with both figures, it paid $189 million in income tax on $8.7 billion of profit: $2 of every $100. The typical company in its industry (Technology Equipment) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "score": 31.4,
+     "text": "From 2022 to 2026, in the 4 years with both figures, it paid $145 million in income tax on $7.3 billion of profit: $2 of every $100. The typical company in its industry (Technology Equipment) pays $21, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1137789&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "TransUnion",
+   "ticker": "TRU",
+   "composite": 42,
+   "industry_group": "Software and Business Services",
+   "signs": 2,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 26.9,
+     "text": "Its median worker makes $47,057, 66% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1552033/000119312526121876/d42958ddef14a.htm"
+    },
+    {
+     "signal": "N.5",
+     "name": "SEC filing record",
+     "score": 30.0,
+     "text": "In the last three years, on January 8, 2024 it told the SEC that earlier financial statements should no longer be relied on.",
+     "source": "SEC filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1552033/000155203324000003/"
     }
    ]
   },
@@ -526,8 +552,8 @@
     {
      "signal": "M.3",
      "name": "Taxes paid",
-     "score": 31.5,
-     "text": "From 2021 to 2025 it got $542 million more back in income tax than it paid, on $3.3 billion of profit. The typical company in its industry (Utilities) pays $2, and the federal rate is $21; it is compared with the lower of the two.",
+     "score": 30.0,
+     "text": "From 2022 to 2025 it got $545 million more back in income tax than it paid, on $2.7 billion of profit. The typical company in its industry (Utilities) pays $2, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=352541&type=10-K"
     },
@@ -561,9 +587,35 @@
      "signal": "M.1",
      "name": "Complaint volume",
      "score": 33,
-     "text": "The CFPB received 17,456 complaints about it since January 2, 2024, or 74,029 for every 10,000 workers.",
+     "text": "The CFPB received 17,458 complaints about it since January 3, 2024, or 74,037 for every 10,000 workers.",
      "source": "CFPB complaint database",
      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=Affirm+Holdings%2C+Inc"
+    }
+   ]
+  },
+  {
+   "company": "GAP INC",
+   "ticker": "GAP",
+   "composite": 43,
+   "industry_group": "Retail",
+   "signs": 2,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 26.6,
+     "text": "Its median worker makes $10,170, 66% less than at the typical company in its industry (Retail): $30,050. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/39911/000162828026021740/gps-20260325.htm"
+    },
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 34.0,
+     "text": "From 2022 to 2025 it paid $133 million in income tax on $2.7 billion of profit: $5 of every $100. The typical company in its industry (Retail) pays $22, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=39911&type=10-K"
     }
    ]
   },
@@ -620,6 +672,32 @@
    ]
   },
   {
+   "company": "SOUTHWEST AIRLINES CO",
+   "ticker": "LUV",
+   "composite": 43,
+   "industry_group": "Transportation",
+   "signs": 2,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "U.2",
+     "name": "Worker injuries",
+     "score": 29.5,
+     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 76% above the rate expected for its type of work and size of site: 10.5 per 100 full-time workers at its US sites in 2024, against 6.0. That covers 140 US sites with 83,456 workers.",
+     "source": "OSHA Form 300A, 2024",
+     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+    },
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 30.0,
+     "text": "From 2022 to 2025 it got $89 million more back in income tax than it paid, on $2.5 billion of profit. The typical company in its industry (Transportation) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=92380&type=10-K"
+    }
+   ]
+  },
+  {
    "company": "BOSTON BEER CO INC",
    "ticker": "SAM",
    "composite": 44,
@@ -639,35 +717,9 @@
      "signal": "M.3",
      "name": "Taxes paid",
      "score": 30.0,
-     "text": "From 2021 to 2025 it got $164 million more back in income tax than it paid, on $449 million of profit. The typical company in its industry (Beverages) pays $22, and the federal rate is $21; it is compared with the lower of the two.",
+     "text": "From 2022 to 2025 it got $123 million more back in income tax than it paid, on $442 million of profit. The typical company in its industry (Beverages) pays $21, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=949870&type=10-K"
-    }
-   ]
-  },
-  {
-   "company": "DARLING INGREDIENTS INC.",
-   "ticker": "DAR",
-   "composite": 44,
-   "industry_group": "Food Products",
-   "signs": 2,
-   "measured": 7,
-   "facts": [
-    {
-     "signal": "A.3",
-     "name": "Toxic releases",
-     "score": 20.0,
-     "text": "28 US sites reported 5,056,364 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 128 times the typical reporting company in its industry.",
-     "source": "EPA Toxics Release Inventory",
-     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
-    },
-    {
-     "signal": "A.1",
-     "name": "Greenhouse gases",
-     "score": 21.6,
-     "text": "14 US sites reported 491,724 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 3.7 times the typical reporting company in its industry.",
-     "source": "EPA Greenhouse Gas Reporting Program",
-     "url": "https://www.epa.gov/ghgreporting/data-sets"
     }
    ]
   },
@@ -694,6 +746,32 @@
      "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 70% above the rate expected for its type of work and size of site: 1.1 per 100 full-time workers at its US sites in 2024, against 0.6. That covers 6 US sites with 6,333 workers, out of 57,000 worldwide.",
      "source": "OSHA Form 300A, 2024",
      "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+    }
+   ]
+  },
+  {
+   "company": "DARLING INGREDIENTS INC.",
+   "ticker": "DAR",
+   "composite": 45,
+   "industry_group": "Food Products",
+   "signs": 2,
+   "measured": 7,
+   "facts": [
+    {
+     "signal": "A.3",
+     "name": "Toxic releases",
+     "score": 20.0,
+     "text": "28 US sites reported 5,056,364 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 128 times the typical reporting company in its industry.",
+     "source": "EPA Toxics Release Inventory",
+     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+    },
+    {
+     "signal": "A.1",
+     "name": "Greenhouse gases",
+     "score": 21.6,
+     "text": "14 US sites reported 491,724 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 3.7 times the typical reporting company in its industry.",
+     "source": "EPA Greenhouse Gas Reporting Program",
+     "url": "https://www.epa.gov/ghgreporting/data-sets"
     }
    ]
   },
@@ -746,32 +824,6 @@
      "text": "It has 54% fewer workers per dollar of sales than the typical company in its industry (Autos and Trucks): $1,108,089 in sales per worker, against $514,651. Its report counts 169,000 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm"
-    }
-   ]
-  },
-  {
-   "company": "Vistra Corp.",
-   "ticker": "VST",
-   "composite": 45,
-   "industry_group": "Utilities",
-   "signs": 2,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "A.1",
-     "name": "Greenhouse gases",
-     "score": 23.6,
-     "text": "40 US sites reported 86,320,993 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 3.4 times the typical reporting company in its industry.",
-     "source": "EPA Greenhouse Gas Reporting Program",
-     "url": "https://www.epa.gov/ghgreporting/data-sets"
-    },
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 31.2,
-     "text": "It has 58% fewer workers per dollar of sales than the typical company in its industry (Utilities): $2,775,900 in sales per worker, against $1,164,612. Its report counts 6,390 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm"
     }
    ]
   },
@@ -854,28 +906,28 @@
    ]
   },
   {
-   "company": "TransUnion",
-   "ticker": "TRU",
+   "company": "Vistra Corp.",
+   "ticker": "VST",
    "composite": 46,
-   "industry_group": "Software and Business Services",
+   "industry_group": "Utilities",
    "signs": 2,
-   "measured": 5,
+   "measured": 6,
    "facts": [
     {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 26.9,
-     "text": "Its median worker makes $47,057, 66% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1552033/000119312526121876/d42958ddef14a.htm"
+     "signal": "A.1",
+     "name": "Greenhouse gases",
+     "score": 23.6,
+     "text": "40 US sites reported 86,320,993 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 3.4 times the typical reporting company in its industry.",
+     "source": "EPA Greenhouse Gas Reporting Program",
+     "url": "https://www.epa.gov/ghgreporting/data-sets"
     },
     {
-     "signal": "N.5",
-     "name": "SEC filing record",
-     "score": 30.0,
-     "text": "In the last three years, on January 8, 2024 it told the SEC that earlier financial statements should no longer be relied on.",
-     "source": "SEC filings",
-     "url": "https://www.sec.gov/Archives/edgar/data/1552033/000155203324000003/"
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 31.2,
+     "text": "It has 58% fewer workers per dollar of sales than the typical company in its industry (Utilities): $2,775,900 in sales per worker, against $1,164,612. Its report counts 6,390 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm"
     }
    ]
   },
@@ -950,8 +1002,8 @@
     {
      "signal": "M.3",
      "name": "Taxes paid",
-     "score": 33.5,
-     "text": "From 2021 to 2025 it paid $44 million in income tax on $977 million of profit: $5 of every $100. The typical company in its industry (Entertainment and Recreation) pays $21, and the federal rate is $21; it is compared with the lower of the two.",
+     "score": 33.6,
+     "text": "From 2022 to 2025 it paid $42 million in income tax on $925 million of profit: $5 of every $100. The typical company in its industry (Entertainment and Recreation) pays $23, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1637207&type=10-K"
     }
@@ -1010,24 +1062,6 @@
    ]
   },
   {
-   "company": "KKR & Co. Inc.",
-   "ticker": "KKR",
-   "composite": 35,
-   "industry_group": "Banking, Insurance and Real Estate",
-   "signs": 1,
-   "measured": 2,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 20.0,
-     "text": "It has 76% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $3,859,668 in sales per worker, against $944,554. Its report counts 5,043 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm"
-    }
-   ]
-  },
-  {
    "company": "SHOPIFY INC.",
    "ticker": "SHOP",
    "composite": 35,
@@ -1078,6 +1112,24 @@
      "text": "It has 88% fewer workers per dollar of sales than the typical company in its industry (Retail): $2,685,388 in sales per worker, against $312,630. Its report counts 389 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1130713/000113071326000018/bbby-20251231.htm"
+    }
+   ]
+  },
+  {
+   "company": "KKR & Co. Inc.",
+   "ticker": "KKR",
+   "composite": 38,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 3,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 20.0,
+     "text": "It has 76% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $3,859,668 in sales per worker, against $944,554. Its report counts 5,043 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm"
     }
    ]
   },
@@ -1838,24 +1890,6 @@
    ]
   },
   {
-   "company": "General Motors Company",
-   "ticker": "GM",
-   "composite": 43,
-   "industry_group": "Autos and Trucks",
-   "signs": 1,
-   "measured": 6,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 31.9,
-     "text": "It has 57% fewer workers per dollar of sales than the typical company in its industry (Autos and Trucks): $1,186,019 in sales per worker, against $514,651. Its report counts 156,000 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
-    }
-   ]
-  },
-  {
    "company": "HP INC",
    "ticker": "HPQ",
    "composite": 43,
@@ -1870,6 +1904,24 @@
      "text": "It has 66% fewer workers per dollar of sales than the typical company in its industry (Technology Equipment): $1,210,540 in sales per worker, against $415,910. Its report counts 50,000 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000057/hpq-20261031.htm"
+    }
+   ]
+  },
+  {
+   "company": "HUMANA INC",
+   "ticker": "HUM",
+   "composite": 43,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 3,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 34.5,
+     "text": "It has 51% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $1,933,552 in sales per worker, against $944,554. Its report counts 67,060 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/49071/000004907126000009/hum-20251231.htm"
     }
    ]
   },
@@ -1910,20 +1962,20 @@
    ]
   },
   {
-   "company": "LANDSTAR SYSTEM INC",
-   "ticker": "LSTR",
+   "company": "MICROCHIP TECHNOLOGY INC",
+   "ticker": "MCHP",
    "composite": 43,
-   "industry_group": "Transportation",
+   "industry_group": "Technology Equipment",
    "signs": 1,
-   "measured": 4,
+   "measured": 6,
    "facts": [
     {
-     "signal": "H.1",
-     "name": "Workers for its sales",
+     "signal": "A.1",
+     "name": "Greenhouse gases",
      "score": 20.0,
-     "text": "It has 88% fewer workers per dollar of sales than the typical company in its industry (Transportation): $3,442,496 in sales per worker, against $403,177. Its report counts 1,378 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526064756/d66072d10k.htm"
+     "text": "3 US sites reported 472,938 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 16.5 times the typical reporting company in its industry.",
+     "source": "EPA Greenhouse Gas Reporting Program",
+     "url": "https://www.epa.gov/ghgreporting/data-sets"
     }
    ]
   },
@@ -2014,24 +2066,6 @@
      "text": "When customers complain to the CFPB, it gives them relief 16 percentage points less often than the average for the same products (1,161 complaints compared).",
      "source": "CFPB complaint database",
      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=ROBINHOOD+MARKETS+INC."
-    }
-   ]
-  },
-  {
-   "company": "Shift4 Payments, Inc.",
-   "ticker": "FOUR",
-   "composite": 43,
-   "industry_group": "Software and Business Services",
-   "signs": 1,
-   "measured": 3,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 34.1,
-     "text": "Its median worker makes $65,478, 52% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1794669/000119312526197191/d34878ddef14a.htm"
     }
    ]
   },
@@ -2162,24 +2196,6 @@
    ]
   },
   {
-   "company": "ARROW ELECTRONICS, INC.",
-   "ticker": "ARW",
-   "composite": 44,
-   "industry_group": "Wholesale",
-   "signs": 1,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "U.2",
-     "name": "Worker injuries",
-     "score": 27.3,
-     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 88% above the rate expected for its type of work and size of site: 1.6 per 100 full-time workers at its US sites in 2024, against 0.8. That covers 15 US sites with 2,829 workers, out of 22,230 worldwide.",
-     "source": "OSHA Form 300A, 2024",
-     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
-    }
-   ]
-  },
-  {
    "company": "AVIS BUDGET GROUP, INC.",
    "ticker": "CAR",
    "composite": 44,
@@ -2248,6 +2264,42 @@
      "text": "It has 75% fewer workers per dollar of sales than the typical company in its industry (Software and Business Services): $1,664,928 in sales per worker, against $423,106. Its report counts 580 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1830043/000183004326000027/bmbl-20251231.htm"
+    }
+   ]
+  },
+  {
+   "company": "CNX Resources Corp",
+   "ticker": "CNX",
+   "composite": 44,
+   "industry_group": "Oil and Gas",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 32.2,
+     "text": "From 2023 to 2025 it paid $21 million in income tax on $2.9 billion of profit: $1 of every $100. The typical company in its industry (Oil and Gas) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1070412&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "Chord Energy Corp",
+   "ticker": "CHRD",
+   "composite": 44,
+   "industry_group": "Oil and Gas",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 35.0,
+     "text": "From 2022 to 2025 it paid $158 million in income tax on $4.5 billion of profit: $4 of every $100. The typical company in its industry (Oil and Gas) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1486159&type=10-K"
     }
    ]
   },
@@ -2360,20 +2412,20 @@
    ]
   },
   {
-   "company": "GAP INC",
-   "ticker": "GAP",
+   "company": "General Motors Company",
+   "ticker": "GM",
    "composite": 44,
-   "industry_group": "Retail",
+   "industry_group": "Autos and Trucks",
    "signs": 1,
-   "measured": 4,
+   "measured": 6,
    "facts": [
     {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 26.6,
-     "text": "Its median worker makes $10,170, 66% less than at the typical company in its industry (Retail): $30,050. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/39911/000162828026021740/gps-20260325.htm"
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 31.9,
+     "text": "It has 57% fewer workers per dollar of sales than the typical company in its industry (Autos and Trucks): $1,186,019 in sales per worker, against $514,651. Its report counts 156,000 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
     }
    ]
   },
@@ -2414,10 +2466,10 @@
    ]
   },
   {
-   "company": "LENNAR CORP /NEW/",
-   "ticker": "LEN",
+   "company": "LANDSTAR SYSTEM INC",
+   "ticker": "LSTR",
    "composite": 44,
-   "industry_group": "Construction and Building Materials",
+   "industry_group": "Transportation",
    "signs": 1,
    "measured": 4,
    "facts": [
@@ -2425,9 +2477,9 @@
      "signal": "H.1",
      "name": "Workers for its sales",
      "score": 20.0,
-     "text": "It has 85% fewer workers per dollar of sales than the typical company in its industry (Construction and Building Materials): $2,727,971 in sales per worker, against $420,705.",
+     "text": "It has 88% fewer workers per dollar of sales than the typical company in its industry (Transportation): $3,442,496 in sales per worker, against $403,177. Its report counts 1,378 workers.",
      "source": "SEC annual report",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=920760&type=10-K"
+     "url": "https://www.sec.gov/Archives/edgar/data/853816/000119312526064756/d66072d10k.htm"
     }
    ]
   },
@@ -2450,42 +2502,6 @@
    ]
   },
   {
-   "company": "LOEWS CORP",
-   "ticker": "L",
-   "composite": 44,
-   "industry_group": "Banking, Insurance and Real Estate",
-   "signs": 1,
-   "measured": 6,
-   "facts": [
-    {
-     "signal": "U.2",
-     "name": "Worker injuries",
-     "score": 32.3,
-     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 63% above the rate expected for its type of work and size of site: 6.4 per 100 full-time workers at its US sites in 2024, against 3.9. That covers 14 US sites with 6,149 workers, out of 13,100 worldwide.",
-     "source": "OSHA Form 300A, 2024",
-     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
-    }
-   ]
-  },
-  {
-   "company": "MICROCHIP TECHNOLOGY INC",
-   "ticker": "MCHP",
-   "composite": 44,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 7,
-   "facts": [
-    {
-     "signal": "A.1",
-     "name": "Greenhouse gases",
-     "score": 20.0,
-     "text": "3 US sites reported 472,938 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 16.5 times the typical reporting company in its industry.",
-     "source": "EPA Greenhouse Gas Reporting Program",
-     "url": "https://www.epa.gov/ghgreporting/data-sets"
-    }
-   ]
-  },
-  {
    "company": "MOLINA HEALTHCARE, INC.",
    "ticker": "MOH",
    "composite": 44,
@@ -2500,6 +2516,24 @@
      "text": "It has 60% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $2,390,842 in sales per worker, against $944,554. Its report counts 19,000 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1179929/000117992926000005/moh-20251231.htm"
+    }
+   ]
+  },
+  {
+   "company": "MSCI Inc.",
+   "ticker": "MSCI",
+   "composite": 44,
+   "industry_group": "Software and Business Services",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 30.8,
+     "text": "Its median worker makes $56,294, 59% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000023/msci-20260310.htm"
     }
    ]
   },
@@ -2540,24 +2574,6 @@
    ]
   },
   {
-   "company": "NOV Inc.",
-   "ticker": "NOV",
-   "composite": 44,
-   "industry_group": "Industrial Machinery",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "A.3",
-     "name": "Toxic releases",
-     "score": 20.1,
-     "text": "28 US sites reported 456,324 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 98.5 times the typical reporting company in its industry.",
-     "source": "EPA Toxics Release Inventory",
-     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
-    }
-   ]
-  },
-  {
    "company": "OMEGA HEALTHCARE INVESTORS INC",
    "ticker": "OHI",
    "composite": 44,
@@ -2572,6 +2588,24 @@
      "text": "It has 95% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $17,247,812 in sales per worker, against $944,554.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=888491&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "PACCAR INC",
+   "ticker": "PCAR",
+   "composite": 44,
+   "industry_group": "Autos and Trucks",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 33.6,
+     "text": "It has 53% fewer workers per dollar of sales than the typical company in its industry (Autos and Trucks): $1,098,255 in sales per worker, against $514,651. Its report counts 25,900 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm"
     }
    ]
   },
@@ -2702,6 +2736,24 @@
    ]
   },
   {
+   "company": "United Airlines Holdings, Inc.",
+   "ticker": "UAL",
+   "composite": 44,
+   "industry_group": "Transportation",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 30.9,
+     "text": "From 2022 to 2025 it paid $165 million in income tax on $12.9 billion of profit: $1 of every $100. The typical company in its industry (Transportation) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=100517&type=10-K"
+    }
+   ]
+  },
+  {
    "company": "W. P. Carey Inc.",
    "ticker": "WPC",
    "composite": 44,
@@ -2774,20 +2826,20 @@
    ]
   },
   {
-   "company": "AMKOR TECHNOLOGY, INC.",
-   "ticker": "AMKR",
+   "company": "ARROW ELECTRONICS, INC.",
+   "ticker": "ARW",
    "composite": 45,
-   "industry_group": "Technology Equipment",
+   "industry_group": "Wholesale",
    "signs": 1,
-   "measured": 4,
+   "measured": 5,
    "facts": [
     {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 20.0,
-     "text": "Its median worker makes $18,442, 79% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1047127/000119312526140275/d943236ddef14a.htm"
+     "signal": "U.2",
+     "name": "Worker injuries",
+     "score": 27.3,
+     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 88% above the rate expected for its type of work and size of site: 1.6 per 100 full-time workers at its US sites in 2024, against 0.8. That covers 15 US sites with 2,829 workers, out of 22,230 worldwide.",
+     "source": "OSHA Form 300A, 2024",
+     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
     }
    ]
   },
@@ -2810,24 +2862,6 @@
    ]
   },
   {
-   "company": "AXON ENTERPRISE, INC.",
-   "ticker": "AXON",
-   "composite": 45,
-   "industry_group": "Other Industries",
-   "signs": 1,
-   "measured": 3,
-   "facts": [
-    {
-     "signal": "N.5",
-     "name": "SEC filing record",
-     "score": 30.0,
-     "text": "In the last three years, on May 7, 2025 it told the SEC that earlier financial statements should no longer be relied on.",
-     "source": "SEC filings",
-     "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000074/"
-    }
-   ]
-  },
-  {
    "company": "Alcoa Corp",
    "ticker": "AA",
    "composite": 45,
@@ -2846,6 +2880,42 @@
    ]
   },
   {
+   "company": "CHOICE HOTELS INTERNATIONAL INC /DE",
+   "ticker": "CHH",
+   "composite": 45,
+   "industry_group": "Restaurants and Hotels",
+   "signs": 1,
+   "measured": 3,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 20.0,
+     "text": "It has 79% fewer workers per dollar of sales than the typical company in its industry (Restaurants and Hotels): $910,372 in sales per worker, against $193,788.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1046311&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "Cigna Group",
+   "ticker": "CI",
+   "composite": 45,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 20.0,
+     "text": "It has 77% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $4,060,561 in sales per worker, against $944,554. Its report counts 67,700 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1739940/000173994026000006/ci-20251231.htm"
+    }
+   ]
+  },
+  {
    "company": "DEXCOM INC",
    "ticker": "DXCM",
    "composite": 45,
@@ -2860,24 +2930,6 @@
      "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 2.1 times the rate expected for its type of work and size of site: 1.4 per 100 full-time workers at its US sites in 2024, against 0.6. That covers 3 US sites with 5,981 workers, out of 11,100 worldwide.",
      "source": "OSHA Form 300A, 2024",
      "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
-    }
-   ]
-  },
-  {
-   "company": "Diamondback Energy, Inc.",
-   "ticker": "FANG",
-   "composite": 45,
-   "industry_group": "Oil and Gas",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "M.3",
-     "name": "Taxes paid",
-     "score": 30.0,
-     "text": "From 2021 to 2024 it got $1.5 billion more back in income tax than it paid, on $17.4 billion of profit. The typical company in its industry (Oil and Gas) pays $15, and the federal rate is $21; it is compared with the lower of the two.",
-     "source": "SEC annual reports",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1539838&type=10-K"
     }
    ]
   },
@@ -2929,27 +2981,9 @@
      "signal": "M.1",
      "name": "Complaint volume",
      "score": 20,
-     "text": "The CFPB received 4,498,022 complaints about it since January 2, 2024, or 2,998,681 for every 10,000 workers.",
+     "text": "The CFPB received 4,499,372 complaints about it since January 3, 2024, or 2,999,581 for every 10,000 workers.",
      "source": "CFPB complaint database",
      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=EQUIFAX%2C+INC."
-    }
-   ]
-  },
-  {
-   "company": "FirstCash Holdings, Inc.",
-   "ticker": "FCFS",
-   "composite": 45,
-   "industry_group": "Retail",
-   "signs": 1,
-   "measured": 3,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 33.2,
-     "text": "Its median worker makes $13,847, 54% less than at the typical company in its industry (Retail): $30,050. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/840489/000110465926049885/tm2610930d9_def14a.htm"
     }
    ]
   },
@@ -3008,42 +3042,6 @@
    ]
   },
   {
-   "company": "Grand Canyon Education, Inc.",
-   "ticker": "LOPE",
-   "composite": 45,
-   "industry_group": "Software and Business Services",
-   "signs": 1,
-   "measured": 3,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 32.9,
-     "text": "Its median worker makes $62,115, 55% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1434588/000110465926047719/lope-20260610xdef14a.htm"
-    }
-   ]
-  },
-  {
-   "company": "HONEYWELL INTERNATIONAL INC",
-   "ticker": "HON",
-   "composite": 45,
-   "industry_group": "Aerospace, Ships and Railroad Equipment",
-   "signs": 1,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "A.3",
-     "name": "Toxic releases",
-     "score": 30.8,
-     "text": "31 US sites reported 1,619,634 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 19.0 times the typical reporting company in its industry.",
-     "source": "EPA Toxics Release Inventory",
-     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
-    }
-   ]
-  },
-  {
    "company": "HORTON D R INC /DE/",
    "ticker": "DHI",
    "composite": 45,
@@ -3062,20 +3060,38 @@
    ]
   },
   {
-   "company": "HUMANA INC",
-   "ticker": "HUM",
+   "company": "LENNAR CORP /NEW/",
+   "ticker": "LEN",
    "composite": 45,
-   "industry_group": "Banking, Insurance and Real Estate",
+   "industry_group": "Construction and Building Materials",
    "signs": 1,
    "measured": 4,
    "facts": [
     {
      "signal": "H.1",
      "name": "Workers for its sales",
-     "score": 34.5,
-     "text": "It has 51% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $1,933,552 in sales per worker, against $944,554. Its report counts 67,060 workers.",
+     "score": 20.0,
+     "text": "It has 85% fewer workers per dollar of sales than the typical company in its industry (Construction and Building Materials): $2,727,971 in sales per worker, against $420,705.",
      "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/49071/000004907126000009/hum-20251231.htm"
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=920760&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "LOEWS CORP",
+   "ticker": "L",
+   "composite": 45,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "U.2",
+     "name": "Worker injuries",
+     "score": 32.3,
+     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 63% above the rate expected for its type of work and size of site: 6.4 per 100 full-time workers at its US sites in 2024, against 3.9. That covers 14 US sites with 6,149 workers, out of 13,100 worldwide.",
+     "source": "OSHA Form 300A, 2024",
+     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
     }
    ]
   },
@@ -3098,24 +3114,6 @@
    ]
   },
   {
-   "company": "MSCI Inc.",
-   "ticker": "MSCI",
-   "composite": 45,
-   "industry_group": "Software and Business Services",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 30.8,
-     "text": "Its median worker makes $56,294, 59% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000023/msci-20260310.htm"
-    }
-   ]
-  },
-  {
    "company": "Microsoft Corporation",
    "ticker": "MSFT",
    "composite": 45,
@@ -3134,20 +3132,38 @@
    ]
   },
   {
-   "company": "PACCAR INC",
-   "ticker": "PCAR",
+   "company": "NOV Inc.",
+   "ticker": "NOV",
    "composite": 45,
-   "industry_group": "Autos and Trucks",
+   "industry_group": "Industrial Machinery",
    "signs": 1,
-   "measured": 4,
+   "measured": 5,
    "facts": [
     {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 33.6,
-     "text": "It has 53% fewer workers per dollar of sales than the typical company in its industry (Autos and Trucks): $1,098,255 in sales per worker, against $514,651. Its report counts 25,900 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm"
+     "signal": "A.3",
+     "name": "Toxic releases",
+     "score": 20.1,
+     "text": "28 US sites reported 456,324 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 98.5 times the typical reporting company in its industry.",
+     "source": "EPA Toxics Release Inventory",
+     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+    }
+   ]
+  },
+  {
+   "company": "PORTLAND GENERAL ELECTRIC CO /OR/",
+   "ticker": "POR",
+   "composite": 45,
+   "industry_group": "Utilities",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 32.1,
+     "text": "From 2022 to 2025 it got $203 million more back in income tax than it paid, on $1.3 billion of profit. The typical company in its industry (Utilities) pays $2, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=784977&type=10-K"
     }
    ]
   },
@@ -3188,24 +3204,6 @@
    ]
   },
   {
-   "company": "SOUTHWEST AIRLINES CO",
-   "ticker": "LUV",
-   "composite": 45,
-   "industry_group": "Transportation",
-   "signs": 1,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "U.2",
-     "name": "Worker injuries",
-     "score": 29.5,
-     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 76% above the rate expected for its type of work and size of site: 10.5 per 100 full-time workers at its US sites in 2024, against 6.0. That covers 140 US sites with 83,456 workers.",
-     "source": "OSHA Form 300A, 2024",
-     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
-    }
-   ]
-  },
-  {
    "company": "Sabra Health Care REIT, Inc.",
    "ticker": "SBRA",
    "composite": 45,
@@ -3224,6 +3222,24 @@
    ]
   },
   {
+   "company": "Shift4 Payments, Inc.",
+   "ticker": "FOUR",
+   "composite": 45,
+   "industry_group": "Software and Business Services",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 34.1,
+     "text": "Its median worker makes $65,478, 52% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1794669/000119312526197191/d34878ddef14a.htm"
+    }
+   ]
+  },
+  {
    "company": "Voya Financial, Inc.",
    "ticker": "VOYA",
    "composite": 45,
@@ -3234,10 +3250,28 @@
     {
      "signal": "M.3",
      "name": "Taxes paid",
-     "score": 31.5,
-     "text": "From 2021 to 2025 it paid $52 million in income tax on $5.8 billion of profit: $1 of every $100. The typical company in its industry (Banking, Insurance and Real Estate) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "score": 32.3,
+     "text": "From 2022 to 2025 it paid $49 million in income tax on $2.7 billion of profit: $2 of every $100. The typical company in its industry (Banking, Insurance and Real Estate) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1535929&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "e.l.f. Beauty, Inc.",
+   "ticker": "ELF",
+   "composite": 45,
+   "industry_group": "Consumer Goods",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 24.9,
+     "text": "It has 69% fewer workers per dollar of sales than the typical company in its industry (Consumer Goods): $1,927,529 in sales per worker, against $605,374. Its report counts 849 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1600033/000160003326000020/elf-20260331.htm"
     }
    ]
   },
@@ -3296,6 +3330,24 @@
    ]
   },
   {
+   "company": "AMKOR TECHNOLOGY, INC.",
+   "ticker": "AMKR",
+   "composite": 46,
+   "industry_group": "Technology Equipment",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 20.0,
+     "text": "Its median worker makes $18,442, 79% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1047127/000119312526140275/d943236ddef14a.htm"
+    }
+   ]
+  },
+  {
    "company": "ASML Holding N.V.",
    "ticker": "ASML",
    "composite": 46,
@@ -3307,7 +3359,7 @@
      "signal": "H.1",
      "name": "Workers for its sales",
      "score": 34.3,
-     "text": "It has 52% fewer workers per dollar of sales than the typical company in its industry (Industrial Machinery): $771,471 in sales per worker, against $373,116.",
+     "text": "It has 52% fewer workers per dollar of sales than the typical company in its industry (Industrial Machinery): $770,896 in sales per worker, against $373,116.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=937966&type=10-K"
     }
@@ -3368,24 +3420,6 @@
    ]
   },
   {
-   "company": "BWX Technologies, Inc.",
-   "ticker": "BWXT",
-   "composite": 46,
-   "industry_group": "Industrial Machinery",
-   "signs": 1,
-   "measured": 6,
-   "facts": [
-    {
-     "signal": "A.3",
-     "name": "Toxic releases",
-     "score": 20.0,
-     "text": "5 US sites reported 480,654 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 284 times the typical reporting company in its industry.",
-     "source": "EPA Toxics Release Inventory",
-     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
-    }
-   ]
-  },
-  {
    "company": "Broadcom Inc.",
    "ticker": "AVGO",
    "composite": 46,
@@ -3400,24 +3434,6 @@
      "text": "It has 88% fewer workers per dollar of sales than the typical company in its industry (Technology Equipment): $3,436,484 in sales per worker, against $415,910. Its report counts 31,000 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
-    }
-   ]
-  },
-  {
-   "company": "C. H. ROBINSON WORLDWIDE, INC.",
-   "ticker": "CHRW",
-   "composite": 46,
-   "industry_group": "Transportation",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 23.5,
-     "text": "It has 71% fewer workers per dollar of sales than the typical company in its industry (Transportation): $1,369,276 in sales per worker, against $403,177. Its report counts 11,855 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/chrw-20251231.htm"
     }
    ]
   },
@@ -3476,20 +3492,20 @@
    ]
   },
   {
-   "company": "Cigna Group",
-   "ticker": "CI",
+   "company": "DECKERS OUTDOOR CORP",
+   "ticker": "DECK",
    "composite": 46,
-   "industry_group": "Banking, Insurance and Real Estate",
+   "industry_group": "Apparel",
    "signs": 1,
    "measured": 4,
    "facts": [
     {
      "signal": "H.1",
      "name": "Workers for its sales",
-     "score": 20.0,
-     "text": "It has 77% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $4,060,561 in sales per worker, against $944,554. Its report counts 67,700 workers.",
+     "score": 30.0,
+     "text": "It has 60% fewer workers per dollar of sales than the typical company in its industry (Apparel): $912,049 in sales per worker, against $361,293. Its report counts 6,000 workers.",
      "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1739940/000173994026000006/ci-20251231.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/deck-20260331.htm"
     }
    ]
   },
@@ -3548,20 +3564,38 @@
    ]
   },
   {
-   "company": "GENERAL MILLS INC",
-   "ticker": "GIS",
+   "company": "FirstCash Holdings, Inc.",
+   "ticker": "FCFS",
    "composite": 46,
-   "industry_group": "Food Products",
+   "industry_group": "Retail",
    "signs": 1,
-   "measured": 5,
+   "measured": 3,
    "facts": [
     {
-     "signal": "U.2",
-     "name": "Worker injuries",
-     "score": 23.5,
-     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 2.1 times the rate expected for its type of work and size of site: 2.8 per 100 full-time workers at its US sites in 2024, against 1.3. That covers 23 US sites with 14,260 workers, out of 30,000 worldwide.",
-     "source": "OSHA Form 300A, 2024",
-     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 33.2,
+     "text": "Its median worker makes $13,847, 54% less than at the typical company in its industry (Retail): $30,050. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/840489/000110465926049885/tm2610930d9_def14a.htm"
+    }
+   ]
+  },
+  {
+   "company": "Grand Canyon Education, Inc.",
+   "ticker": "LOPE",
+   "composite": 46,
+   "industry_group": "Software and Business Services",
+   "signs": 1,
+   "measured": 3,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 32.9,
+     "text": "Its median worker makes $62,115, 55% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1434588/000110465926047719/lope-20260610xdef14a.htm"
     }
    ]
   },
@@ -3578,6 +3612,24 @@
      "name": "Toxic releases",
      "score": 20.0,
      "text": "2 US sites reported 120,258,784 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 17,091 times the typical reporting company we measure.",
+     "source": "EPA Toxics Release Inventory",
+     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+    }
+   ]
+  },
+  {
+   "company": "HONEYWELL INTERNATIONAL INC",
+   "ticker": "HON",
+   "composite": 46,
+   "industry_group": "Aerospace, Ships and Railroad Equipment",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "A.3",
+     "name": "Toxic releases",
+     "score": 30.8,
+     "text": "31 US sites reported 1,619,634 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 19.0 times the typical reporting company in its industry.",
      "source": "EPA Toxics Release Inventory",
      "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
     }
@@ -3674,6 +3726,24 @@
    ]
   },
   {
+   "company": "Matador Resources Co",
+   "ticker": "MTDR",
+   "composite": 46,
+   "industry_group": "Oil and Gas",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 34.4,
+     "text": "From 2022 to 2025 it paid $149 million in income tax on $5.1 billion of profit: $3 of every $100. The typical company in its industry (Oil and Gas) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1520006&type=10-K"
+    }
+   ]
+  },
+  {
    "company": "RENAISSANCERE HOLDINGS LTD",
    "ticker": "RNR",
    "composite": 46,
@@ -3710,6 +3780,24 @@
    ]
   },
   {
+   "company": "SANMINA CORP",
+   "ticker": "SANM",
+   "composite": 46,
+   "industry_group": "Technology Equipment",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 20.0,
+     "text": "Its median worker makes $12,825, 85% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/897723/000130817926000017/sanm-20260123.htm"
+    }
+   ]
+  },
+  {
    "company": "SITIME Corp",
    "ticker": "SITM",
    "composite": 46,
@@ -3728,20 +3816,20 @@
    ]
   },
   {
-   "company": "SYSCO CORP",
-   "ticker": "SYY",
+   "company": "Sensata Technologies Holding plc",
+   "ticker": "ST",
    "composite": 46,
-   "industry_group": "Wholesale",
+   "industry_group": "Technology Equipment",
    "signs": 1,
-   "measured": 5,
+   "measured": 3,
    "facts": [
     {
-     "signal": "M.2",
-     "name": "Data breaches",
-     "score": 34.1,
-     "text": "Data breaches on record: 2,691,852 accounts in 2026. Older breaches count less.",
-     "source": "Have I Been Pwned",
-     "url": "https://haveibeenpwned.com/PwnedWebsites"
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 20.0,
+     "text": "Its median worker makes $17,934, 79% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477294/000147729426000022/st-20260429.htm"
     }
    ]
   },
@@ -3782,20 +3870,20 @@
    ]
   },
   {
-   "company": "e.l.f. Beauty, Inc.",
-   "ticker": "ELF",
+   "company": "ZoomInfo Technologies Inc.",
+   "ticker": "GTM",
    "composite": 46,
-   "industry_group": "Consumer Goods",
+   "industry_group": "Software and Business Services",
    "signs": 1,
    "measured": 4,
    "facts": [
     {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 24.9,
-     "text": "It has 69% fewer workers per dollar of sales than the typical company in its industry (Consumer Goods): $1,927,529 in sales per worker, against $605,374. Its report counts 849 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1600033/000160003326000020/elf-20260331.htm"
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 34.7,
+     "text": "From 2022 to 2025 it paid $46 million in income tax on $809 million of profit: $6 of every $100. The typical company in its industry (Software and Business Services) pays $22, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1794515&type=10-K"
     }
    ]
   },
@@ -3814,6 +3902,42 @@
      "text": "It has 63% fewer workers per dollar of sales than the typical company in its industry (Technology Equipment): $1,117,387 in sales per worker, against $415,910. Its report counts 31,000 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+    }
+   ]
+  },
+  {
+   "company": "ALASKA AIR GROUP, INC.",
+   "ticker": "ALK",
+   "composite": 47,
+   "industry_group": "Transportation",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 33.3,
+     "text": "From 2022 to 2025 it paid $40 million in income tax on $1.1 billion of profit: $4 of every $100. The typical company in its industry (Transportation) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=766421&type=10-K"
+    }
+   ]
+  },
+  {
+   "company": "ALTRIA GROUP, INC.",
+   "ticker": "MO",
+   "composite": 47,
+   "industry_group": "Tobacco",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 20.0,
+     "text": "It has 87% fewer workers per dollar of sales than the typical company we measure: $3,945,593 in sales per worker, against $522,666. Its report counts 5,900 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000017/mo-20251231.htm"
     }
    ]
   },
@@ -3850,6 +3974,24 @@
      "text": "It has 72% fewer workers per dollar of sales than the typical company in its industry (Retail): $1,114,169 in sales per worker, against $312,630. Its report counts 24,800 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/350698/000162828026007800/an-20251231.htm"
+    }
+   ]
+  },
+  {
+   "company": "AXON ENTERPRISE, INC.",
+   "ticker": "AXON",
+   "composite": 47,
+   "industry_group": "Other Industries",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "N.5",
+     "name": "SEC filing record",
+     "score": 30.0,
+     "text": "In the last three years, on May 7, 2025 it told the SEC that earlier financial statements should no longer be relied on.",
+     "source": "SEC filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918325000074/"
     }
    ]
   },
@@ -3962,6 +4104,24 @@
    ]
   },
   {
+   "company": "BWX Technologies, Inc.",
+   "ticker": "BWXT",
+   "composite": 47,
+   "industry_group": "Industrial Machinery",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "A.3",
+     "name": "Toxic releases",
+     "score": 20.0,
+     "text": "5 US sites reported 480,654 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 284 times the typical reporting company in its industry.",
+     "source": "EPA Toxics Release Inventory",
+     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+    }
+   ]
+  },
+  {
    "company": "Blink Charging Co.",
    "ticker": "BLNK",
    "composite": 47,
@@ -3994,6 +4154,24 @@
      "text": "Its median worker makes $10,827, 64% less than at the typical company in its industry (Retail): $30,050. Part-time and overseas workers are counted.",
      "source": "SEC proxy statement",
      "url": "https://www.sec.gov/Archives/edgar/data/1579298/000119312526140144/burl-20260402.htm"
+    }
+   ]
+  },
+  {
+   "company": "C. H. ROBINSON WORLDWIDE, INC.",
+   "ticker": "CHRW",
+   "composite": 47,
+   "industry_group": "Transportation",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 23.5,
+     "text": "It has 71% fewer workers per dollar of sales than the typical company in its industry (Transportation): $1,369,276 in sales per worker, against $403,177. Its report counts 11,855 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/chrw-20251231.htm"
     }
    ]
   },
@@ -4039,7 +4217,7 @@
    "composite": 47,
    "industry_group": "Banking, Insurance and Real Estate",
    "signs": 1,
-   "measured": 4,
+   "measured": 3,
    "facts": [
     {
      "signal": "H.1",
@@ -4048,42 +4226,6 @@
      "text": "It has 51% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $1,911,920 in sales per worker, against $944,554. Its report counts 2,500 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1527166/000152716626000009/cg-20251231.htm"
-    }
-   ]
-  },
-  {
-   "company": "Chewy, Inc.",
-   "ticker": "CHWY",
-   "composite": 47,
-   "industry_group": "Retail",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 32.6,
-     "text": "It has 55% fewer workers per dollar of sales than the typical company in its industry (Retail): $700,083 in sales per worker, against $312,630. Its report counts 18,000 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/chwy-20260201.htm"
-    }
-   ]
-  },
-  {
-   "company": "DECKERS OUTDOOR CORP",
-   "ticker": "DECK",
-   "composite": 47,
-   "industry_group": "Apparel",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 30.0,
-     "text": "It has 60% fewer workers per dollar of sales than the typical company in its industry (Apparel): $912,049 in sales per worker, against $361,293. Its report counts 6,000 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/deck-20260331.htm"
     }
    ]
   },
@@ -4120,24 +4262,6 @@
      "text": "16 US sites reported 16,644,866 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 2.3 times the typical reporting company in its industry.",
      "source": "EPA Greenhouse Gas Reporting Program",
      "url": "https://www.epa.gov/ghgreporting/data-sets"
-    }
-   ]
-  },
-  {
-   "company": "DROPBOX, INC.",
-   "ticker": "DBX",
-   "composite": 47,
-   "industry_group": "Software and Business Services",
-   "signs": 1,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 27.6,
-     "text": "It has 65% fewer workers per dollar of sales than the typical company in its industry (Software and Business Services): $1,193,090 in sales per worker, against $423,106. Its report counts 2,113 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm"
     }
    ]
   },
@@ -4196,6 +4320,24 @@
    ]
   },
   {
+   "company": "GENERAL MILLS INC",
+   "ticker": "GIS",
+   "composite": 47,
+   "industry_group": "Food Products",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "U.2",
+     "name": "Worker injuries",
+     "score": 23.5,
+     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 2.1 times the rate expected for its type of work and size of site: 2.8 per 100 full-time workers at its US sites in 2024, against 1.3. That covers 23 US sites with 14,260 workers, out of 30,000 worldwide.",
+     "source": "OSHA Form 300A, 2024",
+     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+    }
+   ]
+  },
+  {
    "company": "GILEAD SCIENCES, INC.",
    "ticker": "GILD",
    "composite": 47,
@@ -4250,6 +4392,42 @@
    ]
   },
   {
+   "company": "Ingredion Inc",
+   "ticker": "INGR",
+   "composite": 47,
+   "industry_group": "Food Products",
+   "signs": 1,
+   "measured": 7,
+   "facts": [
+    {
+     "signal": "A.1",
+     "name": "Greenhouse gases",
+     "score": 20.0,
+     "text": "5 US sites reported 700,841 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 4.5 times the typical reporting company in its industry.",
+     "source": "EPA Greenhouse Gas Reporting Program",
+     "url": "https://www.epa.gov/ghgreporting/data-sets"
+    }
+   ]
+  },
+  {
+   "company": "KIRBY CORP",
+   "ticker": "KEX",
+   "composite": 47,
+   "industry_group": "Transportation",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 32.8,
+     "text": "From 2022 to 2025 it paid $40 million in income tax on $1.3 billion of profit: $3 of every $100. The typical company in its industry (Transportation) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=56047&type=10-K"
+    }
+   ]
+  },
+  {
    "company": "Krystal Biotech, Inc.",
    "ticker": "KRYS",
    "composite": 47,
@@ -4282,6 +4460,24 @@
      "text": "Its median worker makes $45,602, 51% less than at the typical company in its industry (Steel and Metals): $93,607. Part-time and overseas workers are counted.",
      "source": "SEC proxy statement",
      "url": "https://www.sec.gov/Archives/edgar/data/89439/000130817926000149/lmli2026_def14a.htm"
+    }
+   ]
+  },
+  {
+   "company": "MURPHY OIL CORP",
+   "ticker": "MUR",
+   "composite": 47,
+   "industry_group": "Oil and Gas",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 33.3,
+     "text": "From 2022 to 2025 it paid $56 million in income tax on $3.1 billion of profit: $2 of every $100. The typical company in its industry (Oil and Gas) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=717423&type=10-K"
     }
    ]
   },
@@ -4394,42 +4590,6 @@
    ]
   },
   {
-   "company": "Qorvo, Inc.",
-   "ticker": "QRVO",
-   "composite": 47,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 7,
-   "facts": [
-    {
-     "signal": "A.1",
-     "name": "Greenhouse gases",
-     "score": 20.0,
-     "text": "3 US sites reported 102,518 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 4.6 times the typical reporting company in its industry.",
-     "source": "EPA Greenhouse Gas Reporting Program",
-     "url": "https://www.epa.gov/ghgreporting/data-sets"
-    }
-   ]
-  },
-  {
-   "company": "SANMINA CORP",
-   "ticker": "SANM",
-   "composite": 47,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 20.0,
-     "text": "Its median worker makes $12,825, 85% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/897723/000130817926000017/sanm-20260123.htm"
-    }
-   ]
-  },
-  {
    "company": "SharkNinja, Inc.",
    "ticker": "SN",
    "composite": 47,
@@ -4466,20 +4626,20 @@
    ]
   },
   {
-   "company": "UNION PACIFIC CORP",
-   "ticker": "UNP",
+   "company": "TRACTOR SUPPLY CO /DE/",
+   "ticker": "TSCO",
    "composite": 47,
-   "industry_group": "Transportation",
+   "industry_group": "Retail",
    "signs": 1,
    "measured": 4,
    "facts": [
     {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 33.7,
-     "text": "It has 53% fewer workers per dollar of sales than the typical company in its industry (Transportation): $855,259 in sales per worker, against $403,177.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=100885&type=10-K"
+     "signal": "U.2",
+     "name": "Worker injuries",
+     "score": 30.9,
+     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 70% above the rate expected for its type of work and size of site: 5.2 per 100 full-time workers at its US sites in 2024, against 3.1. That covers 967 US sites with 24,340 workers, out of 52,000 worldwide.",
+     "source": "OSHA Form 300A, 2024",
+     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
     }
    ]
   },
@@ -4552,42 +4712,6 @@
      "text": "10 US sites reported 23,535 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 11.4 times the typical reporting company in its industry.",
      "source": "EPA Toxics Release Inventory",
      "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
-    }
-   ]
-  },
-  {
-   "company": "ALASKA AIR GROUP, INC.",
-   "ticker": "ALK",
-   "composite": 48,
-   "industry_group": "Transportation",
-   "signs": 1,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "M.3",
-     "name": "Taxes paid",
-     "score": 34.9,
-     "text": "From 2021 to 2025 it paid $88 million in income tax on $1.7 billion of profit: $5 of every $100. The typical company in its industry (Transportation) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
-     "source": "SEC annual reports",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=766421&type=10-K"
-    }
-   ]
-  },
-  {
-   "company": "ALTRIA GROUP, INC.",
-   "ticker": "MO",
-   "composite": 48,
-   "industry_group": "Tobacco",
-   "signs": 1,
-   "measured": 6,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 20.0,
-     "text": "It has 87% fewer workers per dollar of sales than the typical company we measure: $3,945,593 in sales per worker, against $522,666. Its report counts 5,900 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000017/mo-20251231.htm"
     }
    ]
   },
@@ -4682,24 +4806,6 @@
    ]
   },
   {
-   "company": "CHOICE HOTELS INTERNATIONAL INC /DE",
-   "ticker": "CHH",
-   "composite": 48,
-   "industry_group": "Restaurants and Hotels",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 20.0,
-     "text": "It has 79% fewer workers per dollar of sales than the typical company in its industry (Restaurants and Hotels): $910,372 in sales per worker, against $193,788.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1046311&type=10-K"
-    }
-   ]
-  },
-  {
    "company": "Coca-Cola Company",
    "ticker": "KO",
    "composite": 48,
@@ -4714,6 +4820,24 @@
      "text": "Its median worker makes $17,947, 69% less than at the typical company in its industry (Beverages): $57,651. Part-time and overseas workers are counted.",
      "source": "SEC proxy statement",
      "url": "https://www.sec.gov/Archives/edgar/data/21344/000110465926028215/ko-20260429xdef14a.htm"
+    }
+   ]
+  },
+  {
+   "company": "DROPBOX, INC.",
+   "ticker": "DBX",
+   "composite": 48,
+   "industry_group": "Software and Business Services",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 27.6,
+     "text": "It has 65% fewer workers per dollar of sales than the typical company in its industry (Software and Business Services): $1,193,090 in sales per worker, against $423,106. Its report counts 2,113 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1467623/000146762326000008/dbx-20251231.htm"
     }
    ]
   },
@@ -4808,6 +4932,24 @@
    ]
   },
   {
+   "company": "HUNTINGTON BANCSHARES INC /MD/",
+   "ticker": "HBAN",
+   "composite": 48,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 34.2,
+     "text": "From 2022 to 2025 it paid $378 million in income tax on $10.2 billion of profit: $4 of every $100. The typical company in its industry (Banking, Insurance and Real Estate) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=49196&type=10-K"
+    }
+   ]
+  },
+  {
    "company": "INCYTE CORP",
    "ticker": "INCY",
    "composite": 48,
@@ -4822,42 +4964,6 @@
      "text": "It has 77% fewer workers per dollar of sales than the typical company in its industry (Software and Business Services): $1,807,750 in sales per worker, against $423,106. Its report counts 2,844 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/879169/000087916926000010/incy-20251231.htm"
-    }
-   ]
-  },
-  {
-   "company": "INTERNATIONAL BANCSHARES CORP",
-   "ticker": "IBOC",
-   "composite": 48,
-   "industry_group": "Banking, Insurance and Real Estate",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 24.7,
-     "text": "Its median worker makes $31,644, 69% less than at the typical company in its industry (Banking, Insurance and Real Estate): $101,885. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926045414/tm261460-1_def14a.htm"
-    }
-   ]
-  },
-  {
-   "company": "Ingredion Inc",
-   "ticker": "INGR",
-   "composite": 48,
-   "industry_group": "Food Products",
-   "signs": 1,
-   "measured": 7,
-   "facts": [
-    {
-     "signal": "A.1",
-     "name": "Greenhouse gases",
-     "score": 20.0,
-     "text": "5 US sites reported 700,841 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 4.5 times the typical reporting company in its industry.",
-     "source": "EPA Greenhouse Gas Reporting Program",
-     "url": "https://www.epa.gov/ghgreporting/data-sets"
     }
    ]
   },
@@ -4890,8 +4996,8 @@
     {
      "signal": "M.3",
      "name": "Taxes paid",
-     "score": 35.0,
-     "text": "From 2022 to 2026 it paid $43 million in income tax on $811 million of profit: $5 of every $100. The typical company in its industry (Technology Equipment) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
+     "score": 34.8,
+     "text": "From 2022 to 2026 it paid $43 million in income tax on $811 million of profit: $5 of every $100. The typical company in its industry (Technology Equipment) pays $21, and the federal rate is $21; it is compared with the lower of the two.",
      "source": "SEC annual reports",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1493594&type=10-K"
     }
@@ -4926,46 +5032,10 @@
     {
      "signal": "H.1",
      "name": "Workers for its sales",
-     "score": 22.9,
-     "text": "It has 71% fewer workers per dollar of sales than the typical company in its industry (Entertainment and Recreation): $2,823,940 in sales per worker, against $808,999. Its report counts 16,000 workers.",
+     "score": 23.1,
+     "text": "It has 71% fewer workers per dollar of sales than the typical company in its industry (Entertainment and Recreation): $2,823,940 in sales per worker, against $815,318. Its report counts 16,000 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"
-    }
-   ]
-  },
-  {
-   "company": "ON SEMICONDUCTOR CORP",
-   "ticker": "ON",
-   "composite": 48,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 20.0,
-     "text": "Its median worker makes $14,060, 84% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1097864/000109786426000010/on-20260401.htm"
-    }
-   ]
-  },
-  {
-   "company": "PENSKE AUTOMOTIVE GROUP, INC.",
-   "ticker": "PAG",
-   "composite": 48,
-   "industry_group": "Retail",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 21.8,
-     "text": "It has 73% fewer workers per dollar of sales than the typical company in its industry (Retail): $1,148,321 in sales per worker, against $312,630. Its report counts 27,700 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/1019849/000162828026012830/pag-20251231.htm"
     }
    ]
   },
@@ -5006,20 +5076,38 @@
    ]
   },
   {
-   "company": "REPLIGEN CORP",
-   "ticker": "RGEN",
+   "company": "Penumbra Inc",
+   "ticker": "PEN",
    "composite": 48,
    "industry_group": "Healthcare and Pharmaceuticals",
    "signs": 1,
    "measured": 5,
    "facts": [
     {
-     "signal": "N.5",
-     "name": "SEC filing record",
-     "score": 30.0,
-     "text": "In the last three years, on September 18, 2024 it told the SEC that earlier financial statements should no longer be relied on.",
-     "source": "SEC filings",
-     "url": "https://www.sec.gov/Archives/edgar/data/730272/000119312524221406/"
+     "signal": "U.2",
+     "name": "Worker injuries",
+     "score": 32.8,
+     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 61% above the rate expected for its type of work and size of site: 1.4 per 100 full-time workers at its US sites in 2024, against 0.8. That covers 3 US sites with 3,429 workers, out of 4,700 worldwide.",
+     "source": "OSHA Form 300A, 2024",
+     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+    }
+   ]
+  },
+  {
+   "company": "Qorvo, Inc.",
+   "ticker": "QRVO",
+   "composite": 48,
+   "industry_group": "Technology Equipment",
+   "signs": 1,
+   "measured": 7,
+   "facts": [
+    {
+     "signal": "A.1",
+     "name": "Greenhouse gases",
+     "score": 20.0,
+     "text": "3 US sites reported 102,518 metric tons of greenhouse gases (CO2 equivalent) in 2023. For its sales, that is 4.6 times the typical reporting company in its industry.",
+     "source": "EPA Greenhouse Gas Reporting Program",
+     "url": "https://www.epa.gov/ghgreporting/data-sets"
     }
    ]
   },
@@ -5078,20 +5166,38 @@
    ]
   },
   {
-   "company": "TRACTOR SUPPLY CO /DE/",
-   "ticker": "TSCO",
+   "company": "SERVICE CORP INTERNATIONAL",
+   "ticker": "SCI",
    "composite": 48,
-   "industry_group": "Retail",
+   "industry_group": "Software and Business Services",
    "signs": 1,
-   "measured": 5,
+   "measured": 4,
    "facts": [
     {
-     "signal": "U.2",
-     "name": "Worker injuries",
-     "score": 30.9,
-     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 70% above the rate expected for its type of work and size of site: 5.2 per 100 full-time workers at its US sites in 2024, against 3.1. That covers 967 US sites with 24,340 workers, out of 52,000 worldwide.",
-     "source": "OSHA Form 300A, 2024",
-     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 25.7,
+     "text": "Its median worker makes $44,512, 67% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/89089/000008908926000013/sci-20260326.htm"
+    }
+   ]
+  },
+  {
+   "company": "SYSCO CORP",
+   "ticker": "SYY",
+   "composite": 48,
+   "industry_group": "Wholesale",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "M.2",
+     "name": "Data breaches",
+     "score": 34.1,
+     "text": "Data breaches on record: 2,691,852 accounts in 2026. Older breaches count less.",
+     "source": "Have I Been Pwned",
+     "url": "https://haveibeenpwned.com/PwnedWebsites"
     }
    ]
   },
@@ -5128,6 +5234,24 @@
      "text": "98 US sites reported 20,631,453 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 57.0 times the typical reporting company in its industry.",
      "source": "EPA Toxics Release Inventory",
      "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+    }
+   ]
+  },
+  {
+   "company": "UMB FINANCIAL CORP",
+   "ticker": "UMBF",
+   "composite": 48,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "U.1",
+     "name": "Complaint relief",
+     "score": 35,
+     "text": "When customers complain to the CFPB, it gives them relief 15 percentage points less often than the average for the same products (101 complaints compared).",
+     "source": "CFPB complaint database",
+     "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=UMB+FINANCIAL+CORPORATION"
     }
    ]
   },
@@ -5330,20 +5454,20 @@
    ]
   },
   {
-   "company": "HUNTINGTON INGALLS INDUSTRIES, INC.",
-   "ticker": "HII",
+   "company": "INTERNATIONAL BANCSHARES CORP",
+   "ticker": "IBOC",
    "composite": 49,
-   "industry_group": "Aerospace, Ships and Railroad Equipment",
+   "industry_group": "Banking, Insurance and Real Estate",
    "signs": 1,
-   "measured": 6,
+   "measured": 3,
    "facts": [
     {
-     "signal": "A.3",
-     "name": "Toxic releases",
-     "score": 34.8,
-     "text": "2 US sites reported 293,674 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 10.3 times the typical reporting company in its industry.",
-     "source": "EPA Toxics Release Inventory",
-     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 24.7,
+     "text": "Its median worker makes $31,644, 69% less than at the typical company in its industry (Banking, Insurance and Real Estate): $101,885. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926045414/tm261460-1_def14a.htm"
     }
    ]
   },
@@ -5402,6 +5526,24 @@
    ]
   },
   {
+   "company": "ON SEMICONDUCTOR CORP",
+   "ticker": "ON",
+   "composite": 49,
+   "industry_group": "Technology Equipment",
+   "signs": 1,
+   "measured": 3,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 20.0,
+     "text": "Its median worker makes $14,060, 84% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1097864/000109786426000010/on-20260401.htm"
+    }
+   ]
+  },
+  {
    "company": "Owens Corning",
    "ticker": "OC",
    "composite": 49,
@@ -5420,20 +5562,38 @@
    ]
   },
   {
-   "company": "Penumbra Inc",
-   "ticker": "PEN",
+   "company": "PENSKE AUTOMOTIVE GROUP, INC.",
+   "ticker": "PAG",
    "composite": 49,
-   "industry_group": "Healthcare and Pharmaceuticals",
+   "industry_group": "Retail",
    "signs": 1,
-   "measured": 5,
+   "measured": 4,
    "facts": [
     {
-     "signal": "U.2",
-     "name": "Worker injuries",
-     "score": 32.8,
-     "text": "Injuries and illnesses that kept workers off the job or on lighter duty were 61% above the rate expected for its type of work and size of site: 1.4 per 100 full-time workers at its US sites in 2024, against 0.8. That covers 3 US sites with 3,429 workers, out of 4,700 worldwide.",
-     "source": "OSHA Form 300A, 2024",
-     "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data"
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 21.8,
+     "text": "It has 73% fewer workers per dollar of sales than the typical company in its industry (Retail): $1,148,321 in sales per worker, against $312,630. Its report counts 27,700 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1019849/000162828026012830/pag-20251231.htm"
+    }
+   ]
+  },
+  {
+   "company": "RAMBUS INC",
+   "ticker": "RMBS",
+   "composite": 49,
+   "industry_group": "Technology Equipment",
+   "signs": 1,
+   "measured": 4,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 33.4,
+     "text": "It has 54% fewer workers per dollar of sales than the typical company in its industry (Technology Equipment): $894,602 in sales per worker, against $415,910. Its report counts 791 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/917273/000119312526057101/rmbs-20251231.htm"
     }
    ]
   },
@@ -5456,20 +5616,20 @@
    ]
   },
   {
-   "company": "RYDER SYSTEM INC",
-   "ticker": "R",
+   "company": "REPLIGEN CORP",
+   "ticker": "RGEN",
    "composite": 49,
-   "industry_group": "Software and Business Services",
+   "industry_group": "Healthcare and Pharmaceuticals",
    "signs": 1,
    "measured": 5,
    "facts": [
     {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 30.4,
-     "text": "Its median worker makes $55,344, 60% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/85961/000162828026016651/r-20260311.htm"
+     "signal": "N.5",
+     "name": "SEC filing record",
+     "score": 30.0,
+     "text": "In the last three years, on September 18, 2024 it told the SEC that earlier financial statements should no longer be relied on.",
+     "source": "SEC filings",
+     "url": "https://www.sec.gov/Archives/edgar/data/730272/000119312524221406/"
     }
    ]
   },
@@ -5488,24 +5648,6 @@
      "text": "It has 76% fewer workers per dollar of sales than the typical company in its industry (Banking, Insurance and Real Estate): $3,918,488 in sales per worker, against $944,554. Its report counts 256 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1571283/000157128326000006/rexr-20251231.htm"
-    }
-   ]
-  },
-  {
-   "company": "SERVICE CORP INTERNATIONAL",
-   "ticker": "SCI",
-   "composite": 49,
-   "industry_group": "Software and Business Services",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 25.7,
-     "text": "Its median worker makes $44,512, 67% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/89089/000008908926000013/sci-20260326.htm"
     }
    ]
   },
@@ -5564,24 +5706,6 @@
    ]
   },
   {
-   "company": "Sensata Technologies Holding plc",
-   "ticker": "ST",
-   "composite": 49,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "U.6",
-     "name": "Worker pay",
-     "score": 20.0,
-     "text": "Its median worker makes $17,934, 79% less than at the typical company in its industry (Technology Equipment): $85,814. Part-time and overseas workers are counted.",
-     "source": "SEC proxy statement",
-     "url": "https://www.sec.gov/Archives/edgar/data/1477294/000147729426000022/st-20260429.htm"
-    }
-   ]
-  },
-  {
    "company": "Simply Good Foods Co",
    "ticker": "SMPL",
    "composite": 49,
@@ -5618,20 +5742,20 @@
    ]
   },
   {
-   "company": "UMB FINANCIAL CORP",
-   "ticker": "UMBF",
+   "company": "UNION PACIFIC CORP",
+   "ticker": "UNP",
    "composite": 49,
-   "industry_group": "Banking, Insurance and Real Estate",
+   "industry_group": "Transportation",
    "signs": 1,
-   "measured": 6,
+   "measured": 3,
    "facts": [
     {
-     "signal": "U.1",
-     "name": "Complaint relief",
-     "score": 35,
-     "text": "When customers complain to the CFPB, it gives them relief 15 percentage points less often than the average for the same products (101 complaints compared).",
-     "source": "CFPB complaint database",
-     "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=UMB+FINANCIAL+CORPORATION"
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 33.7,
+     "text": "It has 53% fewer workers per dollar of sales than the typical company in its industry (Transportation): $855,259 in sales per worker, against $403,177.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=100885&type=10-K"
     }
    ]
   },
@@ -5668,24 +5792,6 @@
      "text": "It has 56% fewer workers per dollar of sales than the typical company in its industry (Oil and Gas): $12,505,045 in sales per worker, against $5,523,963. Its report counts 9,811 workers.",
      "source": "SEC annual report",
      "url": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm"
-    }
-   ]
-  },
-  {
-   "company": "VICOR CORP",
-   "ticker": "VICR",
-   "composite": 49,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 5,
-   "facts": [
-    {
-     "signal": "M.3",
-     "name": "Taxes paid",
-     "score": 34.3,
-     "text": "From 2021 to 2025 it paid $11 million in income tax on $251 million of profit: $5 of every $100. The typical company in its industry (Technology Equipment) pays $20, and the federal rate is $21; it is compared with the lower of the two.",
-     "source": "SEC annual reports",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=751978&type=10-K"
     }
    ]
   },
@@ -5812,6 +5918,24 @@
      "text": "Its median worker makes $23,535, 83% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
      "source": "SEC proxy statement",
      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000130817926000464/acn-20261215.htm"
+    }
+   ]
+  },
+  {
+   "company": "Ally Financial Inc.",
+   "ticker": "ALLY",
+   "composite": 50,
+   "industry_group": "Banking, Insurance and Real Estate",
+   "signs": 1,
+   "measured": 6,
+   "facts": [
+    {
+     "signal": "M.3",
+     "name": "Taxes paid",
+     "score": 31.3,
+     "text": "From 2022 to 2025 it paid $42 million in income tax on $5.3 billion of profit: $1 of every $100. The typical company in its industry (Banking, Insurance and Real Estate) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
+     "source": "SEC annual reports",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=40729&type=10-K"
     }
    ]
   },
@@ -6014,6 +6138,24 @@
    ]
   },
   {
+   "company": "Chewy, Inc.",
+   "ticker": "CHWY",
+   "composite": 50,
+   "industry_group": "Retail",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "H.1",
+     "name": "Workers for its sales",
+     "score": 32.6,
+     "text": "It has 55% fewer workers per dollar of sales than the typical company in its industry (Retail): $700,083 in sales per worker, against $312,630. Its report counts 18,000 workers.",
+     "source": "SEC annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1766502/000176650226000034/chwy-20260201.htm"
+    }
+   ]
+  },
+  {
    "company": "Cinemark Holdings, Inc.",
    "ticker": "CNK",
    "composite": 50,
@@ -6212,20 +6354,20 @@
    ]
   },
   {
-   "company": "JONES LANG LASALLE INC",
-   "ticker": "JLL",
+   "company": "HUNTINGTON INGALLS INDUSTRIES, INC.",
+   "ticker": "HII",
    "composite": 50,
-   "industry_group": "Banking, Insurance and Real Estate",
+   "industry_group": "Aerospace, Ships and Railroad Equipment",
    "signs": 1,
-   "measured": 4,
+   "measured": 6,
    "facts": [
     {
-     "signal": "M.3",
-     "name": "Taxes paid",
-     "score": 32.7,
-     "text": "From 2021 to 2025 it paid $86 million in income tax on $4.1 billion of profit: $2 of every $100. The typical company in its industry (Banking, Insurance and Real Estate) pays $19, and the federal rate is $21; it is compared with the lower of the two.",
-     "source": "SEC annual reports",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1037976&type=10-K"
+     "signal": "A.3",
+     "name": "Toxic releases",
+     "score": 34.8,
+     "text": "2 US sites reported 293,674 pounds of listed toxic chemicals released on site in 2025. For its sales, that is 10.3 times the typical reporting company in its industry.",
+     "source": "EPA Toxics Release Inventory",
+     "url": "https://www.epa.gov/toxics-release-inventory-tri-program"
     }
    ]
   },
@@ -6379,7 +6521,7 @@
    "composite": 50,
    "industry_group": "Banking, Insurance and Real Estate",
    "signs": 1,
-   "measured": 4,
+   "measured": 3,
    "facts": [
     {
      "signal": "U.6",
@@ -6388,24 +6530,6 @@
      "text": "Its median worker makes $48,673, 52% less than at the typical company in its industry (Banking, Insurance and Real Estate): $101,885. Part-time and overseas workers are counted.",
      "source": "SEC proxy statement",
      "url": "https://www.sec.gov/Archives/edgar/data/1068851/000119312526107142/pb-20260311.htm"
-    }
-   ]
-  },
-  {
-   "company": "RAMBUS INC",
-   "ticker": "RMBS",
-   "composite": 50,
-   "industry_group": "Technology Equipment",
-   "signs": 1,
-   "measured": 4,
-   "facts": [
-    {
-     "signal": "H.1",
-     "name": "Workers for its sales",
-     "score": 33.4,
-     "text": "It has 54% fewer workers per dollar of sales than the typical company in its industry (Technology Equipment): $894,602 in sales per worker, against $415,910. Its report counts 791 workers.",
-     "source": "SEC annual report",
-     "url": "https://www.sec.gov/Archives/edgar/data/917273/000119312526057101/rmbs-20251231.htm"
     }
    ]
   },
@@ -6428,12 +6552,30 @@
    ]
   },
   {
+   "company": "RYDER SYSTEM INC",
+   "ticker": "R",
+   "composite": 50,
+   "industry_group": "Software and Business Services",
+   "signs": 1,
+   "measured": 5,
+   "facts": [
+    {
+     "signal": "U.6",
+     "name": "Worker pay",
+     "score": 30.4,
+     "text": "Its median worker makes $55,344, 60% less than at the typical company in its industry (Software and Business Services): $136,770. Part-time and overseas workers are counted.",
+     "source": "SEC proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/85961/000162828026016651/r-20260311.htm"
+    }
+   ]
+  },
+  {
    "company": "SOUTHERN COPPER CORP/",
    "ticker": "SCCO",
    "composite": 50,
    "industry_group": "Mining",
    "signs": 1,
-   "measured": 4,
+   "measured": 3,
    "facts": [
     {
      "signal": "U.6",
@@ -6716,5 +6858,5 @@
    ]
   }
  ],
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }
